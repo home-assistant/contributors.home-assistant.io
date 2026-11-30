@@ -1,11 +1,11 @@
 {
   "commits": {
-    "core": "aef7c996cbf2a46a37215ea768ab274f2a302506",
-    "frontend": "fc640e236dc3ad82dfdb533970aaa816ebe48c47"
+    "core": "30f9bb561f5a9eb491fc2392863d081652f926d7",
+    "frontend": "9dd88a24ced7b792daaa640842a65999561e65a5"
   },
   "totals": {
-    "symbols": 1775,
-    "resolved": 1667
+    "symbols": 1790,
+    "resolved": 1680
   },
   "areas": {
     "apps": {
@@ -25,8 +25,8 @@
     },
     "core": {
       "index": "core",
-      "symbols": 1530,
-      "resolved": 1472
+      "symbols": 1542,
+      "resolved": 1484
     },
     "data": {
       "index": null,
@@ -35,8 +35,8 @@
     },
     "design": {
       "index": "frontend",
-      "symbols": 51,
-      "resolved": 42
+      "symbols": 54,
+      "resolved": 43
     },
     "frontend": {
       "index": "frontend",
@@ -425,6 +425,14 @@
       ]
     },
     {
+      "text": "focusItemAtIndex()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/design/components/list.mdx"
+      ]
+    },
+    {
       "text": "formatEntityAttributeValueToParts()",
       "index": "frontend",
       "count": 1,
@@ -438,6 +446,14 @@
       "count": 1,
       "pages": [
         "src/content/docs/frontend/reference/hass-object.md"
+      ]
+    },
+    {
+      "text": "getActiveItemIndex()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/design/components/list.mdx"
       ]
     },
     {
