@@ -1,0 +1,21 @@
+---
+title: Integration connectivity
+description: How Home Assistant reaches the devices or service of an integration, and the values to list in the manifest.
+sidebarGroup: Reference
+order: 5
+---
+
+import IntegrationConnectivity from "../../../../components/docs/IntegrationConnectivity.astro";
+
+Integration connectivity says how Home Assistant reaches the devices or service of an integration, like Zigbee, Bluetooth, or the cloud. An integration lists it in the `connectivity` key of its [manifest](/core/integrations/manifest/#connectivity). The key is optional, for integrations in core and for custom integrations. The documentation page of an integration in core shows it, and the Marketplace lets people filter custom integrations on it.
+
+## How to choose
+
+- List every way your integration can reach its devices or service. devolo Home Control signs in to the devolo cloud and controls Z-Wave devices, so it lists `cloud` and `zwave`.
+- Use the protocol, not the radio or network under it. Thread and Wi-Fi are never values: a Matter device on Thread is `matter`, and ZHA is `zigbee`.
+- For a bridge, use the protocol of the devices behind it: Philips Hue is `zigbee`.
+- Integrations in core leave the key out for helpers, and for integrations that only calculate their result.
+
+## All values
+
+<IntegrationConnectivity />
