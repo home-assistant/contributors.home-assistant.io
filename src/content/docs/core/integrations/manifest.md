@@ -128,7 +128,7 @@ Hassfest checks that:
 - Entity and system integrations don't have the key.
 - Virtual integrations don't have the key. They show the connectivity of the integration they point to.
 
-The key is optional, also for integrations in core. Like with categories, hassfest only checks the values inside a core checkout, and for a custom integration an unknown value is a warning instead of an error. The HACS action doesn't check the key.
+The key is optional, also for integrations in core. Like with categories, hassfest only checks the values inside a core checkout, and for a custom integration an unknown value is a warning instead of an error. The [HACS action](/marketplace/reference/validation/) does fail on an unknown value.
 
 People see the connectivity on the documentation page of an integration in core, and in the Marketplace, which can filter custom integrations on it. The Marketplace catalog leaves out values it doesn't know.
 

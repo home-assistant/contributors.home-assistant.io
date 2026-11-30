@@ -58,7 +58,7 @@ Add `connectivity` to your manifest: how Home Assistant reaches the devices or s
 }
 ```
 
-[Integration connectivity](/core/integrations/connectivity/) has every value, and how to choose. The catalog leaves out values it doesn't know, so a typo means your integration doesn't show up under that filter. Hassfest warns about them. The HACS action doesn't check the key.
+[Integration connectivity](/core/integrations/connectivity/) has every value, and how to choose. The catalog leaves out values it doesn't know, so a typo means your integration doesn't show up under that filter. Hassfest warns about them, and the HACS action fails on them. A missing key is fine.
 
 ## Pick a domain that is yours
 

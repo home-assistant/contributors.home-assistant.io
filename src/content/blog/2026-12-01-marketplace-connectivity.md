@@ -29,6 +29,6 @@ Add the key to your manifest:
 
 List every way your integration can reach its devices or service. Use the protocol, not the radio under it: a Matter device on Thread is `matter`, not `thread`. [Integration connectivity](/core/integrations/connectivity/) has all 22 values, and how to choose.
 
-The key is optional. Hassfest warns about a value it doesn't know, and the catalog leaves it out, so check the list for the exact spelling. The [manifest reference](/core/integrations/manifest/#connectivity) has the details.
+The key is optional. Hassfest warns about a value it doesn't know, the [HACS action](https://github.com/hacs/action) fails on it, and the catalog leaves it out. So check the list for the exact spelling. The [manifest reference](/core/integrations/manifest/#connectivity) has the details.
 
 Add yours, and people looking for an integration that works with their setup can find it.
