@@ -60,6 +60,21 @@ localize(`component.${domain}.title`);
 
 Backend keys start with `component.<domain>.`, followed by the path in the `strings.json` of that integration.
 
+The names of [integration categories](/core/integrations/categories/) and [integration connectivity](/core/integrations/connectivity/) come from the `homeassistant` integration. Each has its own category:
+
+| Category | Key |
+| --- | --- |
+| `integration_category` | `component.homeassistant.integration_category.<category>.name`, and `component.homeassistant.integration_category.<category>.subcategory.<subcategory>.name` for a subcategory |
+| `integration_connectivity` | `component.homeassistant.integration_connectivity.<slug>.name` |
+
+```ts
+const localize = await hass.loadBackendTranslation(
+  "integration_connectivity",
+  "homeassistant"
+);
+localize("component.homeassistant.integration_connectivity.zigbee.name");
+```
+
 Large parts of the frontend text, like the settings or the dashboard editor, are split into fragments that load with their panel. `hass.loadFragmentTranslation()` loads one, for example when a dialog of one panel opens inside another.
 
 ## Run with translations
