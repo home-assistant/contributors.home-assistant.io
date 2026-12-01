@@ -39,3 +39,7 @@ Earlier versions of Home Assistant don't know about the ZIP file, and only look 
 Both install as `awesome-card.js`, so the dashboard resource is the same either way. The single-file build is also the fallback when the Marketplace can't use your ZIP file, for example because it is damaged.
 
 When to drop the single-file build is up to you. It depends on the oldest Home Assistant version you want to support, and how much the extra build costs you to maintain. As a starting point, we suggest keeping it for around six months. Once you drop it, set `"homeassistant": "2026.12.0"` in `hacs.json`, so earlier versions aren't offered a release they can't install. See [require a Home Assistant version](/marketplace/guides/releases/#require-a-home-assistant-version).
+
+## See an example
+
+[cheese-card-svelte](https://github.com/wendevlin/cheese-card-svelte) is a small repository with two cards that ships as a ZIP file. Its build splits the cards, their editors, and their translations into chunks, so a dashboard only loads the code of the cards it shows, in the language of the user. On every release, a GitHub Actions workflow builds the ZIP file, tests it in a browser the way the Marketplace installs it, and attaches it to the release. It skips the single-file build, so its `hacs.json` sets `"homeassistant": "2026.12.0"`.
