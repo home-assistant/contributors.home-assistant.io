@@ -105,7 +105,7 @@ async def async_update_todo_item(self, item: TodoItem) -> None:
     """Update an item on the list."""
 ```
 
-The item always has its `uid`. It is a copy of the item as you last returned it, with the changed fields filled in. A field set to `None` was cleared on purpose, so clear it on your side too.
+The item always has its `uid`. It is a copy of the item as you last returned it, with the changed fields filled in. A field set to `None` was cleared on purpose, so clear it on your side too. If your service allows it, write only the fields that differ from the item in `todo_items` when your method starts. Otherwise, two updates of the same item that overlap undo each other's changes.
 
 ### Delete items
 
