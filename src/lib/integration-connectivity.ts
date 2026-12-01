@@ -23,7 +23,7 @@ let connectivity: Promise<IntegrationConnectivity[] | undefined> | undefined;
 export function getIntegrationConnectivity(): Promise<IntegrationConnectivity[] | undefined> {
   connectivity ??= loadCoreGenerated<IntegrationConnectivity[]>(
     CONNECTIVITY_FILE,
-    (data) => Array.isArray(data) && data.every((value) => value.slug && value.name),
+    (data) => Array.isArray(data) && data.every((value) => value.slug && value.name && value.description),
   ).catch((error) => {
     console.warn(`[integration-connectivity] Could not load the connectivity values: ${error}`);
     return undefined;

@@ -64,8 +64,8 @@ The names of [integration categories](/core/integrations/categories/) and [integ
 
 | Category | Key |
 | --- | --- |
-| `integration_category` | `component.homeassistant.integration_category.<category>.name`, and `component.homeassistant.integration_category.<category>.subcategory.<subcategory>.name` for a subcategory |
-| `integration_connectivity` | `component.homeassistant.integration_connectivity.<slug>.name` |
+| `integration_category` | `component.homeassistant.integration_category.<category>.name` and `.description`, and `component.homeassistant.integration_category.<category>.subcategory.<subcategory>.name` for a subcategory |
+| `integration_connectivity` | `component.homeassistant.integration_connectivity.<slug>.name` and `.description` |
 
 ```ts
 const localize = await hass.loadBackendTranslation(
