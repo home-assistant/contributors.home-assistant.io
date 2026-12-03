@@ -57,6 +57,7 @@ This runs on every push and pull request, every night, and when you start it by 
 | `images` | The README has images. |
 | `information` | The repository has an information file, like a README. |
 | `integration_categories` | The `categories` in the manifest of an integration are valid: known [integration categories](/core/integrations/categories/), one to three, without duplicates. A manifest without `categories` only gets a warning. |
+| `integration_connectivity` | The `connectivity` in the manifest of an integration is valid: known [connectivity values](/core/integrations/connectivity/), at least one, without duplicates. A manifest without `connectivity` passes. |
 | `issues` | Issues are turned on. |
 | `topics` | The repository has topics. |
 
