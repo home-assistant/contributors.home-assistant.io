@@ -307,6 +307,8 @@ Two things matter here:
 - The flow works on the entry before its migration, so it stores the credentials the way version 1 does. A later migration that stores them differently needs its own flow.
 - Check the state of the entry after the retry. `async_retry_migration` does not raise when the migration fails again, and a flow that finishes removes the issue. Finishing anyway would leave the entry in `MIGRATION_ERROR` without a repair.
 
+This repair does not work for [OAuth2](/core/integrations/oauth2/) credentials. The user can only log in at the provider from a config flow, not from a repair flow. If your integration uses OAuth2, avoid a migration that needs a valid token. Where you can, finish the migration without calling the service, and raise `ConfigEntryAuthFailed` from `async_setup_entry`, so reauthentication starts after the migration.
+
 ## Return values in custom integrations
 
 Custom integrations may still return a boolean from `async_setup_entry`, `async_unload_entry`, and `async_migrate_entry`, as they did before, and that is not deprecated. This is what it does:
