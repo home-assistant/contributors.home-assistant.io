@@ -132,7 +132,7 @@ The Android repository also has a Claude Code hook in `.claude/settings.json` th
 | [`home-assistant-markdown-liquid-style`](https://github.com/home-assistant/home-assistant.io/blob/current/.claude/skills/home-assistant-markdown-liquid-style/SKILL.md) | Markdown, Liquid, links, images, glossary terms, My links, and text boxes |
 | [`home-assistant-yaml-style`](https://github.com/home-assistant/home-assistant.io/blob/current/.claude/skills/home-assistant-yaml-style/SKILL.md) | YAML examples, automations, scripts, and templates |
 | [`document-integration-docs`](https://github.com/home-assistant/home-assistant.io/blob/current/.claude/skills/document-integration-docs/SKILL.md) | Writing or updating the documentation of an integration, in the split-page format |
-| [`document-dashboard-docs`](https://github.com/home-assistant/home-assistant.io/blob/next/.claude/skills/document-dashboard-docs/SKILL.md) | Documenting dashboard cards, badges, card features, views, and dashboard options, with live demos of cards, features, and views where the embed supports them |
+| [`document-dashboard-docs`](https://github.com/home-assistant/home-assistant.io/blob/next/.claude/skills/document-dashboard-docs/SKILL.md) | Documenting dashboard cards, badges, card features, heading entities, views, and dashboard options, with live demos of cards, features, and views where the embed supports them |
 | [`create-blog-post`](https://github.com/home-assistant/home-assistant.io/blob/current/.claude/skills/create-blog-post/SKILL.md) | Turning a Google Docs draft into a blog post |
 | [`create-astro-component`](https://github.com/home-assistant/home-assistant.io/blob/current/.claude/skills/create-astro-component/SKILL.md) | Rebuilding a piece of the website as an Astro component |
 | [`update-agent-instructions`](https://github.com/home-assistant/home-assistant.io/blob/current/.claude/skills/update-agent-instructions/SKILL.md) | Updating the agent instructions of the repository |
@@ -204,7 +204,7 @@ The instructions of home-assistant.io tell agents to load the matching skill bef
 - `home-assistant-markdown-liquid-style` for links, images, Liquid, and other site syntax.
 - `home-assistant-yaml-style` for YAML examples.
 - `document-integration-docs` for an integration page. It takes the domain, like `/document-integration-docs <domain>` in Claude Code, and reads the triggers, conditions, and actions of the integration in core when you have core and the frontend cloned next to the documentation.
-- `document-dashboard-docs` for dashboard cards, badges, card features, views, and dashboard options. It adds live demos of cards, features, and views where the embed supports them.
+- `document-dashboard-docs` for dashboard cards, badges, card features, heading entities, views, and dashboard options. It adds live demos of cards, features, and views where the embed supports them.
 
 Two rules in those instructions matter most for AI work. Agents must not invent new dashboard, card, automation, or script examples unless you ask for them. And `document-integration-docs` must not trust the issue text or the existing docs unless core confirms them. Hold your own review to the same standard: check every option, default, and step against the code, and look at your page in the Deploy Preview. [Writing docs](/writing/) has the rest.
 
