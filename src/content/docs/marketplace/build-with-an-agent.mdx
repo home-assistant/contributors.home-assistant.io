@@ -39,7 +39,7 @@ Home Assistant changes every month, so what you remember is probably out of date
 
 ### Support older versions
 
-Set the oldest Home Assistant version it works with as `homeassistant` in `hacs.json`. When you use something newer than that, check for it before you use it, for example with `hass.config.version` or by checking that a helper exists, and keep working without it on older versions.
+Set the oldest Home Assistant version it works with as `homeassistant` in `hacs.json`. A blueprint has no `hacs.json`: set `min_version` under `homeassistant` in the blueprint itself, see [Write and share a blueprint](/marketplace/guides/blueprints/). Work the version out from the source and its history rather than guessing. When you use something newer than that, check for it before you use it, for example with `hass.config.version` or by checking that a helper exists, and keep working without it on older versions.
 
 ### Work out what to build
 
@@ -53,7 +53,7 @@ The Marketplace lists each repository as one type. An integration can still brin
 - Closest examples in the frontend: the built-in cards in `src/panels/lovelace/cards/`, their editors in `src/panels/lovelace/editor/config-elements/`, and the card features, badges, and strategies next to them.
 - Follow Home Assistant's design: [Dashboards](/design/dashboards/). Use the theme variables, support light and dark mode, and make it work on a phone. Show states, numbers, and dates with the formatters on `hass`.
 - Make it accessible: every control has an accessible name and works with a keyboard. See [Accessibility](/design/foundations/accessibility/).
-- Make it easy to add: an entry in the card picker with a preview, a default configuration from `getStubConfig()`, a visual editor (a form from `getConfigForm()` is enough for most), and a size for the sections view from `getGridOptions()`.
+- For a card, make it easy to add: an entry in the card picker with a preview, a default configuration from `getStubConfig()`, a visual editor (a form from `getConfigForm()` is enough for most), and a size for the sections view from `getGridOptions()`. Card features, badges, strategies, and view layouts register and configure differently: follow the page for the type.
 - Optional: a live demo people can try before they install, see [Show a live demo of your card](/frontend/custom-ui/demo/).
 - Packaging: [Publish a dashboard card or plugin](/marketplace/guides/dashboard/).
 
@@ -76,8 +76,8 @@ The Marketplace lists each repository as one type. An integration can still brin
 - A README in this order: what it is, screenshots in light and dark mode, how to install, then how to use and configure it.
 - Put everything only meant for GitHub, like the install steps and the install badge, between the `ha-marketplace:exclude` markers: see [Repository structure](/marketplace/reference/repository-structure/). Badges that help after the install, like one that starts the setup of an integration, stay outside them.
 - The Marketplace validation action (its repository is `hacs/action`), and for integrations hassfest, in GitHub Actions: see [Validation checks](/marketplace/reference/validation/).
-- A release workflow that builds and attaches what the Marketplace installs: see [Releases and updates](/marketplace/guides/releases/).
+- A GitHub release for every version: see [Releases and updates](/marketplace/guides/releases/). For a dashboard card or plugin, build it in a release workflow and attach the file. Integrations, themes, and template macros install from the files in the repository at the release's tag, so keep them in the paths their guide gives. An integration can ship a ZIP file instead.
 
 ### When it runs
 
-Explain how to try it in their own Home Assistant, and what to check. Then, unless they already said, ask how they'd like to go on: keep improving it, publish a release, share it as a custom repository from a link, or apply to the catalog. Point them to [Releases and updates](/marketplace/guides/releases/) and [Get into the catalog](/marketplace/guides/catalog/).
+Explain how to try it in their own Home Assistant, and what to check. Then, unless they already said, ask how they'd like to go on: keep improving it, publish a release, share it as a custom repository from a link, or apply to the catalog. Point them to [Releases and updates](/marketplace/guides/releases/) and [Get into the catalog](/marketplace/guides/catalog/). A blueprint isn't in the Marketplace: offer to keep improving it, or to share its import link, as [Write and share a blueprint](/marketplace/guides/blueprints/) explains.
