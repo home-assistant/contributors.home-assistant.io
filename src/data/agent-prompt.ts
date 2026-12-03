@@ -1,7 +1,8 @@
-// The choices of the picker on /marketplace/build-with-an-agent/. Each one
-// adds its `line` to the "What I want to build" line of the prompt. "Not
-// sure" has none: the prompt then leaves that line out, which is also the
-// prompt the page shows without script.
+// The choices of the picker on /marketplace/build-with-an-agent/. People pick
+// one, and its `line` becomes the "What I want to build" line of the prompt.
+// "Not sure" has none: the prompt then leaves that line out, which is also
+// the prompt the page shows without script. An integration with its own card
+// is one choice: the integration line says so.
 //
 // Used by src/components/docs/AgentPrompt.astro, and by its Markdown
 // version in src/lib/markdown-export.ts.
@@ -24,7 +25,7 @@ export const AGENT_PROMPT_CHOICES: AgentPromptChoice[] = [
     id: "integration",
     label: "Support for a device or service",
     detail: "A custom integration, written in Python. It can bring its own cards too.",
-    line: "support for a device or service",
+    line: "support for a device or service (it can come with its own cards)",
   },
   {
     id: "theme",
@@ -46,17 +47,9 @@ export const AGENT_PROMPT_CHOICES: AgentPromptChoice[] = [
 ];
 
 /**
- * The "What I want to build" line for the lines of the picked choices, in
- * the order of the picker, or undefined when there is nothing to say.
- * Items are separated by commas, with "and" before the last, as in
- * "something for my dashboards, and support for a device or service": the
- * comma keeps items that have an "or" of their own apart.
+ * The "What I want to build" line for the line of the picked choice, or
+ * undefined for "Not sure", which has none.
  */
-export function buildLine(lines: string[]): string | undefined {
-  if (lines.length === 0) {
-    return undefined;
-  }
-
-  const items = lines.length === 1 ? lines[0] : `${lines.slice(0, -1).join(", ")}, and ${lines.at(-1)}`;
-  return `What I want to build: ${items}.`;
+export function buildLine(line: string | undefined): string | undefined {
+  return line ? `What I want to build: ${line}.` : undefined;
 }

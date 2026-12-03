@@ -17,13 +17,13 @@ import { AGENT_PROMPT_CHOICES } from "../../data/agent-prompt";
 <agent-prompt>
   <fieldset class="picker" aria-describedby="agent-prompt-hint" hidden>
     <legend>What would you like to build?</legend>
-    <p class="hint" id="agent-prompt-hint">Pick one or more.</p>
+    <p class="hint" id="agent-prompt-hint">Pick one.</p>
     <div class="choices">
       {
         AGENT_PROMPT_CHOICES.map((choice) => (
           <label class="choice">
             <input
-              type="checkbox"
+              type="radio"
               name="build"
               value={choice.id}
               data-line={choice.line}
@@ -66,14 +66,14 @@ import { AGENT_PROMPT_CHOICES } from "../../data/agent-prompt";
         return;
       }
 
-      const boxes = [...picker.querySelectorAll<HTMLInputElement>("input[type=checkbox]")];
+      const choices = [...picker.querySelectorAll<HTMLInputElement>("input[type=radio]")];
       const update = () => {
         for (const node of this.added) {
           node.remove();
         }
         this.added = [];
 
-        const text = buildLine(boxes.filter((box) => box.checked && box.dataset.line).map((box) => box.dataset.line!));
+        const text = buildLine(choices.find((choice) => choice.checked)?.dataset.line);
         if (!text) {
           return;
         }
@@ -89,20 +89,7 @@ import { AGENT_PROMPT_CHOICES } from "../../data/agent-prompt";
         idea.before(...this.added);
       };
 
-      // "Not sure", the choice without a line, goes on its own: picking it
-      // clears the others, and picking another clears it.
-      picker.addEventListener("change", (event) => {
-        const changed = event.target as HTMLInputElement;
-        if (changed.checked) {
-          const unsure = !changed.dataset.line;
-          for (const box of boxes) {
-            if (box !== changed && (unsure || !box.dataset.line)) {
-              box.checked = false;
-            }
-          }
-        }
-        update();
-      });
+      picker.addEventListener("change", update);
 
       picker.hidden = false;
       update();
