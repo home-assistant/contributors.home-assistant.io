@@ -204,7 +204,7 @@ The instructions of home-assistant.io tell agents to load the matching skill bef
 - `home-assistant-markdown-liquid-style` for links, images, Liquid, and other site syntax.
 - `home-assistant-yaml-style` for YAML examples.
 - `document-integration-docs` for an integration page. It takes the domain, like `/document-integration-docs <domain>` in Claude Code, and reads the triggers, conditions, and actions of the integration in core when you have core and the frontend cloned next to the documentation.
-- `document-dashboard-docs` for a dashboard card, card feature, or view, and its live demos.
+- `document-dashboard-docs` for dashboard cards, badges, card features, views, and dashboard options, including their live demos.
 
 Two rules in those instructions matter most for AI work. Agents must not invent new dashboard, card, automation, or script examples unless you ask for them. And `document-integration-docs` must not trust the issue text or the existing docs unless core confirms them. Hold your own review to the same standard: check every option, default, and step against the code, and look at your page in the Deploy Preview. [Writing docs](/writing/) has the rest.
 
