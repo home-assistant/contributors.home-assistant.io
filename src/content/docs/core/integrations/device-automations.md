@@ -80,31 +80,80 @@ async def async_attach_trigger(
     )
 ```
 
-- `TRIGGER_SCHEMA` validates a trigger. Define it as a constant in the module, and Home Assistant applies it for you. Do not apply it yourself.
+- `TRIGGER_SCHEMA` validates a trigger. Define it as a constant in the module, and Home Assistant applies it for you. Do not apply it yourself, except at the start of a [dynamic validator](#dynamic-validation), and only once. `async_attach_trigger` gets a validated config; do not apply the schema to it again.
 - `async_get_triggers` lists the triggers a device supports. These are what users can pick.
 - `async_attach_trigger` makes the trigger fire. It returns a function that detaches it.
 
-If the static schema is not enough, implement `async_validate_trigger_config(hass, config)` to validate dynamically.
+If the static schema is not enough, implement `async_validate_trigger_config(hass, config)` to validate dynamically. `TRIGGER_SCHEMA` must then accept every trigger the dynamic validator accepts, see [Dynamic validation](#dynamic-validation).
 
 ## Device conditions
 
 A condition checks something about the device, like whether a light is on.
 
-- `CONDITION_SCHEMA`: extends `DEVICE_CONDITION_BASE_SCHEMA` from `homeassistant.helpers.config_validation`.
+- `CONDITION_SCHEMA`: extends `DEVICE_CONDITION_BASE_SCHEMA` from `homeassistant.helpers.config_validation`. Home Assistant applies it, do not apply it yourself, except at the start of a [dynamic validator](#dynamic-validation), and only once. `async_condition_from_config` gets a validated config; do not apply the schema to it again.
 - `async_get_conditions(hass, device_id)`: lists the conditions a device supports.
 - `async_condition_from_config(hass, config)`: returns a function that checks the condition, and returns a `bool`. It must be safe to call from the event loop.
 
-Implement `async_validate_condition_config(hass, config)` for dynamic validation.
+Implement `async_validate_condition_config(hass, config)` for dynamic validation. `CONDITION_SCHEMA` must then accept every condition the dynamic validator accepts, see [Dynamic validation](#dynamic-validation).
 
 ## Device actions
 
 An action makes the device do something, like turning on a light or rebooting the device.
 
-- `ACTION_SCHEMA`: extends `DEVICE_ACTION_BASE_SCHEMA` from `homeassistant.helpers.config_validation`. Home Assistant applies it, do not apply it yourself.
+- `ACTION_SCHEMA`: extends `DEVICE_ACTION_BASE_SCHEMA` from `homeassistant.helpers.config_validation`. Home Assistant applies it, do not apply it yourself, except at the start of a [dynamic validator](#dynamic-validation), and only once. `async_call_action_from_config` gets a validated config; do not apply the schema to it again.
 - `async_get_actions(hass, device_id)`: lists the actions a device supports.
 - `async_call_action_from_config(hass, config, variables, context)`: performs the action.
 
-Implement `async_validate_action_config(hass, config)` for dynamic validation.
+Implement `async_validate_action_config(hass, config)` for dynamic validation. `ACTION_SCHEMA` must then accept every action the dynamic validator accepts, see [Dynamic validation](#dynamic-validation).
+
+## Dynamic validation
+
+A static schema (`TRIGGER_SCHEMA`, `CONDITION_SCHEMA`, or `ACTION_SCHEMA`) can only check what is known without looking at the device, like which keys a config has and what type their values are. When a check needs runtime data, like the buttons a device has, add a dynamic validator next to the schema: `async_validate_trigger_config`, `async_validate_condition_config`, or `async_validate_action_config`.
+
+When a platform has a dynamic validator, Home Assistant calls it instead of the static schema. The dynamic validator may need data that is only there when the integration is set up. So when the config entry of the device is not loaded, Home Assistant skips the dynamic validator, and validates with the static schema alone. This happens, for example, when setup failed, when setup is being retried, when the config entry is disabled, or when the config entry was added after Home Assistant started and is not loaded yet.
+
+This gives one rule to keep: the static schema must accept every config the dynamic validator accepts. If the static schema is stricter, a valid trigger, condition, or action fails validation while the config entry is not loaded, and the automation that uses it is not set up.
+
+The simplest way to keep the rule is to start the dynamic validator with the static schema, and to put the checks that need runtime data after it:
+
+```python
+async def async_validate_trigger_config(
+    hass: HomeAssistant, config: ConfigType
+) -> ConfigType:
+    """Validate a trigger."""
+    config = TRIGGER_SCHEMA(config)
+
+    # get_buttons is a helper of the integration
+    if config[CONF_TYPE] not in get_buttons(hass, config[CONF_DEVICE_ID]):
+        raise InvalidDeviceAutomationConfig(
+            f"Device does not have button '{config[CONF_TYPE]}'"
+        )
+
+    return config
+```
+
+Conditions and actions work the same way, with `config = CONDITION_SCHEMA(config)` and `config = ACTION_SCHEMA(config)`.
+
+Apply each schema once, to the config as Home Assistant passed it. Validation converts values, for example `variables` and a templated `enabled`, and a schema rejects values it has already converted. If the validator needs a second schema, for example one for the device model, keep the result of the static schema in another name for reads and early returns, and apply the second schema to the config as passed in:
+
+```python
+async def async_validate_trigger_config(
+    hass: HomeAssistant, config: ConfigType
+) -> ConfigType:
+    """Validate a trigger."""
+    validated = TRIGGER_SCHEMA(config)
+
+    # get_device_schema is a helper of the integration
+    if (schema := get_device_schema(hass, validated[CONF_DEVICE_ID])) is None:
+        return validated
+
+    return schema(config)
+```
+
+- Keep checks that need runtime data out of the static schema. A static schema that lists the buttons of some devices rejects the buttons of all others.
+- Keep checks that do not need runtime data in the static schema, like the allowed keys and the type of each value. They then also run while the config entry is not loaded, so a broken config is reported as invalid.
+- A platform with a dynamic validator and no static schema is only checked against the base schema while the config entry is not loaded.
+- A trigger, condition, or action from the list function that still needs extra fields from the user, the ones described by `async_get_trigger_capabilities`, `async_get_condition_capabilities`, or `async_get_action_capabilities`, does not have to pass the dynamic validator or the static schema before those fields are filled in.
 
 ## Secondary device automations
 
