@@ -56,7 +56,7 @@ Everything shared this way is made and supported by you, not by the Home Assista
 
 - [hacs.json](/marketplace/reference/hacs-json/): every key of the file, and what the Marketplace does with it.
 - [Repository structure](/marketplace/reference/repository-structure/): where the files go, per type.
-- [Validation checks](/marketplace/reference/validation/): what the HACS action checks, and what the Marketplace refuses to install.
+- [Validation checks](/marketplace/reference/validation/): what the Marketplace validation action checks, and what the Marketplace refuses to install.
 
 ## Related areas
 
@@ -68,6 +68,6 @@ Everything shared this way is made and supported by you, not by the Home Assista
 ## Who to talk to
 
 - The **#developers** channel on the [Home Assistant Discord](https://www.home-assistant.io/join-chat/) is where people who build integrations and cards help each other. Can't see the channel? Under **Channels & Roles**, choose **I want to contribute dev skills to Home Assistant**.
-- Questions about the catalog, `hacs.json`, or the HACS action: the [HACS Discord server](https://discord.gg/apgchf8), and the issues of [hacs/integration](https://github.com/hacs/integration/issues).
+- Questions about the catalog, `hacs.json`, or the validation action: the [HACS Discord server](https://discord.gg/apgchf8), and the issues of [hacs/integration](https://github.com/hacs/integration/issues).
 - Blueprints are shared and discussed in the [Blueprint Exchange](https://community.home-assistant.io/c/blueprints-exchange/53) on the community forum.
 - Found a bug in the Marketplace itself? Open an issue in the [core repository](https://github.com/home-assistant/core/issues).
