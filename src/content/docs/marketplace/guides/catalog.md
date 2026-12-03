@@ -7,7 +7,7 @@ source: https://github.com/hacs/documentation/blob/main/source/docs/publish/incl
 lastVerified: 2026-12-03
 ---
 
-Any user can add your repository from a link, as a custom repository, as soon as it's on GitHub. To have it show up in the Marketplace for everyone, without a link, it needs to be in the catalog. The catalog is the [hacs/default](https://github.com/hacs/default) repository, and you get in with a pull request. The repository keeps the name it had when the catalog belonged to [HACS](/glossary/hacs/), which the Marketplace grew out of, but it's the catalog of the Marketplace.
+An administrator with a GitHub connection can add your repository from a link, as a custom repository, once it meets the [repository requirements](/marketplace/reference/repository-structure/). To have it show up in the Marketplace for everyone, without a link, it needs to be in the catalog. The catalog is the [hacs/default](https://github.com/hacs/default) repository, and you get in with a pull request. The repository keeps the name it had when the catalog belonged to [HACS](/glossary/hacs/), which the Marketplace grew out of, but it's the catalog of the Marketplace.
 
 Be ready to wait. The documentation of the catalog is honest about it: new additions take months to be reviewed. You can see where your pull request is in the [backlog](https://github.com/hacs/default/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+sort%3Acreated-asc). In the meantime, users can add your repository from a link.
 
