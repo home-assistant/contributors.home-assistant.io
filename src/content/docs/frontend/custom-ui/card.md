@@ -186,12 +186,12 @@ It returns an object with two functions. Call `update(hass)` with every new `has
 
 ## Make it accessible
 
-People use dashboards with a screen reader, with only a keyboard, or on a phone with large text. [Accessibility](/design/foundations/accessibility/), in the Design area, has the requirements and how the built-in cards meet them. For a custom card, most of it comes down to this:
+People use dashboards with a screen reader, with only a keyboard, or on a phone with large text. [Accessibility](/design/foundations/accessibility/), in the Design area, has the requirements and frontend patterns to follow. For a custom card, most of it comes down to this:
 
 - Use native elements for controls, like `<button>` and `<input>`. They work with a keyboard and tell screen readers what they are. A `<div>` with a `click` listener does neither.
 - Give every control an accessible name. A button with visible text has one. A button with only an icon needs an `aria-label`.
 - Keep a visible focus ring. When you change the look of a control, give it a `:focus-visible` style in place of the one you remove.
-- Use the theme variables for colors, so your card keeps the contrast of the theme, in light and dark.
+- Check every color pair for contrast in both light and dark themes. Prefer the theme variables so your card adapts to each theme.
 
 The same goes for [card features](/frontend/custom-ui/card-feature/), badges, and the editor of your card.
 

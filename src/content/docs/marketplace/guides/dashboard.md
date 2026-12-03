@@ -23,7 +23,7 @@ On uninstall, the Marketplace removes the files and the resource.
 
 ## One file, several building blocks
 
-One module can register more than one thing, like a card together with its own card features, a badge, a strategy, or a view layout. Define each element with `customElements.define()`, and push each entry to its own list, like `window.customCards`, `window.customCardFeatures`, `window.customBadges`, or `window.customStrategies`.
+One module can register more than one thing, like a card together with its own card features, a badge, a strategy, or a view layout. Define each element with `customElements.define()`. For types with a picker entry, also push that entry to its list, like `window.customCards`, `window.customCardFeatures`, `window.customBadges`, or `window.customStrategies`. View layouts do not have a registration list.
 
 The Marketplace installs your file and adds it as one resource, whatever it registers, so everything in it loads on every dashboard. There is no key in `hacs.json` for what the file contains: the type stays `plugin`.
 
