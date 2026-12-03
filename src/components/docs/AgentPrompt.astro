@@ -17,7 +17,10 @@ import { AGENT_PROMPT_CHOICES } from "../../data/agent-prompt";
 <agent-prompt>
   <fieldset class="picker" aria-describedby="agent-prompt-hint" hidden>
     <legend>What would you like to build?</legend>
-    <p class="hint" id="agent-prompt-hint">Pick one.</p>
+    <p class="hint" id="agent-prompt-hint">
+      Pick the one closest to your idea. Building several pieces together?
+      Pick <strong>A mix, or something bigger</strong>, and describe them in your idea.
+    </p>
     <div class="choices">
       {
         AGENT_PROMPT_CHOICES.map((choice) => (
@@ -133,7 +136,12 @@ import { AGENT_PROMPT_CHOICES } from "../../data/agent-prompt";
 
   .choices {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    /* At most three columns, so the six choices sit in two rows of three:
+       the pieces you can build on their own, then the bigger and open ones. */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(220px, calc((100% - 2 * var(--ha-space-3)) / 3)), 1fr)
+    );
     gap: var(--ha-space-3);
   }
 

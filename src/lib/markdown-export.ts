@@ -647,7 +647,7 @@ function agentPrompt(children: string): string {
   const choices = AGENT_PROMPT_CHOICES.map(({ label, detail }) => `- ${label}: ${detail}`);
 
   return [
-    `What would you like to build? Pick one. On the page, the pick adds a "What I want to build" line to the prompt, like \`${buildLine("a theme")}\`, and "Not sure" leaves that line out.`,
+    `What would you like to build? Pick the one closest to the idea, or "A mix, or something bigger" for several pieces together. On the page, the pick adds a "What I want to build" line to the prompt, like \`${buildLine("a theme")}\`, and "Not sure" leaves that line out.`,
     choices.join("\n"),
     dedent(children),
   ].join("\n\n");
