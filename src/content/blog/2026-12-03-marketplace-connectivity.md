@@ -1,7 +1,7 @@
 ---
 title: "Filter the Marketplace on connectivity"
 description: "Custom integrations can now say how they connect, like Zigbee, Bluetooth, or the cloud, and the Marketplace lets people filter on it."
-date: 2026-12-01
+date: 2026-12-03
 authors:
   - Paulus Schoutsen
 areas:
