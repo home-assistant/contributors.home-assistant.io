@@ -176,7 +176,7 @@ Both have to pass to [get into the catalog](/marketplace/guides/catalog/).
 2. Restart Home Assistant.
 3. Add your integration under **Settings** > **Devices & services**, or in YAML if it's set up that way.
 
-Home Assistant only loads Python code when it starts, so restart it after every change. The log warns that it found a custom integration that hasn't been tested by Home Assistant: that's expected. In safe mode and recovery mode, Home Assistant doesn't load custom integrations at all.
+Restart Home Assistant after every change so it loads the changed Python code. The log warns that it found a custom integration that hasn't been tested by Home Assistant: that's expected. In safe mode and recovery mode, Home Assistant doesn't load custom integrations at all.
 
 A copy made by hand is for testing only. Before you copy over a version that is already installed, keep a copy of its folder. When you're done, put that back, or install your latest release from the Marketplace. If you installed the same integration from the Marketplace before, its next update replaces your copy anyway.
 
@@ -189,9 +189,9 @@ The [development environment](/core/development/environment/) of Home Assistant 
 To let others try a new version before everyone gets it, publish it as a [pre-release](/marketplace/guides/releases/#pre-releases). Testers open your repository in the Marketplace, and select one of these from its menu:
 
 - **Include pre-releases**: from then on, their updates include your pre-releases.
-- **Install another version**: pick one version from your latest 30 releases, pre-releases included.
+- **Install another version**: pick one from the latest releases, pre-releases included.
 
-The Marketplace offers your releases, not your branches. To let people test a branch, publish a pre-release from it: on GitHub, select the branch as the target of the release.
+The version picker offers your releases, not arbitrary branches. To let people test a non-default branch, publish a pre-release from it: on GitHub, select the branch as the target of the release.
 
 ## Keep up with Home Assistant
 
