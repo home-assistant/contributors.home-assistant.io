@@ -168,32 +168,46 @@ Newer helpers are missing in older versions of Home Assistant. The color helpers
 
 A card that shows or hides its own parts, like the rows of a list, can use the same conditions as the **Visibility** tab of the card editor. `subscribeVisibility(hass, conditions, onChange, context)` evaluates them and calls `onChange` with `"visible"`, `"hidden"`, or `"unknown"`, every time the result changes. It reports `"unknown"` until Home Assistant has answered.
 
-It returns an object with two functions. Call `update(hass)` with every new `hass`, so the conditions the browser checks itself are checked again. Call `unsubscribe()` when the card is removed:
+It returns an object with two functions. Call `update(hass)` with every new `hass`, so the conditions the browser checks itself are checked again. Call `unsubscribe()` when the card is removed.
+
+Subscribe only once the card is on the page and has its first `hass`, which often arrives after `connectedCallback()`. The helpers load asynchronously, so check again after they have loaded, in case the card was removed in the meantime:
 
 ```js
-async connectedCallback() {
-  const helpers = await window.loadCardHelpers();
-  if (helpers.subscribeVisibility) {
-    this._visibility = helpers.subscribeVisibility(
-      this._hass,
-      [{ condition: "state", entity: "sun.sun", state: "above_horizon" }],
-      (result) => {
-        this._sunUp = result === "visible";
-        this._render();
-      }
-    );
-  }
+connectedCallback() {
+  this._subscribeVisibility();
 }
 
 set hass(hass) {
   this._hass = hass;
-  this._visibility?.update(hass);
+  if (this._visibility) {
+    this._visibility.update(hass);
+  } else {
+    this._subscribeVisibility();
+  }
   this._render();
 }
 
 disconnectedCallback() {
   this._visibility?.unsubscribe();
   this._visibility = undefined;
+}
+
+async _subscribeVisibility() {
+  if (this._visibility || !this._hass || !this.isConnected) {
+    return;
+  }
+  const helpers = await window.loadCardHelpers();
+  if (this._visibility || !this.isConnected || !helpers.subscribeVisibility) {
+    return;
+  }
+  this._visibility = helpers.subscribeVisibility(
+    this._hass,
+    [{ condition: "state", entity: "sun.sun", state: "above_horizon" }],
+    (result) => {
+      this._sunUp = result === "visible";
+      this._render();
+    }
+  );
 }
 ```
 
