@@ -26,14 +26,14 @@ The update entity shows the notes of your releases: the body of the GitHub relea
 ## How a release reaches users
 
 1. You publish a release on GitHub.
-2. The catalog picks it up. The data of the catalog is generated every 4 hours.
+2. The catalog picks it up. The data of the catalog is [generated every 4 hours](https://github.com/hacs/integration/blob/main/.github/workflows/generate-hacs-data.yml).
 3. The Marketplace reads the catalog every 6 hours, and the update entity shows the new version.
 
 So a release can take several hours to show up. Users who added your repository from a link, as a [custom repository](/marketplace/guides/catalog/#custom-repositories), get updates through the GitHub API instead: when Home Assistant starts, and every 48 hours after that, and only with a GitHub connection. Once your repository is in the catalog, they get updates from the catalog too.
 
 ## Pre-releases
 
-Mark a release as a pre-release on GitHub to test it with users who want to. Users only get it when they select **Include pre-releases** in the menu of your repository in the Marketplace, and only while it is newer than your latest regular release. An installed repository also has a **Pre-release** switch entity that does the same, disabled by default.
+Mark a release as a pre-release on GitHub to test it with users who want to. Users only get it when they select **Include pre-releases** in the [menu of your repository](https://github.com/home-assistant/frontend/blob/dev/src/panels/marketplace/components/ha-marketplace-repository-overflow-menu.ts) in the Marketplace, and only while it is newer than your latest regular release. An installed repository also has a **Pre-release** switch entity that does the same, disabled by default.
 
 ## Require a Home Assistant version
 
