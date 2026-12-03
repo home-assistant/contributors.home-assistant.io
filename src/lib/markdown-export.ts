@@ -13,6 +13,7 @@
 // here. Discord channels are links on the page, so they are links here too,
 // and so are repository paths in inline code.
 import { getImage } from "astro:assets";
+import { AGENT_PROMPT_CHOICES, buildLine } from "../data/agent-prompt";
 import { DISCORD_CHANNELS } from "../data/discord";
 import sourcePathIndex from "../data/source-paths.json";
 import { APIS, CORE, INTEGRATIONS, type MapLayer, NETWORK, OUTSIDE, PEOPLE, PLATFORM } from "../data/architecture-map";
@@ -404,6 +405,8 @@ async function renderComponent(
       return eventList();
     case "IntegrationCategories":
       return integrationCategories();
+    case "AgentPrompt":
+      return agentPrompt(children);
     case "Fragment":
       return children;
     // A script that sends old links of design.home-assistant.io to their
@@ -636,6 +639,18 @@ async function integrationCategories(): Promise<string> {
       ].join("\n"),
     )
     .join("\n");
+}
+
+// The picker of "Build with an agent" (AgentPrompt.astro): its choices as a
+// list, then the prompt as the page shows it before a pick.
+function agentPrompt(children: string): string {
+  const choices = AGENT_PROMPT_CHOICES.map(({ label, detail }) => `- ${label}: ${detail}`);
+
+  return [
+    `What would you like to build? Pick one or more. On the page, each pick adds to the "What I want to build" line of the prompt, like \`${buildLine(["a theme"])}\`, and "Not sure" leaves that line out.`,
+    choices.join("\n"),
+    dedent(children),
+  ].join("\n\n");
 }
 
 // The upcoming events, as the page shows them before its script runs: in

@@ -1,0 +1,214 @@
+---
+// The picker of /marketplace/build-with-an-agent/: what you want to build,
+// above the prompt to copy into a coding agent.
+//
+// The prompt is a normal fenced code block in the page, passed in as the
+// slot, so it gets the header and copy button of every code block
+// (src/lib/code-blocks.ts, src/components/CodeBlockCopy.astro). The block
+// holds the "Not sure" prompt. Without script, that is all the page shows,
+// and the picker stays hidden. With script, the picker adds the "What I want
+// to build" line to the block, so the copy button copies what you see.
+//
+// The Markdown version for agents is agentPrompt() in
+// src/lib/markdown-export.ts.
+import { AGENT_PROMPT_CHOICES } from "../../data/agent-prompt";
+---
+
+<agent-prompt>
+  <fieldset class="picker" aria-describedby="agent-prompt-hint" hidden>
+    <legend>What would you like to build?</legend>
+    <p class="hint" id="agent-prompt-hint">Pick one or more.</p>
+    <div class="choices">
+      {
+        AGENT_PROMPT_CHOICES.map((choice) => (
+          <label class="choice">
+            <input
+              type="checkbox"
+              name="build"
+              value={choice.id}
+              data-line={choice.line}
+              checked={!choice.line}
+              autocomplete="off"
+              aria-labelledby={`agent-prompt-${choice.id}`}
+              aria-describedby={`agent-prompt-${choice.id}-detail`}
+            />
+            <span class="label" id={`agent-prompt-${choice.id}`}>
+              {choice.label}
+            </span>
+            <span class="detail" id={`agent-prompt-${choice.id}-detail`}>
+              {choice.detail}
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <slot />
+</agent-prompt>
+
+<script>
+  import { buildLine } from "../../data/agent-prompt";
+
+  class AgentPrompt extends HTMLElement {
+    // The lines this added to the code block, to take out on the next pick.
+    private added: ChildNode[] = [];
+
+    connectedCallback() {
+      const picker = this.querySelector<HTMLFieldSetElement>(".picker");
+      const code = this.querySelector("pre code");
+      // Shiki puts each line of the block in a span.line, with a line break
+      // between them. The last line is "My idea:", the new line goes above
+      // it, with an empty line after it like the other paragraphs.
+      const lines = code ? [...code.querySelectorAll<HTMLElement>(":scope > .line")] : [];
+      const idea = lines.at(-1);
+      const empty = lines.find((line) => line.textContent === "");
+      if (!picker || !idea || !empty) {
+        return;
+      }
+
+      const boxes = [...picker.querySelectorAll<HTMLInputElement>("input[type=checkbox]")];
+      const update = () => {
+        for (const node of this.added) {
+          node.remove();
+        }
+        this.added = [];
+
+        const text = buildLine(boxes.filter((box) => box.checked && box.dataset.line).map((box) => box.dataset.line!));
+        if (!text) {
+          return;
+        }
+
+        const line = idea.cloneNode(true) as HTMLElement;
+        (line.querySelector("span") ?? line).textContent = text;
+        this.added = [
+          line,
+          document.createTextNode("\n"),
+          empty.cloneNode(true) as HTMLElement,
+          document.createTextNode("\n"),
+        ];
+        idea.before(...this.added);
+      };
+
+      // "Not sure", the choice without a line, goes on its own: picking it
+      // clears the others, and picking another clears it.
+      picker.addEventListener("change", (event) => {
+        const changed = event.target as HTMLInputElement;
+        if (changed.checked) {
+          const unsure = !changed.dataset.line;
+          for (const box of boxes) {
+            if (box !== changed && (unsure || !box.dataset.line)) {
+              box.checked = false;
+            }
+          }
+        }
+        update();
+      });
+
+      picker.hidden = false;
+      update();
+    }
+  }
+
+  customElements.define("agent-prompt", AgentPrompt);
+</script>
+
+<style>
+  agent-prompt {
+    display: block;
+  }
+
+  /* The prompt is text, not code: let it wrap instead of scroll, so the
+     line a pick adds and the long URL stay readable on a phone. The copy
+     button still copies the lines as they are. */
+  agent-prompt :global(pre) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .picker {
+    min-width: 0;
+    margin: 0 0 var(--ha-space-5);
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    color: var(--site-text);
+    font-size: 18px;
+    font-weight: 650;
+  }
+
+  .hint {
+    margin: var(--ha-space-1) 0 var(--ha-space-3);
+    color: var(--site-text-muted);
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--ha-space-3);
+  }
+
+  .choice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    gap: var(--ha-space-1) var(--ha-space-3);
+    padding: var(--ha-space-3) var(--ha-space-4);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius-tile);
+    background: var(--site-surface);
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .choice:hover {
+    border-color: var(--site-link);
+  }
+
+  .choice:has(input:checked) {
+    border-color: var(--site-link);
+    background: var(--site-accent-quiet);
+  }
+
+  /* The whole tile shows the focus, not only the box. */
+  .choice:has(input:focus-visible) {
+    outline: 2px solid var(--site-focus);
+    outline-offset: 2px;
+  }
+
+  input {
+    grid-row: span 2;
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0;
+    accent-color: var(--site-link);
+    cursor: pointer;
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+
+  .label {
+    color: var(--site-text);
+    font-weight: 600;
+  }
+
+  .detail {
+    color: var(--site-text-muted);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .choice:has(input:checked) .detail {
+    color: var(--site-on-accent-quiet);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+</style>
