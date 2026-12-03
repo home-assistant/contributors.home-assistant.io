@@ -83,6 +83,72 @@ The Marketplace moves that folder out of the way during an update, and puts it b
 
 On a first install, an integration with a config flow loads right away, so the user can add it without a restart. An integration set up in YAML needs a restart, and so does every update or removal of an integration that Home Assistant already loaded. The Marketplace creates a repair for that, with a button to restart.
 
+## Bring your own frontend code
+
+An integration can ship its own JavaScript for the frontend, like a custom card, or code that runs on every page, and load it itself. The repository is still an integration: the Marketplace lists it as one, installs only the integration folder, and doesn't add a [dashboard resource](/frontend/custom-ui/resources/). Your integration loads the code instead:
+
+1. Put the built JavaScript inside the integration folder, like `custom_components/my_integration/www/`. Commit the built files, or build them in your release workflow and [ship a ZIP file](/marketplace/guides/releases/#ship-a-zip-file).
+2. Add `frontend` and `http` to [`dependencies`](/core/integrations/manifest/#dependencies) in your manifest, so Home Assistant sets them up before your integration.
+3. Serve the folder with `hass.http.async_register_static_paths`, and add the script to the frontend with `add_extra_js_url`. Remove it again with `remove_extra_js_url` when the config entry unloads.
+
+```python title="__init__.py"
+from pathlib import Path
+
+from homeassistant.components.frontend import (
+    add_extra_js_url,
+    remove_extra_js_url,
+)
+from homeassistant.components.http import StaticPathConfig
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant
+from homeassistant.util.hass_dict import HassKey
+
+DOMAIN = "my_integration"
+VERSION = "1.0.0"
+STATIC_URL = f"/{DOMAIN}"
+STATIC_DIR = Path(__file__).parent / "www"
+# The version makes browsers load the new file after an update
+SCRIPT_URL = f"{STATIC_URL}/my-card.js?v={VERSION}"
+DATA_STATIC: HassKey[bool] = HassKey(f"{DOMAIN}_static")
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Serve the frontend code, and load it on every page."""
+    # A static path can't be removed, so register it once per run
+    if not hass.data.get(DATA_STATIC):
+        await hass.http.async_register_static_paths(
+            [StaticPathConfig(STATIC_URL, str(STATIC_DIR), False)]
+        )
+        hass.data[DATA_STATIC] = True
+
+    add_extra_js_url(hass, SCRIPT_URL)
+    return True
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Stop loading the frontend code."""
+    remove_extra_js_url(hass, SCRIPT_URL)
+    return True
+```
+
+Home Assistant adds the script to every page of the frontend as a JavaScript module, from the next time the browser loads Home Assistant. Register a card in it the same way as in a dashboard resource: see [custom cards](/frontend/custom-ui/card/).
+
+Loading the script from your integration isn't required. Your integration can serve the file and leave the rest to the user: your README then tells them to add its URL, like `/my_integration/my-card.js`, as a [dashboard resource](/frontend/custom-ui/resources/), or under `extra_module_url` in the `frontend` configuration in YAML:
+
+```yaml title="configuration.yaml"
+frontend:
+  extra_module_url:
+    - /my_integration/my-card.js
+```
+
+[Loading extra JavaScript](https://www.home-assistant.io/integrations/frontend/#loading-extra-javascript), in the documentation of the frontend integration, has the details.
+
+A few things to keep in mind:
+
+- `cache_headers`, the last field of `StaticPathConfig`, is `True` by default. Browsers then keep the files for a month, so a file without the version in its URL, like one your script imports, can stay old after an update. Pass `False`, as above.
+- Home Assistant keeps one set of URLs, not a count per config entry. When a second config entry unloads, it removes the script for the first one too. Set [`single_config_entry`](/core/integrations/manifest/#single_config_entry) to `true` if your integration doesn't need more than one.
+- [ha-overlay-effects](https://github.com/timmo001/ha-overlay-effects/blob/main/custom_components/overlay_effects/__init__.py) is an integration built this way.
+
 ## Link to the setup
 
 Once your integration is installed, a [My link](/glossary/my-link/) can take users straight to its setup. The `config_flow_start` link starts the [config flow](/glossary/config-flow/) of the domain you give it, in the user's own Home Assistant. The [My link creator](https://my.home-assistant.io/create-link/?redirect=config_flow_start) makes the badge for your README:
@@ -101,6 +167,31 @@ Run two GitHub Actions on every push and pull request:
 - The [HACS action](https://github.com/hacs/action) with `category: "integration"` checks what the catalog needs. See [validation checks](/marketplace/reference/validation/).
 
 Both have to pass to [get into the catalog](/marketplace/guides/catalog/).
+
+## Try it before you release
+
+### On your own Home Assistant
+
+1. Copy the `custom_components/<domain>/` folder of your repository into `custom_components/` in your Home Assistant configuration folder, the folder that has `configuration.yaml` in it. Create `custom_components/` if it isn't there yet.
+2. Restart Home Assistant.
+3. Add your integration under **Settings** > **Devices & services**, or in YAML if it's set up that way.
+
+Home Assistant only loads Python code when it starts, so restart it after every change. The log warns that it found a custom integration that hasn't been tested by Home Assistant: that's expected. In safe mode and recovery mode, Home Assistant doesn't load custom integrations at all.
+
+A copy made by hand is for testing only. Before you copy over a version that is already installed, keep a copy of its folder. When you're done, put that back, or install your latest release from the Marketplace. If you installed the same integration from the Marketplace before, its next update replaces your copy anyway.
+
+### In a development environment
+
+The [development environment](/core/development/environment/) of Home Assistant Core runs Home Assistant with the `config/` folder of your Core checkout. Put your integration in `config/custom_components/<domain>/` there, and start it with the **Run Home Assistant Core** task, or with <kbd>F5</kbd> to stop on your breakpoints. That way, you also try it against the newest development version of Home Assistant.
+
+### Let others test it
+
+To let others try a new version before everyone gets it, publish it as a [pre-release](/marketplace/guides/releases/#pre-releases). Testers open your repository in the Marketplace, and select one of these from its menu:
+
+- **Include pre-releases**: from then on, their updates include your pre-releases.
+- **Install another version**: pick one version from your latest 30 releases, pre-releases included.
+
+The Marketplace offers your releases, not your branches. To let people test a branch, publish a pre-release from it: on GitHub, select the branch as the target of the release.
 
 ## Keep up with Home Assistant
 
