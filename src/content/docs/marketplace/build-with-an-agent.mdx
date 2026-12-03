@@ -27,13 +27,13 @@ My idea:
 
 ## For the agent
 
-You're helping someone build something for Home Assistant that they can share in the Marketplace. They told you what they want to build, and their idea, in their message. This page tells you where to find what you need. It doesn't tell you how to work: plan, ask questions, and check your work the way you normally do.
+You're helping someone build something for Home Assistant that they can share in the Marketplace. They told you what they want to build, and their idea, in their message. This page tells you where to find what you need. It doesn't tell you how to work: plan, ask questions, and check your work the way you normally do. Build what they asked for: if they want nothing to set up, add no options, and suggest any at the end instead.
 
 ### Read the docs, not your memory
 
 Home Assistant changes every month, so what you remember is probably out of date. Use these instead:
 
-- **These docs.** The index is at [`/llms.txt`](/llms.txt), and the Marketplace pages are listed at [`/marketplace/llms.txt`](/marketplace/llms.txt). Every page has a Markdown version: add `index.md` to its URL.
+- **These docs.** The index is at [`/llms.txt`](/llms.txt), and the Marketplace pages are listed at [`/marketplace/llms.txt`](/marketplace/llms.txt). Every page has a Markdown version: add `index.md` to its URL. Read each page in full: if your tool only gives you a summary, download the Markdown instead, for example with `curl`.
 - **The Home Assistant source.** It shows how things are done today: the [frontend](https://github.com/home-assistant/frontend) and [Core](https://github.com/home-assistant/core). Read the `dev` branch, which is the newest. Find the part of Home Assistant that is closest to the idea, and follow how it's built.
 - **Community projects**, only when the docs and the source don't answer a question. Check what you find against the source, since many are older than the current way of doing things.
 
@@ -43,7 +43,7 @@ Set the oldest Home Assistant version it works with as `homeassistant` in `hacs.
 
 ### Work out what to build
 
-Match the idea to a type: a dashboard card, card feature, badge, dashboard strategy, view layout, theme, template macros, blueprint, or custom integration. Read the guide of that type in the Marketplace area, and the pages it links to.
+Match the idea to a type: a dashboard card, card feature, badge, dashboard strategy, view layout, theme, template macros, blueprint, or custom integration. Read the guide of that type in the Marketplace area, and the pages it links to. If Home Assistant already has something close, like the built-in Clock card, say so and what yours adds.
 
 The Marketplace lists each repository as one type. An integration can still bring its own dashboard pieces: it serves their JavaScript and loads it into the frontend with `add_extra_js_url`. Anything else that needs two types goes in two repositories.
 
@@ -61,7 +61,7 @@ The Marketplace lists each repository as one type. An integration can still brin
 
 - How it fits together: [How an integration fits in](/core/integrations/concepts/), then [the tutorial](/core/integrations/tutorial/).
 - Packaging and what's different outside Core: [Publish a custom integration](/marketplace/guides/integrations/).
-- Put the code that talks to the device or service in its own Python library.
+- Put the code that talks to the device or service in its own Python library, outside `custom_components/`, published to PyPI and listed in `requirements` in the manifest.
 - Code that runs in people's homes must be safe: see [Security](/security/).
 
 ### Themes, blueprints, and template macros
@@ -80,4 +80,4 @@ The Marketplace lists each repository as one type. An integration can still brin
 
 ### When it runs
 
-Explain how to try it in their own Home Assistant, and what to check. Then, unless they already said, ask how they'd like to go on: keep improving it, publish a release, share it as a custom repository from a link, or apply to the catalog. Point them to [Releases and updates](/marketplace/guides/releases/) and [Get into the catalog](/marketplace/guides/catalog/). A blueprint isn't in the Marketplace: offer to keep improving it, or to share its import link, as [Write and share a blueprint](/marketplace/guides/blueprints/) explains.
+Try it yourself first, in a Home Assistant of its own, such as a fresh config folder or a container, never the person's: on the newest version and on the oldest you set. Then explain how to try it in their own Home Assistant, and what to check. Then, unless they already said, ask how they'd like to go on: keep improving it, publish a release, share it as a custom repository from a link, or apply to the catalog. Point them to [Releases and updates](/marketplace/guides/releases/) and [Get into the catalog](/marketplace/guides/catalog/). A blueprint isn't in the Marketplace: offer to keep improving it, or to share its import link, as [Write and share a blueprint](/marketplace/guides/blueprints/) explains.
