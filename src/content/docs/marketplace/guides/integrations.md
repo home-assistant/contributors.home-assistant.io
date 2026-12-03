@@ -91,6 +91,8 @@ An integration can ship its own JavaScript for the frontend, like a custom card,
 2. Add `frontend` and `http` to [`dependencies`](/core/integrations/manifest/#dependencies) in your manifest, so Home Assistant sets them up before your integration.
 3. Serve the folder with `hass.http.async_register_static_paths`, and add the script to the frontend with `add_extra_js_url`. Remove it again with `remove_extra_js_url` when the config entry unloads.
 
+Home Assistant keeps each URL only once, however many config entries add it. When your integration allows more than one entry, remove the URL only when the last one unloads, as the example does.
+
 ```python title="__init__.py"
 from pathlib import Path
 
@@ -99,7 +101,7 @@ from homeassistant.components.frontend import (
     remove_extra_js_url,
 )
 from homeassistant.components.http import StaticPathConfig
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.util.hass_dict import HassKey
 
@@ -126,8 +128,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Stop loading the frontend code."""
-    remove_extra_js_url(hass, SCRIPT_URL)
+    """Stop loading the frontend code when the last entry unloads."""
+    if not any(
+        other.state is ConfigEntryState.LOADED
+        for other in hass.config_entries.async_entries(DOMAIN)
+        if other.entry_id != entry.entry_id
+    ):
+        remove_extra_js_url(hass, SCRIPT_URL)
     return True
 ```
 
