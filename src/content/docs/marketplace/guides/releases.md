@@ -3,6 +3,8 @@ title: Releases and updates
 description: How users get your new versions through the Marketplace, how to publish pre-releases, and how to keep a release from reaching a Home Assistant that is too old for it.
 sidebarLabel: Releases and updates
 order: 6
+source: https://github.com/home-assistant/core/blob/dev/homeassistant/components/marketplace/base.py
+lastVerified: 2026-12-03
 ---
 
 Users of the Marketplace get your updates under **Settings** > **Updates**, next to the updates of Home Assistant itself. Each installed repository has an update entity, with your release notes. This page explains where those versions come from, so you control what users get.
