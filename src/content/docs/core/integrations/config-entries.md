@@ -206,7 +206,7 @@ Give `ConfigEntryNotReady` and `ConfigEntryError` a translated message, so you c
 
 ### Migrations that contact a device or service
 
-Most migrations only reshape data that is already in the entry, and cannot fail. Sometimes that is not enough, and the new data has to come from the device or the cloud service, like a serial number that becomes the unique ID. Such a migration can fail in ways the others cannot, so decide what happens in each case:
+Most migrations only reshape data that is already in the entry. Sometimes that is not enough, and the new data has to come from the device or the cloud service, like a serial number that becomes the unique ID. Such a migration can fail in ways the others cannot, so decide what happens in each case:
 
 - The device or service cannot be reached: raise `ConfigEntryNotReady`. Home Assistant retries the migration later, as it does for setup.
 - The credentials are rejected: raise `ConfigEntryError`, and create a repair that asks for new credentials, stores them in the entry, and retries the migration.
@@ -249,6 +249,8 @@ async def async_migrate_entry(
             entry, unique_id=device.serial_number, version=2
         )
 ```
+
+The issue needs its own [repair flow](/core/integrations/repairs/#fix-an-issue-with-a-repair-flow) in `repairs.py`. Without one, the user can only confirm the issue, and the entry stays in `MIGRATION_ERROR`. In the flow, ask for the new credentials, store them with `async_update_entry`, and call `hass.config_entries.async_retry_migration(entry_id)`.
 
 You cannot use [reauthentication](/core/integrations/reauth-reconfigure/#reauthentication) for the rejected credentials. A reauthentication flow expects the data of the entry in its migrated shape, so Home Assistant does not start one while a migration is running, or after it failed. That goes for raising `ConfigEntryAuthFailed`, which ends in `MIGRATION_ERROR` like any other exception, for calling `entry.async_start_reauth(hass)`, and for a token refresh that the provider refuses when you use an [OAuth2](/core/integrations/oauth2/) session.
 
