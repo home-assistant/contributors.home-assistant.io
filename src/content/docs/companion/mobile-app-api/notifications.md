@@ -59,7 +59,7 @@ With `support_confirm`, every notification has a `hass_confirm_id`, and you have
 }
 ```
 
-If the confirmation doesn't come in time, Home Assistant closes the channel and sends the notification, and any other unconfirmed ones, through the push server instead. Without a push server, an app that is not connected doesn't get the notification, and the action fails with an error that the device is not connected.
+If the confirmation doesn't come in time, Home Assistant sends that notification through the push server instead and keeps the channel open for future notifications. A notification still awaiting confirmation is sent through the push server when the channel is closed, for example when the app disconnects. Without a push server, an app that is not connected doesn't get the notification, and the action fails with an error that the device is not connected.
 
 ## Through a push server
 
