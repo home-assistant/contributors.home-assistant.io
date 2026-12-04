@@ -1,6 +1,6 @@
 {
   "repository": "home-assistant/frontend",
-  "commit": "fc640e236dc3ad82dfdb533970aaa816ebe48c47",
+  "commit": "9dd88a24ced7b792daaa640842a65999561e65a5",
   "symbols": [
     {
       "id": "src/common/decorators/consume-context-entry.ts:consumeEntityStates",
@@ -45,7 +45,7 @@
       "kind": "function",
       "module": "src/common/dom/apply_themes_on_element.ts",
       "path": "src/common/dom/apply_themes_on_element.ts",
-      "line": 33,
+      "line": 38,
       "signature": "applyThemesOnElement(\n  element,\n  themes: HomeAssistant[\"themes\"],\n  selectedTheme?: string,\n  themeSettings?: Partial<HomeAssistant[\"selectedTheme\"]>,\n  main?: boolean\n)",
       "doc": "Apply a theme to an element by setting the CSS variables on it.",
       "bare": true
@@ -107,6 +107,18 @@
       "path": "src/components/input/wa-input-mixin.ts",
       "line": 207,
       "signature": "WaInputMixin.reportValidity(): boolean",
+      "doc": null,
+      "bare": true
+    },
+    {
+      "id": "src/components/list/ha-list-selectable-mixin.ts:SelectableMixin.clearSelection",
+      "name": "clearSelection",
+      "qualname": "SelectableMixin.clearSelection",
+      "kind": "method",
+      "module": "src/components/list/ha-list-selectable-mixin.ts",
+      "path": "src/components/list/ha-list-selectable-mixin.ts",
+      "line": 43,
+      "signature": "SelectableMixin.clearSelection()",
       "doc": null,
       "bare": true
     },
@@ -799,7 +811,7 @@
       "kind": "function",
       "module": "src/dialogs/more-info/state_more_info_control.ts",
       "path": "src/dialogs/more-info/state_more_info_control.ts",
-      "line": 60,
+      "line": 61,
       "signature": "importMoreInfoControl(type: string)",
       "doc": null,
       "bare": true
