@@ -84,27 +84,27 @@ async def async_attach_trigger(
 - `async_get_triggers` lists the triggers a device supports. These are what users can pick.
 - `async_attach_trigger` makes the trigger fire. It returns a function that detaches it.
 
-If the static schema is not enough, implement `async_validate_trigger_config(hass, config)` to validate dynamically. `TRIGGER_SCHEMA` must then accept every trigger the dynamic validator accepts, see [Dynamic validation](#dynamic-validation).
+If the static schema is not enough, implement `async_validate_trigger_config(hass, config)` to validate dynamically. `TRIGGER_SCHEMA` must then accept every trigger the dynamic validator accepts, as described in [Dynamic validation](#dynamic-validation).
 
 ## Device conditions
 
 A condition checks something about the device, like whether a light is on.
 
-- `CONDITION_SCHEMA`: extends `DEVICE_CONDITION_BASE_SCHEMA` from `homeassistant.helpers.config_validation`. Home Assistant applies it, do not apply it yourself, except at the start of a [dynamic validator](#dynamic-validation), and only once. `async_condition_from_config` gets a validated config; do not apply the schema to it again.
+- `CONDITION_SCHEMA`: extends `DEVICE_CONDITION_BASE_SCHEMA` from `homeassistant.helpers.config_validation`. Home Assistant applies it for you. Do not apply it yourself, except at the start of a [dynamic validator](#dynamic-validation), and only once. `async_condition_from_config` gets a validated config; do not apply the schema to it again.
 - `async_get_conditions(hass, device_id)`: lists the conditions a device supports.
 - `async_condition_from_config(hass, config)`: returns a function that checks the condition, and returns a `bool`. It must be safe to call from the event loop.
 
-Implement `async_validate_condition_config(hass, config)` for dynamic validation. `CONDITION_SCHEMA` must then accept every condition the dynamic validator accepts, see [Dynamic validation](#dynamic-validation).
+Implement `async_validate_condition_config(hass, config)` for dynamic validation. `CONDITION_SCHEMA` must then accept every condition the dynamic validator accepts, as described in [Dynamic validation](#dynamic-validation).
 
 ## Device actions
 
 An action makes the device do something, like turning on a light or rebooting the device.
 
-- `ACTION_SCHEMA`: extends `DEVICE_ACTION_BASE_SCHEMA` from `homeassistant.helpers.config_validation`. Home Assistant applies it, do not apply it yourself, except at the start of a [dynamic validator](#dynamic-validation), and only once. `async_call_action_from_config` gets a validated config; do not apply the schema to it again.
+- `ACTION_SCHEMA`: extends `DEVICE_ACTION_BASE_SCHEMA` from `homeassistant.helpers.config_validation`. Home Assistant applies it for you. Do not apply it yourself, except at the start of a [dynamic validator](#dynamic-validation), and only once. `async_call_action_from_config` gets a validated config; do not apply the schema to it again.
 - `async_get_actions(hass, device_id)`: lists the actions a device supports.
 - `async_call_action_from_config(hass, config, variables, context)`: performs the action.
 
-Implement `async_validate_action_config(hass, config)` for dynamic validation. `ACTION_SCHEMA` must then accept every action the dynamic validator accepts, see [Dynamic validation](#dynamic-validation).
+Implement `async_validate_action_config(hass, config)` for dynamic validation. `ACTION_SCHEMA` must then accept every action the dynamic validator accepts, as described in [Dynamic validation](#dynamic-validation).
 
 ## Dynamic validation
 
