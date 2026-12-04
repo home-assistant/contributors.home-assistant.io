@@ -415,7 +415,7 @@ The `wifi` block takes:
 | Key | Type | Description |
 | --- | --- | --- |
 | `mode` | string | `infrastructure`, `mesh`, `adhoc`, or `ap`. Default `infrastructure` |
-| `auth` | string | `open`, `wep`, or `wpa-psk`. Default `open` |
+| `auth` | string | `open`, `wep`, `wpa-psk`, or `sae` (WPA3-Personal). Default `open` |
 | `ssid` | string | Name of the network |
 | `psk` | string | Password of the network |
 
