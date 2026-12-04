@@ -193,7 +193,7 @@ For a new card, the project recommends the Marketplace first, see [share it](/fr
 3. Put every visible string through the translation system, as `ha-frontend-user-facing-text` explains.
 4. Run `pnpm lint` and `pnpm test`, and try the card yourself in light and dark mode and on a phone. Add screenshots or a short video to the pull request: the frontend template asks for them.
 
-A custom card in your own repository has no skills to load. The [custom card guide](/frontend/custom-ui/card/) is the reference there.
+A custom card in your own repository has no skills to load. The [custom card guide](/frontend/custom-ui/card/) is the reference there, and [Build with an agent](/marketplace/build-with-an-agent/) gives you a prompt that points your agent to it and the other pages it needs.
 
 ### Write documentation on home-assistant.io
 
