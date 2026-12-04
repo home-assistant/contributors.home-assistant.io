@@ -57,6 +57,7 @@ This runs on every push and pull request, every night, and when you start it by 
 | `images` | The README has images. |
 | `information` | The repository has an information file, like a README. |
 | `integration_categories` | The `categories` in the manifest of an integration are valid: known [integration categories](/core/integrations/categories/), one to three, without duplicates. A manifest without `categories` only gets a warning. |
+| `integration_connectivity` | The `connectivity` in the manifest of an integration is valid: known [connectivity values](/core/integrations/connectivity/), at least one, without duplicates. A manifest without `connectivity` passes. |
 | `integration_manifest` | The `manifest.json` of an integration has `codeowners`, `documentation`, `domain`, `issue_tracker`, `name`, and `version`. |
 | `issues` | Issues are turned on. |
 | `license` | The repository has a license that GitHub can identify, and that the [Open Source Initiative](https://opensource.org/licenses) approves. |

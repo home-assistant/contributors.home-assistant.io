@@ -48,6 +48,18 @@ Add `categories` to your manifest: one to three [integration categories](/glossa
 
 Pick them the same way as an integration in core does. [Integration categories](/core/integrations/categories/) has every category, and how to choose. The Marketplace validation action checks them: a missing key is a warning, an unknown category fails the check.
 
+## Connectivity
+
+Add `connectivity` to your manifest: how Home Assistant reaches the devices or service of your integration, like `zigbee`, `bluetooth`, or `cloud`. It's optional, but the catalog includes it in the data it publishes, and people can filter on it in the Marketplace.
+
+```json title="manifest.json"
+{
+  "connectivity": ["bluetooth", "cloud"]
+}
+```
+
+[Integration connectivity](/core/integrations/connectivity/) has every value, and how to choose. The catalog leaves out values it doesn't know, so a typo means your integration doesn't show up under that filter. Hassfest warns about them, and the HACS action fails on them. A missing key is fine.
+
 ## Pick a domain that is yours
 
 The `domain` is the folder name, and what Home Assistant knows your integration by. Pick one that no integration in core uses.
