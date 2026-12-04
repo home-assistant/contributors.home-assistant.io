@@ -33,7 +33,7 @@ So a release can take several hours to show up. Users who added your repository 
 
 ## Pre-releases
 
-Mark a release as a pre-release on GitHub to test it with users who want to. Users only get it when they select **Include pre-releases** in the [menu of your repository](https://github.com/home-assistant/frontend/blob/dev/src/panels/marketplace/components/ha-marketplace-repository-overflow-menu.ts) in the Marketplace, and only while it is newer than your latest regular release. An installed repository also has a **Pre-release** switch entity that does the same, disabled by default.
+Mark a release as a pre-release on GitHub to test it with users who want to. Users get it as an update when they select **Include pre-releases** in the [menu of your repository](https://github.com/home-assistant/frontend/blob/dev/src/panels/marketplace/components/ha-marketplace-repository-overflow-menu.ts) in the Marketplace, and only while it is newer than your latest regular release. An installed repository also has a **Pre-release** switch entity that does the same, disabled by default. Users can also select a pre-release manually in the version picker, including one older than the latest regular release, without enabling pre-release updates.
 
 ## Require a Home Assistant version
 
