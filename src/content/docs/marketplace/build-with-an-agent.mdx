@@ -2,8 +2,6 @@
 title: Build with an agent
 description: Copy a prompt for your coding agent to start building a card, an integration, a theme, or a blueprint for the Marketplace. The rest of this page is what your agent reads.
 order: 3
-source: https://github.com/home-assistant/frontend/tree/dev/src/panels/lovelace
-lastVerified: 2026-12-03
 ---
 
 import AgentPrompt from "../../../components/docs/AgentPrompt.astro";
@@ -39,7 +37,7 @@ Home Assistant changes every month, so what you remember is probably out of date
 
 ### Support older versions
 
-Set the oldest Home Assistant version it works with as `homeassistant` in `hacs.json`. A blueprint has no `hacs.json`: set `min_version` under `homeassistant` in the blueprint itself, see [Write and share a blueprint](/marketplace/guides/blueprints/). Work the version out from the source and its history rather than guessing. When you use something newer than that, check for it before you use it, for example with `hass.config.version` or by checking that a helper exists, and keep working without it on older versions.
+Set the oldest Home Assistant version it works with as `homeassistant` in `hacs.json`. A blueprint has no `hacs.json`: set `min_version` under `homeassistant` in the blueprint itself, see [Write and share a blueprint](/marketplace/guides/blueprints/). Work the version out from the source and its history rather than guessing. When you use something newer than that, check for it before you use it, for example with `hass.config.version` or by checking that a helper exists, and keep working without it on older versions. The `dev` branch also has changes that aren't in a release yet: anything that isn't in the latest release needs the same check.
 
 ### Work out what to build
 
@@ -80,4 +78,4 @@ The Marketplace lists each repository as one type. An integration can still brin
 
 ### When it runs
 
-Try it yourself first, in a Home Assistant of its own, such as a fresh config folder or a container, never the person's: on the newest version and on the oldest you set. Then explain how to try it in their own Home Assistant, and what to check. Then, unless they already said, ask how they'd like to go on: keep improving it, publish a release, share it as a custom repository from a link, or apply to the catalog. Point them to [Releases and updates](/marketplace/guides/releases/) and [Get into the catalog](/marketplace/guides/catalog/). A blueprint isn't in the Marketplace: offer to keep improving it, or to share its import link, as [Write and share a blueprint](/marketplace/guides/blueprints/) explains.
+Try it yourself first, in a Home Assistant of its own, such as a fresh config folder or a container, never the person's: on the newest version and on the oldest you set. Then explain how to try it in their own Home Assistant, and what to check. Before you suggest a release, remind them that they publish and support what you built, not the Home Assistant project, so they should understand it and be ready to answer issues, as the [Marketplace overview](/marketplace/) says. Then, unless they already said, ask how they'd like to go on: keep improving it, publish a release, share it as a custom repository from a link, or apply to the catalog. Point them to [Releases and updates](/marketplace/guides/releases/) and [Get into the catalog](/marketplace/guides/catalog/). A blueprint isn't in the Marketplace: offer to keep improving it, or to share its import link, as [Write and share a blueprint](/marketplace/guides/blueprints/) explains.
