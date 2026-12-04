@@ -33,9 +33,9 @@ You're helping someone build something for Home Assistant that they can share in
 
 Home Assistant changes every month, so what you remember is probably out of date. Use these instead:
 
-- **These docs.** The index is at [`/llms.txt`](/llms.txt), and the Marketplace pages are listed at [`/marketplace/llms.txt`](/marketplace/llms.txt). Every page has a Markdown version: add `index.md` to its URL. Read each page in full: if your tool only gives you a summary, download the Markdown instead, for example with `curl`.
-- **The Home Assistant source.** It shows how things are done today: the [frontend](https://github.com/home-assistant/frontend) and [Core](https://github.com/home-assistant/core). Read the `dev` branch, which is the newest. Find the part of Home Assistant that is closest to the idea, and follow how it's built.
-- **Community projects**, only when the docs and the source don't answer a question. Check what you find against the source, since many are older than the current way of doing things.
+- _These docs._ The index is at [`/llms.txt`](/llms.txt), and the Marketplace pages are listed at [`/marketplace/llms.txt`](/marketplace/llms.txt). Every page has a Markdown version: add `index.md` to its URL. Read each page in full: if your tool only gives you a summary, download the Markdown instead, for example with `curl`.
+- _The Home Assistant source._ It shows how things are done today: the [frontend](https://github.com/home-assistant/frontend) and [Core](https://github.com/home-assistant/core). Read the `dev` branch, which is the newest. Find the part of Home Assistant that is closest to the idea, and follow how it's built.
+- _Community projects_, only when the docs and the source don't answer a question. Check what you find against the source, since many are older than the current way of doing things.
 
 ### Support older versions
 
@@ -51,7 +51,7 @@ The Marketplace lists each repository as one type. An integration can still brin
 
 - How to build: [Custom cards and more](/frontend/custom-ui/) and the page for the type.
 - Closest examples in the frontend: the built-in cards in `src/panels/lovelace/cards/`, their editors in `src/panels/lovelace/editor/config-elements/`, and the card features, badges, and strategies next to them.
-- Follow Home Assistant's design: [Dashboards](/design/dashboards/). Use the theme variables, support light and dark mode, and make it work on a phone. Show states, numbers, and dates with the formatters on `hass`.
+- Follow Home Assistant's design: [Dashboards](/design/dashboards/). Use the theme variables, support light and dark mode, and make it work on a phone. Format entity states and attributes with `hass.formatEntityState()` and `hass.formatEntityAttributeValue()`. For standalone numbers and dates, follow the frontend's locale-aware formatting and respect the person's formatting and time zone preferences.
 - Make it accessible: every control has an accessible name and works with a keyboard. See [Accessibility](/design/foundations/accessibility/).
 - For a card, make it easy to add: an entry in the card picker with a preview, a default configuration from `getStubConfig()`, a visual editor (a form from `getConfigForm()` is enough for most), and a size for the sections view from `getGridOptions()`. Card features, badges, strategies, and view layouts register and configure differently: follow the page for the type.
 - Optional: a live demo people can try before they install, see [Show a live demo of your card](/frontend/custom-ui/demo/).
