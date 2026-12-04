@@ -1,9 +1,8 @@
 // The choices of the picker on /marketplace/build-with-an-agent/. People pick
 // one, and its `line` becomes the "What I want to build" line of the prompt.
 // "Not sure" has none: the prompt then leaves that line out, which is also
-// the prompt the page shows without script. An integration with its own card
-// is one choice: the integration line says so. Other combinations pick "A mix,
-// or something bigger", and the person describes the pieces in their idea.
+// the prompt the page shows without script. Combinations pick "A mix, or
+// something bigger", and the person describes the pieces in their idea.
 //
 // The order runs from the smallest piece to the biggest, then the two open
 // choices, so the picker reads as three pieces you can build on their own,
@@ -41,8 +40,8 @@ export const AGENT_PROMPT_CHOICES: AgentPromptChoice[] = [
   {
     id: "integration",
     label: "Support for a device or service",
-    detail: "A custom integration, written in Python. It can bring its own cards too.",
-    line: "support for a device or service (it can come with its own cards)",
+    detail: "A custom integration, written in Python.",
+    line: "support for a device or service",
   },
   {
     id: "mix",

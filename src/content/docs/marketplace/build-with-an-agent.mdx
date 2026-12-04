@@ -43,7 +43,7 @@ Set the oldest Home Assistant version it works with as `homeassistant` in `hacs.
 
 Match the idea to a type: a dashboard card, card feature, badge, dashboard strategy, view layout, theme, template macros, blueprint, or custom integration. Read the guide of that type in the Marketplace area, and the pages it links to. If Home Assistant already has something close, like the built-in Clock card, say so and what yours adds.
 
-The Marketplace lists each repository as one type. An integration can still bring its own dashboard pieces: it serves their JavaScript and loads it into the frontend with `add_extra_js_url`. Anything else that needs two types goes in two repositories.
+The Marketplace lists each repository as one type. An integration can still load JavaScript of its own into the frontend with `add_extra_js_url`, for something that belongs to the integration, like an overlay. Do not ship cards that way: that JavaScript loads with the frontend for every user, whether they use the cards or not, and slows it down. Anything that needs two types goes in two repositories.
 
 ### Dashboard cards and other dashboard pieces
 
