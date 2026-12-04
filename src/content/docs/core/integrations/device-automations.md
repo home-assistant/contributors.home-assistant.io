@@ -112,6 +112,8 @@ A static schema (`TRIGGER_SCHEMA`, `CONDITION_SCHEMA`, or `ACTION_SCHEMA`) can o
 
 When a platform has a dynamic validator, Home Assistant calls it instead of the static schema. The dynamic validator may need data that is only there when the integration is set up. So when the config entry of the device is not loaded, Home Assistant skips the dynamic validator, and validates with the static schema alone. This happens, for example, when setup failed, when setup is being retried, when the config entry is disabled, or when the config entry was added after Home Assistant started and is not loaded yet.
 
+Device actions of entity integrations, like `light` or `switch`, are the exception. Their devices belong to other integrations, so Home Assistant always calls their dynamic validator, whether a config entry is loaded or not.
+
 This gives one rule to keep: the static schema must accept every config the dynamic validator accepts. If the static schema is stricter, a valid trigger, condition, or action fails validation while the config entry is not loaded, and the automation that uses it is not set up.
 
 The simplest way to keep the rule is to start the dynamic validator with the static schema, and to put the checks that need runtime data after it:
@@ -152,7 +154,7 @@ async def async_validate_trigger_config(
 
 - Keep checks that need runtime data out of the static schema. A static schema that lists the buttons of some devices rejects the buttons of all others.
 - Keep checks that do not need runtime data in the static schema, like the allowed keys and the type of each value. They then also run while the config entry is not loaded, so a broken config is reported as invalid.
-- A platform with a dynamic validator and no static schema is only checked against the base schema while the config entry is not loaded.
+- A platform with a dynamic validator and no static schema is only checked against the base schema while the config entry is not loaded. This does not apply to device actions of entity integrations, which are always checked by their dynamic validator.
 - A trigger, condition, or action from the list function that still needs extra fields from the user, the ones described by `async_get_trigger_capabilities`, `async_get_condition_capabilities`, or `async_get_action_capabilities`, does not have to pass the dynamic validator or the static schema before those fields are filled in.
 
 ## Secondary device automations
