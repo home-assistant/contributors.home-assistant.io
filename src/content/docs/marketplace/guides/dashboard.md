@@ -7,7 +7,7 @@ order: 2
 
 Cards, card features, badges, view layouts, and dashboard strategies are JavaScript modules that Home Assistant loads into the frontend. How to build them is in [Custom cards and more](/frontend/custom-ui/), in the Frontend area. This page covers how to package one, so the Marketplace can install it.
 
-The catalog, `hacs.json`, and the HACS action call this type `plugin`. The Marketplace shows it as **Dashboard**. It is the same thing.
+The catalog, `hacs.json`, and the Marketplace validation action call this type `plugin`. The Marketplace shows it as **Dashboard**. It is the same thing.
 
 ## What the Marketplace does with it
 
@@ -96,7 +96,7 @@ To let people try your card before they install it, put a [live demo](/frontend/
 
 ## Check it in your repository
 
-Run the [HACS action](https://github.com/hacs/action) with `category: "plugin"` on every push and pull request. See [validation checks](/marketplace/reference/validation/).
+Run the Marketplace validation action, [hacs/action](https://github.com/hacs/action), with `category: "plugin"` on every push and pull request. See [validation checks](/marketplace/reference/validation/).
 
 ## Bring it to the frontend
 

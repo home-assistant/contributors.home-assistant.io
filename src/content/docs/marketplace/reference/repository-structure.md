@@ -32,7 +32,7 @@ Keep an eye on every print: progress, temperatures, and the camera...
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
-Add this repository in the Marketplace, or install it through HACS.
+Add this repository in the Marketplace from a link.
 <!-- ha-marketplace:exclude-end -->
 
 ...
@@ -64,7 +64,7 @@ README.md
 
 - One integration per repository, in `custom_components/<domain>/`. The Marketplace takes the first folder in `custom_components/`.
 - Everything the integration needs is inside that folder.
-- `manifest.json` has a `domain` with only lowercase letters, numbers, underscores, and hyphens, and a `version`. HACS also requires `documentation`, `issue_tracker`, `codeowners`, and `name`.
+- `manifest.json` has a `domain` with only lowercase letters, numbers, underscores, and hyphens, and a `version`. The Marketplace validation action and the catalog also require `documentation`, `issue_tracker`, `codeowners`, and `name`.
 - With `content_in_root`, the files of the integration are in the root of the repository instead.
 - Installed to `custom_components/<domain>/`.
 
