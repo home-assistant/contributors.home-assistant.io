@@ -96,176 +96,210 @@ When you ask for a new tier, copy the checklist of that tier and of every tier b
 ## Bronze
 
 - [ ] [`action-setup`](
-  /core/quality-scale/action-setup/):
+  https://contributors.home-assistant.io/core/quality-scale/action-setup/):):
   Register actions in async_setup
 - [ ] [`appropriate-polling`](
-  /core/quality-scale/appropriate-polling/):
+  https://contributors.home-assistant.io/core/quality-scale/appropriate-polling/
+  ):
   Poll at an appropriate interval
 - [ ] [`brands`](
-  /core/quality-scale/brands/):
+  https://contributors.home-assistant.io/core/quality-scale/brands/):):
   Provide brand assets
 - [ ] [`common-modules`](
-  /core/quality-scale/common-modules/):
+  https://contributors.home-assistant.io/core/quality-scale/common-modules/):):
   Put common patterns in common modules
 - [ ] [`config-flow`](
-  /core/quality-scale/config-flow/):
+  https://contributors.home-assistant.io/core/quality-scale/config-flow/):):
   Set up from the UI with a config flow
   - [ ] Uses `data_description` to give context to fields
   - [ ] Uses `ConfigEntry.data` and `ConfigEntry.options` correctly
 - [ ] [`config-flow-test-coverage`](
-  /core/quality-scale/config-flow-test-coverage/):
+https://contributors.home-assistant.io/core/quality-scale/config-flow-test-coverage/
+  ):
   Test the config flow fully
 - [ ] [`dependency-transparency`](
-  /core/quality-scale/dependency-transparency/):
+https://contributors.home-assistant.io/core/quality-scale/dependency-transparency/
+  ):
   Use transparent dependencies
 - [ ] [`docs-actions`](
-  /core/quality-scale/docs-actions/):
+  https://contributors.home-assistant.io/core/quality-scale/docs-actions/):):
   Document the actions
 - [ ] [`docs-conditions`](
-  /core/quality-scale/docs-conditions/):
+  https://contributors.home-assistant.io/core/quality-scale/docs-conditions/):):
   Document the conditions
 - [ ] [`docs-high-level-description`](
-  /core/quality-scale/docs-high-level-description/):
+https://contributors.home-assistant.io/core/quality-scale/docs-high-level-description/
+  ):
   Describe the brand, product, or service
 - [ ] [`docs-installation-instructions`](
-  /core/quality-scale/docs-installation-instructions/):
+https://contributors.home-assistant.io/core/quality-scale/docs-installation-instructions/
+  ):
   Document the installation
 - [ ] [`docs-removal-instructions`](
-  /core/quality-scale/docs-removal-instructions/):
+https://contributors.home-assistant.io/core/quality-scale/docs-removal-instructions/
+  ):
   Document how to remove the integration
 - [ ] [`docs-triggers`](
-  /core/quality-scale/docs-triggers/):
+  https://contributors.home-assistant.io/core/quality-scale/docs-triggers/):):
   Document the triggers
 - [ ] [`entity-event-setup`](
-  /core/quality-scale/entity-event-setup/):
+  https://contributors.home-assistant.io/core/quality-scale/entity-event-setup/
+  ):
   Subscribe to events in the entity lifecycle
 - [ ] [`entity-unique-id`](
-  /core/quality-scale/entity-unique-id/):
+  https://contributors.home-assistant.io/core/quality-scale/entity-unique-id/):
+  ):
   Give entities a unique ID
 - [ ] [`has-entity-name`](
-  /core/quality-scale/has-entity-name/):
+  https://contributors.home-assistant.io/core/quality-scale/has-entity-name/):):
   Use has_entity_name
 - [ ] [`runtime-data`](
-  /core/quality-scale/runtime-data/):
+  https://contributors.home-assistant.io/core/quality-scale/runtime-data/):):
   Store runtime data in runtime_data
 - [ ] [`test-before-configure`](
-  /core/quality-scale/test-before-configure/):
+https://contributors.home-assistant.io/core/quality-scale/test-before-configure/
+  ):
   Test the connection in the config flow
 - [ ] [`test-before-setup`](
-  /core/quality-scale/test-before-setup/):
+  https://contributors.home-assistant.io/core/quality-scale/test-before-setup/):
+  ):
   Check the connection during setup
 - [ ] [`unique-config-entry`](
-  /core/quality-scale/unique-config-entry/):
+  https://contributors.home-assistant.io/core/quality-scale/unique-config-entry/
+  ):
   Prevent duplicate config entries
 
 ## Silver
 
 - [ ] [`action-exceptions`](
-  /core/quality-scale/action-exceptions/):
+  https://contributors.home-assistant.io/core/quality-scale/action-exceptions/):
+  ):
   Raise exceptions when actions fail
 - [ ] [`config-entry-unloading`](
-  /core/quality-scale/config-entry-unloading/):
+https://contributors.home-assistant.io/core/quality-scale/config-entry-unloading/
+  ):
   Support unloading the config entry
 - [ ] [`docs-configuration-parameters`](
-  /core/quality-scale/docs-configuration-parameters/):
+https://contributors.home-assistant.io/core/quality-scale/docs-configuration-parameters/
+  ):
   Document the options
 - [ ] [`docs-installation-parameters`](
-  /core/quality-scale/docs-installation-parameters/):
+https://contributors.home-assistant.io/core/quality-scale/docs-installation-parameters/
+  ):
   Document the setup parameters
 - [ ] [`entity-unavailable`](
-  /core/quality-scale/entity-unavailable/):
+  https://contributors.home-assistant.io/core/quality-scale/entity-unavailable/
+  ):
   Mark entities unavailable when appropriate
 - [ ] [`integration-owner`](
-  /core/quality-scale/integration-owner/):
+  https://contributors.home-assistant.io/core/quality-scale/integration-owner/):
+  ):
   Have an integration owner
 - [ ] [`log-when-unavailable`](
-  /core/quality-scale/log-when-unavailable/):
+https://contributors.home-assistant.io/core/quality-scale/log-when-unavailable/
+  ):
   Log once when unavailable, and once when back
 - [ ] [`parallel-updates`](
-  /core/quality-scale/parallel-updates/):
+  https://contributors.home-assistant.io/core/quality-scale/parallel-updates/):
+  ):
   Set the number of parallel updates
 - [ ] [`reauthentication-flow`](
-  /core/quality-scale/reauthentication-flow/):
+https://contributors.home-assistant.io/core/quality-scale/reauthentication-flow/
+  ):
   Reauthenticate from the UI
 - [ ] [`test-coverage`](
-  /core/quality-scale/test-coverage/):
+  https://contributors.home-assistant.io/core/quality-scale/test-coverage/):):
   Test more than 95% of the code
 
 ## Gold
 
 - [ ] [`devices`](
-  /core/quality-scale/devices/):
+  https://contributors.home-assistant.io/core/quality-scale/devices/):):
   Create devices
 - [ ] [`diagnostics`](
-  /core/quality-scale/diagnostics/):
+  https://contributors.home-assistant.io/core/quality-scale/diagnostics/):):
   Implement diagnostics
 - [ ] [`discovery`](
-  /core/quality-scale/discovery/):
+  https://contributors.home-assistant.io/core/quality-scale/discovery/):):
   Support discovery
 - [ ] [`discovery-update-info`](
-  /core/quality-scale/discovery-update-info/):
+https://contributors.home-assistant.io/core/quality-scale/discovery-update-info/
+  ):
   Update network information from discovery
 - [ ] [`docs-data-update`](
-  /core/quality-scale/docs-data-update/):
+  https://contributors.home-assistant.io/core/quality-scale/docs-data-update/):
+  ):
   Document how data is updated
 - [ ] [`docs-examples`](
-  /core/quality-scale/docs-examples/):
+  https://contributors.home-assistant.io/core/quality-scale/docs-examples/):):
   Document automation examples
 - [ ] [`docs-known-limitations`](
-  /core/quality-scale/docs-known-limitations/):
+https://contributors.home-assistant.io/core/quality-scale/docs-known-limitations/
+  ):
   Document known limitations
 - [ ] [`docs-supported-devices`](
-  /core/quality-scale/docs-supported-devices/):
+https://contributors.home-assistant.io/core/quality-scale/docs-supported-devices/
+  ):
   Document supported devices
 - [ ] [`docs-supported-functions`](
-  /core/quality-scale/docs-supported-functions/):
+https://contributors.home-assistant.io/core/quality-scale/docs-supported-functions/
+  ):
   Document supported functionality
 - [ ] [`docs-troubleshooting`](
-  /core/quality-scale/docs-troubleshooting/):
+https://contributors.home-assistant.io/core/quality-scale/docs-troubleshooting/
+  ):
   Document troubleshooting
 - [ ] [`docs-use-cases`](
-  /core/quality-scale/docs-use-cases/):
+  https://contributors.home-assistant.io/core/quality-scale/docs-use-cases/):):
   Document use cases
 - [ ] [`dynamic-devices`](
-  /core/quality-scale/dynamic-devices/):
+  https://contributors.home-assistant.io/core/quality-scale/dynamic-devices/):):
   Add new devices automatically
 - [ ] [`entity-category`](
-  /core/quality-scale/entity-category/):
+  https://contributors.home-assistant.io/core/quality-scale/entity-category/):):
   Assign entity categories
 - [ ] [`entity-device-class`](
-  /core/quality-scale/entity-device-class/):
+  https://contributors.home-assistant.io/core/quality-scale/entity-device-class/
+  ):
   Use device classes
 - [ ] [`entity-disabled-by-default`](
-  /core/quality-scale/entity-disabled-by-default/):
+https://contributors.home-assistant.io/core/quality-scale/entity-disabled-by-default/
+  ):
   Disable noisy or less popular entities
 - [ ] [`entity-translations`](
-  /core/quality-scale/entity-translations/):
+  https://contributors.home-assistant.io/core/quality-scale/entity-translations/
+  ):
   Translate entity names
 - [ ] [`exception-translations`](
-  /core/quality-scale/exception-translations/):
+https://contributors.home-assistant.io/core/quality-scale/exception-translations/
+  ):
   Translate exception messages
 - [ ] [`icon-translations`](
-  /core/quality-scale/icon-translations/):
+  https://contributors.home-assistant.io/core/quality-scale/icon-translations/):
+  ):
   Use icon translations
 - [ ] [`reconfiguration-flow`](
-  /core/quality-scale/reconfiguration-flow/):
+https://contributors.home-assistant.io/core/quality-scale/reconfiguration-flow/
+  ):
   Reconfigure from the UI
 - [ ] [`repair-issues`](
-  /core/quality-scale/repair-issues/):
+  https://contributors.home-assistant.io/core/quality-scale/repair-issues/):):
   Raise repair issues when the user needs to act
 - [ ] [`stale-devices`](
-  /core/quality-scale/stale-devices/):
+  https://contributors.home-assistant.io/core/quality-scale/stale-devices/):):
   Remove stale devices
 
 ## Platinum
 
 - [ ] [`async-dependency`](
-  /core/quality-scale/async-dependency/):
+  https://contributors.home-assistant.io/core/quality-scale/async-dependency/):
+  ):
   Use an async dependency
 - [ ] [`inject-websession`](
-  /core/quality-scale/inject-websession/):
+  https://contributors.home-assistant.io/core/quality-scale/inject-websession/):
+  ):
   Pass in the web session
 - [ ] [`strict-typing`](
-  /core/quality-scale/strict-typing/):
+  https://contributors.home-assistant.io/core/quality-scale/strict-typing/):):
   Use strict typing
 ```
