@@ -37,7 +37,7 @@ Home Assistant changes every month, so what you remember is probably out of date
 
 ### Support older versions
 
-Set the oldest Home Assistant version it works with as `homeassistant` in `hacs.json`. A blueprint has no `hacs.json`: set `min_version` under `homeassistant` in the blueprint itself, see [Write and share a blueprint](/marketplace/guides/blueprints/). Work the version out from the source and its history rather than guessing. When you use something newer than that, check for it before you use it, for example with `hass.config.version` or by checking that a helper exists, and keep working without it on older versions. The `dev` branch also has changes that aren't in a release yet: anything that isn't in the latest release needs the same check.
+Set the oldest Home Assistant version it works with as `homeassistant` in `hacs.json`. A blueprint has no `hacs.json`: set `min_version` under `homeassistant` in the blueprint itself, see [Write and share a blueprint](/marketplace/guides/blueprints/). Work the version out from the source and its history rather than guessing. When you use something newer than that, check for it before you use it, for example with `hass.config.version` in the frontend, `homeassistant.const.__version__` in Python, or by checking that a helper exists, and keep working without it on older versions. The `dev` branch also has changes that aren't in a release yet: anything that isn't in the latest release needs the same check.
 
 ### Work out what to build
 
