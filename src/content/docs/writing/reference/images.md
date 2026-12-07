@@ -1,6 +1,6 @@
 ---
 title: Images and videos
-description: How to add screenshots, diagrams, and YouTube videos to a page on home-assistant.io, and how to describe them for every reader.
+description: How to add screenshots, diagrams, numbered callouts, and YouTube videos to a page on home-assistant.io, and how to describe them for every reader.
 order: 2
 ---
 
@@ -98,6 +98,72 @@ To opt an image out of the lightbox, add the `data-no-lightbox` attribute or the
   alt="Description of the image"
 >
 ```
+
+## Point out parts of an image
+
+To explain the parts of an image, like the sidebar, toolbar, and cards of a dashboard, you can put numbered callouts on it. Each callout outlines one part, and selecting a callout jumps to that part's description in a numbered list below the image. The [Dashboards](https://www.home-assistant.io/dashboards/#sidebar-toolbar-and-dashboard-elements) page uses this.
+
+The `docs/image_callouts.html` [include](/writing/reference/liquid/#reusable-text) draws the callouts over the image, so the image itself stays clean. Use an image without numbers or outlines. It takes three steps.
+
+1. In the front matter of the page, list the callouts. Give each one a `number`, a short `label`, the area to outline (`x`, `y`, `width`, and `height`), and the center of its number marker (`marker_x` and `marker_y`). All values are pixels of the image, counted from its top left corner. You can pick any name for the list.
+
+   ```yaml
+   interface_callouts:
+     - number: 1
+       label: "Sidebar header"
+       x: 2
+       y: 2
+       width: 251
+       height: 51
+       marker_x: 240
+       marker_y: 16
+     - number: 2
+       label: "Dashboards"
+       x: 2
+       y: 60
+       width: 251
+       height: 179
+       marker_x: 240
+       marker_y: 150
+   ```
+
+2. Where the image goes, add the include:
+
+   ```liquid
+   {% include docs/image_callouts.html
+   id="parts"
+   image="/images/dashboards/interface-parts.png"
+   width=1120
+   height=700
+   alt="A dashboard with numbered callouts on its parts."
+   callouts=page.interface_callouts
+   caption="The parts of the interface."
+   %}
+   ```
+
+   - `id`: A prefix for the links. Callout 3 links to `#<id>-3`. Use a different prefix for every image on the page.
+   - `image`: The published path of the image, like a PNG file.
+   - `width` and `height`: The size of the image in pixels.
+   - `alt`: Describes the image. Do not list the callouts here, the list below the image does that.
+   - `callouts`: The list from the front matter, as `page.<name>`.
+   - `caption`: Optional text below the image. A **View full size** link to the image is always added after it.
+
+3. Below the image, describe the callouts in a numbered list. Wrap the label of each item in a `span` with the `callout-target` class and the ID that its callout links to:
+
+   ```markdown
+   1. <span class="callout-target" id="parts-1">Sidebar header</span>:
+      The top of the sidebar.
+   2. <span class="callout-target" id="parts-2">Dashboards</span>:
+      The dashboards you can open.
+   ```
+
+   Markdown cannot set an ID on a list item, so the `span` is what the callout links to. When a reader selects a callout, the matching item is highlighted. The label in the `span` gives screen readers something to read when the link takes them there.
+
+   Don't leave blank lines between the items, and start each item with the `span` itself. Otherwise the item isn't highlighted.
+
+Screen readers skip the image and the numbers drawn on it. They announce the image as a group named by its `alt` text, and each callout as a link named by its number and its front matter `label`, like "1. Sidebar header". Use the same label in the front matter and in the list, so both say the same thing. Keyboard users can move through the callouts with Tab, and the callout in focus is outlined.
+
+The include draws your image inside an SVG element, so [the lightbox](#the-lightbox) cannot enlarge it. That is why the **View full size** link is there. On narrow screens, the number markers grow so that they stay readable and easy to tap.
 
 ## Write good alt text
 
