@@ -1,6 +1,6 @@
 {
   "repository": "home-assistant/core",
-  "commit": "aef7c996cbf2a46a37215ea768ab274f2a302506",
+  "commit": "9554a522fadbe430b0e3bea430cf71b7ec8f7efd",
   "symbols": [
     {
       "id": "homeassistant.auth.AuthManager",
@@ -543,7 +543,7 @@
       "kind": "function",
       "module": "homeassistant.components.application_credentials",
       "path": "homeassistant/components/application_credentials/__init__.py",
-      "line": 180,
+      "line": 221,
       "signature": "async def async_import_client_credential(\n    hass: HomeAssistant,\n    domain: str,\n    credential: ClientCredential,\n    auth_domain: str | None = None,\n) -> None:",
       "doc": "Import an existing credential from configuration.yaml.",
       "bare": true
@@ -555,7 +555,7 @@
       "kind": "class",
       "module": "homeassistant.components.application_credentials",
       "path": "homeassistant/components/application_credentials/__init__.py",
-      "line": 199,
+      "line": 240,
       "signature": "AuthImplementation(\n    hass: HomeAssistant,\n    auth_domain: str,\n    credential: ClientCredential,\n    authorization_server: AuthorizationServer,\n)",
       "doc": "Application Credentials local oauth2 implementation.",
       "bare": true
@@ -650,7 +650,7 @@
       "kind": "method",
       "module": "homeassistant.components.assist_satellite.entity",
       "path": "homeassistant/components/assist_satellite/entity.py",
-      "line": 443,
+      "line": 449,
       "signature": "async def async_accept_pipeline_from_satellite(\n    audio_stream: AsyncIterable[bytes],\n    start_stage: PipelineStage = PipelineStage.STT,\n    end_stage: PipelineStage = PipelineStage.TTS,\n    wake_word_phrase: str | None = None,\n    *,\n    context: Context | None = None,\n    audio_settings: AudioSettings | None = None,\n    wake_word_audio_ms: int | None = None,\n) -> None:",
       "doc": "Triggers an Assist pipeline in Home Assistant from a satellite.",
       "bare": true
@@ -662,7 +662,7 @@
       "kind": "method",
       "module": "homeassistant.components.assist_satellite.entity",
       "path": "homeassistant/components/assist_satellite/entity.py",
-      "line": 243,
+      "line": 249,
       "signature": "async def async_announce(\n    announcement: AssistSatelliteAnnouncement,\n) -> None:",
       "doc": "Announce media on the satellite.",
       "bare": true
@@ -674,7 +674,7 @@
       "kind": "method",
       "module": "homeassistant.components.assist_satellite.entity",
       "path": "homeassistant/components/assist_satellite/entity.py",
-      "line": 171,
+      "line": 177,
       "signature": "def async_get_configuration() -> AssistSatelliteConfiguration:",
       "doc": "Get the current satellite configuration.",
       "bare": true
@@ -686,7 +686,7 @@
       "kind": "method",
       "module": "homeassistant.components.assist_satellite.entity",
       "path": "homeassistant/components/assist_satellite/entity.py",
-      "line": 328,
+      "line": 334,
       "signature": "async def async_start_conversation(\n    start_announcement: AssistSatelliteAnnouncement,\n) -> None:",
       "doc": "Start a conversation from the satellite.",
       "bare": true
@@ -698,7 +698,7 @@
       "kind": "method",
       "module": "homeassistant.components.assist_satellite.entity",
       "path": "homeassistant/components/assist_satellite/entity.py",
-      "line": 565,
+      "line": 571,
       "signature": "def on_pipeline_event(event: PipelineEvent) -> None:",
       "doc": "Handle pipeline events.",
       "bare": true
@@ -710,7 +710,7 @@
       "kind": "method",
       "module": "homeassistant.components.assist_satellite.entity",
       "path": "homeassistant/components/assist_satellite/entity.py",
-      "line": 613,
+      "line": 619,
       "signature": "def tts_response_finished() -> None:",
       "doc": "Tell entity that the text-to-speech response has finished playing.",
       "bare": true
@@ -752,7 +752,7 @@
       "kind": "function",
       "module": "homeassistant.components.automation",
       "path": "homeassistant/components/automation/__init__.py",
-      "line": 101,
+      "line": 105,
       "signature": "def automations_with_entity(\n    hass: HomeAssistant,\n    entity_id: str,\n) -> list[str]:",
       "doc": "Return all automations that reference the entity.",
       "bare": true
@@ -788,7 +788,7 @@
       "kind": "exception",
       "module": "homeassistant.components.backup.models",
       "path": "homeassistant/components/backup/models.py",
-      "line": 78,
+      "line": 86,
       "signature": "class BackupAgentError(BackupError):",
       "doc": "Base class for backup agent errors.",
       "bare": true
@@ -800,7 +800,7 @@
       "kind": "exception",
       "module": "homeassistant.components.backup.models",
       "path": "homeassistant/components/backup/models.py",
-      "line": 102,
+      "line": 110,
       "signature": "class BackupNotFound(BackupAgentError, BackupManagerError):",
       "doc": "Raised when a backup is not found.",
       "bare": true
@@ -963,7 +963,7 @@
       "kind": "function",
       "module": "homeassistant.components.bluetooth.api",
       "path": "homeassistant/components/bluetooth/api.py",
-      "line": 312,
+      "line": 339,
       "signature": "def async_get_fallback_availability_interval(\n    hass: HomeAssistant,\n    address: str,\n) -> float | None:",
       "doc": "Get the fallback availability timeout for a MAC address.",
       "bare": true
@@ -1052,7 +1052,7 @@
       "kind": "class",
       "module": "homeassistant.components.bluetooth.passive_update_processor",
       "path": "homeassistant/components/bluetooth/passive_update_processor.py",
-      "line": 293,
+      "line": 297,
       "signature": "PassiveBluetoothProcessorCoordinator(\n    hass: HomeAssistant,\n    logger: logging.Logger,\n    address: str,\n    mode: BluetoothScanningMode,\n    update_method: Callable[\n        [BluetoothServiceInfoBleak], _DataT\n    ],\n    connectable: bool = False,\n    scan_interval: float | None = None,\n    scan_duration: float | None = None,\n)",
       "doc": "Passive bluetooth processor coordinator for bluetooth advertisements.",
       "bare": true
@@ -1076,7 +1076,7 @@
       "kind": "enum",
       "module": "homeassistant.components.button.const",
       "path": "homeassistant/components/button/const.py",
-      "line": 21,
+      "line": 24,
       "signature": "class ButtonDeviceClass(StrEnum):",
       "doc": "Device class for buttons.",
       "bare": true,
@@ -1995,7 +1995,7 @@
       "kind": "enum",
       "module": "homeassistant.components.cover.const",
       "path": "homeassistant/components/cover/const.py",
-      "line": 83,
+      "line": 87,
       "signature": "class CoverDeviceClass(StrEnum):",
       "doc": "Device class for cover.",
       "bare": true,
@@ -2019,7 +2019,7 @@
       "kind": "enum",
       "module": "homeassistant.components.cover.const",
       "path": "homeassistant/components/cover/const.py",
-      "line": 44,
+      "line": 48,
       "signature": "class CoverEntityFeature(IntFlag):",
       "doc": "Supported features of the cover entity.",
       "bare": true,
@@ -2042,7 +2042,7 @@
       "kind": "enum",
       "module": "homeassistant.components.cover.const",
       "path": "homeassistant/components/cover/const.py",
-      "line": 58,
+      "line": 62,
       "signature": "class CoverSpeed(StrEnum):",
       "doc": "Standard speeds for cover entities.",
       "bare": true,
@@ -2059,7 +2059,7 @@
       "kind": "enum",
       "module": "homeassistant.components.cover.const",
       "path": "homeassistant/components/cover/const.py",
-      "line": 74,
+      "line": 78,
       "signature": "class CoverState(StrEnum):",
       "doc": "State of Cover entities.",
       "bare": true,
@@ -2077,7 +2077,7 @@
       "kind": "class",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 38,
+      "line": 42,
       "signature": "class CoverEntity(Entity):",
       "doc": "Base class for cover entities.",
       "bare": true
@@ -2089,7 +2089,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 221,
+      "line": 353,
       "signature": "async def async_close_cover(**kwargs: Any) -> None:",
       "doc": "Close cover.",
       "bare": true
@@ -2101,7 +2101,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 273,
+      "line": 405,
       "signature": "async def async_close_cover_tilt(**kwargs: Any) -> None:",
       "doc": "Close the cover tilt.",
       "bare": true
@@ -2113,7 +2113,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 213,
+      "line": 345,
       "signature": "async def async_open_cover(**kwargs: Any) -> None:",
       "doc": "Open the cover.",
       "bare": true
@@ -2125,7 +2125,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 264,
+      "line": 396,
       "signature": "async def async_open_cover_tilt(**kwargs: Any) -> None:",
       "doc": "Open the cover tilt.",
       "bare": true
@@ -2137,7 +2137,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 248,
+      "line": 380,
       "signature": "async def async_set_cover_position(**kwargs: Any) -> None:",
       "doc": "Move the cover to a specific position.",
       "bare": true
@@ -2149,7 +2149,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 282,
+      "line": 414,
       "signature": "async def async_set_cover_tilt_position(\n    **kwargs: Any,\n) -> None:",
       "doc": "Move the cover tilt to a specific position.",
       "bare": true
@@ -2161,7 +2161,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 257,
+      "line": 389,
       "signature": "async def async_stop_cover(**kwargs: Any) -> None:",
       "doc": "Stop the cover.",
       "bare": true
@@ -2173,7 +2173,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 291,
+      "line": 423,
       "signature": "async def async_stop_cover_tilt(**kwargs: Any) -> None:",
       "doc": "Stop the cover.",
       "bare": true
@@ -2185,7 +2185,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 217,
+      "line": 349,
       "signature": "def close_cover(**kwargs: Any) -> None:",
       "doc": "Close cover.",
       "bare": true
@@ -2197,7 +2197,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 270,
+      "line": 402,
       "signature": "def close_cover_tilt(**kwargs: Any) -> None:",
       "doc": "Close the cover tilt.",
       "bare": true
@@ -2209,7 +2209,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 209,
+      "line": 341,
       "signature": "def open_cover(**kwargs: Any) -> None:",
       "doc": "Open the cover.",
       "bare": true
@@ -2221,7 +2221,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 261,
+      "line": 393,
       "signature": "def open_cover_tilt(**kwargs: Any) -> None:",
       "doc": "Open the cover tilt.",
       "bare": true
@@ -2233,7 +2233,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 245,
+      "line": 377,
       "signature": "def set_cover_position(**kwargs: Any) -> None:",
       "doc": "Move the cover to a specific position.",
       "bare": true
@@ -2245,7 +2245,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 279,
+      "line": 411,
       "signature": "def set_cover_tilt_position(**kwargs: Any) -> None:",
       "doc": "Move the cover tilt to a specific position.",
       "bare": true
@@ -2257,7 +2257,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 254,
+      "line": 386,
       "signature": "def stop_cover(**kwargs: Any) -> None:",
       "doc": "Stop the cover.",
       "bare": true
@@ -2269,7 +2269,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 288,
+      "line": 420,
       "signature": "def stop_cover_tilt(**kwargs: Any) -> None:",
       "doc": "Stop the cover.",
       "bare": true
@@ -2281,7 +2281,7 @@
       "kind": "method",
       "module": "homeassistant.components.cover.entity",
       "path": "homeassistant/components/cover/entity.py",
-      "line": 297,
+      "line": 429,
       "signature": "def toggle_tilt(**kwargs: Any) -> None:",
       "doc": "Toggle the entity.",
       "bare": true
@@ -2353,7 +2353,7 @@
       "kind": "enum",
       "module": "homeassistant.components.device_tracker.const",
       "path": "homeassistant/components/device_tracker/const.py",
-      "line": 21,
+      "line": 20,
       "signature": "class SourceType(StrEnum):",
       "doc": "Source type for device trackers.",
       "bare": true,
@@ -2371,7 +2371,7 @@
       "kind": "class",
       "module": "homeassistant.components.device_tracker.entity",
       "path": "homeassistant/components/device_tracker/entity.py",
-      "line": 350,
+      "line": 385,
       "signature": "class BaseScannerEntity(BaseTrackerEntity):",
       "doc": "Base class for a tracked device that can be connected or disconnected.",
       "bare": true
@@ -2383,7 +2383,7 @@
       "kind": "class",
       "module": "homeassistant.components.device_tracker.entity",
       "path": "homeassistant/components/device_tracker/entity.py",
-      "line": 536,
+      "line": 571,
       "signature": "class ScannerEntity(BaseScannerEntity):",
       "doc": "Base class for a tracked device that is on a scanned network.",
       "bare": true
@@ -2395,7 +2395,7 @@
       "kind": "class",
       "module": "homeassistant.components.device_tracker.entity",
       "path": "homeassistant/components/device_tracker/entity.py",
-      "line": 151,
+      "line": 160,
       "signature": "class TrackerEntity(BaseTrackerEntity):",
       "doc": "Base class for a tracked device.",
       "bare": true
@@ -2955,7 +2955,7 @@
       "kind": "enum",
       "module": "homeassistant.components.infrared.entity",
       "path": "homeassistant/components/infrared/entity.py",
-      "line": 23,
+      "line": 26,
       "signature": "class InfraredDeviceClass(StrEnum):",
       "doc": "Device class for infrared entities.",
       "bare": true,
@@ -2971,7 +2971,7 @@
       "kind": "class",
       "module": "homeassistant.components.infrared.entity",
       "path": "homeassistant/components/infrared/entity.py",
-      "line": 42,
+      "line": 45,
       "signature": "class InfraredEmitterEntity(RestoreEntity):",
       "doc": "Base class for infrared emitter entities.",
       "bare": true
@@ -2983,7 +2983,7 @@
       "kind": "method",
       "module": "homeassistant.components.infrared.entity",
       "path": "homeassistant/components/infrared/entity.py",
-      "line": 87,
+      "line": 90,
       "signature": "async def async_send_command(\n    command: InfraredCommand,\n) -> None:",
       "doc": "Send an IR command.",
       "bare": false,
@@ -2996,7 +2996,7 @@
       "kind": "class",
       "module": "homeassistant.components.infrared.entity",
       "path": "homeassistant/components/infrared/entity.py",
-      "line": 38,
+      "line": 41,
       "signature": "class InfraredEmitterEntityDescription(EntityDescription):",
       "doc": "Describes infrared emitter entities.",
       "bare": true
@@ -3008,7 +3008,7 @@
       "kind": "class",
       "module": "homeassistant.components.infrared.entity",
       "path": "homeassistant/components/infrared/entity.py",
-      "line": 193,
+      "line": 229,
       "signature": "class InfraredEntity(InfraredEmitterEntity):",
       "doc": "Deprecated alias for InfraredEmitterEntity.",
       "bare": true
@@ -3020,7 +3020,7 @@
       "kind": "class",
       "module": "homeassistant.components.infrared.entity",
       "path": "homeassistant/components/infrared/entity.py",
-      "line": 185,
+      "line": 221,
       "signature": "class InfraredEntityDescription(\n    InfraredEmitterEntityDescription,\n):",
       "doc": "Deprecated alias for InfraredEmitterEntityDescription.",
       "bare": true
@@ -3032,7 +3032,7 @@
       "kind": "class",
       "module": "homeassistant.components.infrared.entity",
       "path": "homeassistant/components/infrared/entity.py",
-      "line": 31,
+      "line": 34,
       "signature": "class InfraredReceivedSignal:",
       "doc": "Represents a received IR signal.",
       "bare": true
@@ -3044,7 +3044,7 @@
       "kind": "class",
       "module": "homeassistant.components.infrared.entity",
       "path": "homeassistant/components/infrared/entity.py",
-      "line": 102,
+      "line": 105,
       "signature": "class InfraredReceiverEntity(RestoreEntity):",
       "doc": "Base class for infrared receiver entities.",
       "bare": true
@@ -3056,7 +3056,7 @@
       "kind": "method",
       "module": "homeassistant.components.infrared.entity",
       "path": "homeassistant/components/infrared/entity.py",
-      "line": 146,
+      "line": 151,
       "signature": "def _handle_received_signal(\n    signal: InfraredReceivedSignal,\n) -> None:",
       "doc": "Handle a received IR signal.",
       "bare": false,
@@ -3069,7 +3069,7 @@
       "kind": "class",
       "module": "homeassistant.components.infrared.helpers",
       "path": "homeassistant/components/infrared/helpers.py",
-      "line": 175,
+      "line": 206,
       "signature": "class InfraredEmitterConsumerEntity(InfraredConsumerEntity):",
       "doc": "Base entity for integrations that send commands via an infrared emitter.",
       "bare": true
@@ -3081,7 +3081,7 @@
       "kind": "class",
       "module": "homeassistant.components.infrared.helpers",
       "path": "homeassistant/components/infrared/helpers.py",
-      "line": 199,
+      "line": 230,
       "signature": "class InfraredReceiverConsumerEntity(\n    InfraredConsumerEntity,\n):",
       "doc": "Base entity for integrations that consume signals from an infrared receiver.",
       "bare": true
@@ -3642,7 +3642,7 @@
       "kind": "class",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 139,
+      "line": 138,
       "signature": "class MediaPlayerEntity(Entity):",
       "doc": "ABC for media player entities.",
       "bare": true
@@ -3654,7 +3654,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 749,
+      "line": 748,
       "signature": "async def async_browse_media(\n    media_content_type: MediaType | str | None = None,\n    media_content_id: str | None = None,\n) -> BrowseMedia:",
       "doc": "Return a BrowseMedia instance.",
       "bare": false,
@@ -3667,7 +3667,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 292,
+      "line": 291,
       "signature": "async def async_get_browse_image(\n    media_content_type: str,\n    media_content_id: str,\n    media_image_id: str | None = None,\n) -> tuple[bytes | None, str | None]:",
       "doc": "Optionally fetch internally accessible image for media browser.",
       "bare": true
@@ -3679,7 +3679,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 285,
+      "line": 284,
       "signature": "async def async_get_media_image() -> tuple[\n    bytes | None, str | None\n]:",
       "doc": "Fetch media image of current playing image.",
       "bare": false,
@@ -3692,7 +3692,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 441,
+      "line": 440,
       "signature": "async def async_media_play() -> None:",
       "doc": "Send play command.",
       "bare": true
@@ -3704,7 +3704,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 778,
+      "line": 777,
       "signature": "async def async_search_media(\n    query: SearchMediaQuery,\n) -> SearchMedia:",
       "doc": "Search the media player.",
       "bare": false,
@@ -3717,7 +3717,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 515,
+      "line": 514,
       "signature": "def clear_playlist() -> None:",
       "doc": "Clear players playlist.",
       "bare": true
@@ -3729,7 +3729,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 785,
+      "line": 784,
       "signature": "def join_players(group_members: list[str]) -> None:",
       "doc": "Join `group_members` as a player group with the current player.",
       "bare": true
@@ -3741,7 +3741,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 469,
+      "line": 468,
       "signature": "def media_next_track() -> None:",
       "doc": "Send next track command.",
       "bare": true
@@ -3753,7 +3753,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 445,
+      "line": 444,
       "signature": "def media_pause() -> None:",
       "doc": "Send pause command.",
       "bare": true
@@ -3765,7 +3765,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 437,
+      "line": 436,
       "signature": "def media_play() -> None:",
       "doc": "Send play command.",
       "bare": true
@@ -3777,7 +3777,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 461,
+      "line": 460,
       "signature": "def media_previous_track() -> None:",
       "doc": "Send previous track command.",
       "bare": true
@@ -3789,7 +3789,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 477,
+      "line": 476,
       "signature": "def media_seek(position: float) -> None:",
       "doc": "Send seek command.",
       "bare": true
@@ -3801,7 +3801,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 453,
+      "line": 452,
       "signature": "def media_stop() -> None:",
       "doc": "Send stop command.",
       "bare": true
@@ -3813,7 +3813,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 421,
+      "line": 420,
       "signature": "def mute_volume(mute: bool) -> None:",
       "doc": "Mute the volume.",
       "bare": true
@@ -3825,7 +3825,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 485,
+      "line": 484,
       "signature": "def play_media(\n    media_type: MediaType | str,\n    media_id: str,\n    **kwargs: Any,\n) -> None:",
       "doc": "Play a piece of media.",
       "bare": true
@@ -3837,7 +3837,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 507,
+      "line": 506,
       "signature": "def select_sound_mode(sound_mode: str) -> None:",
       "doc": "Select sound mode.",
       "bare": true
@@ -3849,7 +3849,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 499,
+      "line": 498,
       "signature": "def select_source(source: str) -> None:",
       "doc": "Select input source.",
       "bare": true
@@ -3861,7 +3861,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 531,
+      "line": 530,
       "signature": "def set_repeat(repeat: RepeatMode) -> None:",
       "doc": "Set repeat mode.",
       "bare": true
@@ -3873,7 +3873,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 523,
+      "line": 522,
       "signature": "def set_shuffle(shuffle: bool) -> None:",
       "doc": "Enable/disable shuffle mode.",
       "bare": true
@@ -3885,7 +3885,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 429,
+      "line": 428,
       "signature": "def set_volume_level(volume: float) -> None:",
       "doc": "Set volume level, range 0..1.",
       "bare": true
@@ -3897,7 +3897,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 413,
+      "line": 412,
       "signature": "def turn_off() -> None:",
       "doc": "Turn the media player off.",
       "bare": false,
@@ -3910,7 +3910,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 405,
+      "line": 404,
       "signature": "def turn_on() -> None:",
       "doc": "Turn the media player on.",
       "bare": false,
@@ -3923,7 +3923,7 @@
       "kind": "method",
       "module": "homeassistant.components.media_player.entity",
       "path": "homeassistant/components/media_player/entity.py",
-      "line": 793,
+      "line": 792,
       "signature": "def unjoin_player() -> None:",
       "doc": "Remove this player from any group.",
       "bare": true
@@ -4031,7 +4031,7 @@
       "kind": "function",
       "module": "homeassistant.components.mqtt.util",
       "path": "homeassistant/components/mqtt/util.py",
-      "line": 221,
+      "line": 223,
       "signature": "async def async_wait_for_mqtt_client(\n    hass: HomeAssistant,\n) -> bool:",
       "doc": "Wait for the MQTT client to become available.",
       "bare": true
@@ -4043,7 +4043,7 @@
       "kind": "function",
       "module": "homeassistant.components.mqtt.util",
       "path": "homeassistant/components/mqtt/util.py",
-      "line": 332,
+      "line": 335,
       "signature": "def valid_publish_topic(topic: Any) -> str:",
       "doc": "Validate that we can publish using this MQTT topic.",
       "bare": true
@@ -4055,7 +4055,7 @@
       "kind": "function",
       "module": "homeassistant.components.mqtt.util",
       "path": "homeassistant/components/mqtt/util.py",
-      "line": 294,
+      "line": 297,
       "signature": "def valid_subscribe_topic(topic: Any) -> str:",
       "doc": "Validate that we can subscribe using this MQTT topic.",
       "bare": true
@@ -4079,7 +4079,7 @@
       "kind": "enum",
       "module": "homeassistant.components.notify.const",
       "path": "homeassistant/components/notify/const.py",
-      "line": 53,
+      "line": 42,
       "signature": "class NotifyEntityFeature(IntFlag):",
       "doc": "Supported features of a notify entity.",
       "bare": true,
@@ -4557,7 +4557,7 @@
       "kind": "class",
       "module": "homeassistant.components.scene.entity",
       "path": "homeassistant/components/scene/entity.py",
-      "line": 65,
+      "line": 63,
       "signature": "class Scene(BaseScene):",
       "doc": "A scene is a group of entities and the states we want them to be.",
       "bare": true
@@ -4569,7 +4569,7 @@
       "kind": "function",
       "module": "homeassistant.components.script",
       "path": "homeassistant/components/script/__init__.py",
-      "line": 77,
+      "line": 84,
       "signature": "def scripts_with_entity(\n    hass: HomeAssistant,\n    entity_id: str,\n) -> list[str]:",
       "doc": "Return all scripts that reference the entity.",
       "bare": true
@@ -5407,7 +5407,7 @@
       "kind": "class",
       "module": "homeassistant.components.update.entity",
       "path": "homeassistant/components/update/entity.py",
-      "line": 70,
+      "line": 88,
       "signature": "class UpdateEntity(RestoreEntity):",
       "doc": "Representation of an update entity.",
       "bare": true
@@ -5419,7 +5419,7 @@
       "kind": "method",
       "module": "homeassistant.components.update.entity",
       "path": "homeassistant/components/update/entity.py",
-      "line": 250,
+      "line": 278,
       "signature": "async def async_install(\n    version: str | None,\n    backup: bool,\n    **kwargs: Any,\n) -> None:",
       "doc": "Install an update.",
       "bare": true
@@ -5431,7 +5431,7 @@
       "kind": "method",
       "module": "homeassistant.components.update.entity",
       "path": "homeassistant/components/update/entity.py",
-      "line": 274,
+      "line": 302,
       "signature": "async def async_release_notes() -> str | None:",
       "doc": "Return full release notes.",
       "bare": true
@@ -5443,7 +5443,7 @@
       "kind": "method",
       "module": "homeassistant.components.update.entity",
       "path": "homeassistant/components/update/entity.py",
-      "line": 282,
+      "line": 310,
       "signature": "def release_notes() -> str | None:",
       "doc": "Return full release notes.",
       "bare": true
@@ -5455,7 +5455,7 @@
       "kind": "method",
       "module": "homeassistant.components.update.entity",
       "path": "homeassistant/components/update/entity.py",
-      "line": 290,
+      "line": 318,
       "signature": "def version_is_newer(\n    latest_version: str,\n    installed_version: str,\n) -> bool:",
       "doc": "Return True if latest_version is newer than installed_version.",
       "bare": true
@@ -5467,7 +5467,7 @@
       "kind": "class",
       "module": "homeassistant.components.update.entity",
       "path": "homeassistant/components/update/entity.py",
-      "line": 32,
+      "line": 49,
       "signature": "class UpdateEntityDescription(EntityDescription):",
       "doc": "A class that describes update entities.",
       "bare": true
@@ -5575,7 +5575,7 @@
       "kind": "method",
       "module": "homeassistant.components.vacuum.entity",
       "path": "homeassistant/components/vacuum/entity.py",
-      "line": 301,
+      "line": 317,
       "signature": "async def async_pause() -> None:",
       "doc": "Pause the cleaning task.",
       "bare": false,
@@ -5588,7 +5588,7 @@
       "kind": "method",
       "module": "homeassistant.components.vacuum.entity",
       "path": "homeassistant/components/vacuum/entity.py",
-      "line": 290,
+      "line": 306,
       "signature": "async def async_start() -> None:",
       "doc": "Start or resume the cleaning task.",
       "bare": false,
@@ -5637,7 +5637,7 @@
       "kind": "method",
       "module": "homeassistant.components.vacuum.entity",
       "path": "homeassistant/components/vacuum/entity.py",
-      "line": 263,
+      "line": 279,
       "signature": "def send_command(\n    command: str,\n    params: dict[str, Any] | list[Any] | None = None,\n    **kwargs: Any,\n) -> None:",
       "doc": "Send a command to a vacuum cleaner.",
       "bare": false,
@@ -5650,7 +5650,7 @@
       "kind": "method",
       "module": "homeassistant.components.vacuum.entity",
       "path": "homeassistant/components/vacuum/entity.py",
-      "line": 250,
+      "line": 266,
       "signature": "def set_fan_speed(fan_speed: str, **kwargs: Any) -> None:",
       "doc": "Set fan speed.",
       "bare": true
@@ -6140,7 +6140,7 @@
       "kind": "class",
       "module": "homeassistant.components.weather.entity",
       "path": "homeassistant/components/weather/entity.py",
-      "line": 925,
+      "line": 933,
       "signature": "CoordinatorWeatherEntity(\n    observation_coordinator: _ObservationUpdateCoordinatorT,\n    *,\n    context: Any = None,\n    daily_coordinator: _DailyForecastUpdateCoordinatorT | None = None,\n    hourly_coordinator: _HourlyForecastUpdateCoordinatorT | None = None,\n    twice_daily_coordinator: _TwiceDailyForecastUpdateCoordinatorT | None = None,\n    daily_forecast_valid: timedelta | None = None,\n    hourly_forecast_valid: timedelta | None = None,\n    twice_daily_forecast_valid: timedelta | None = None,\n)",
       "doc": "A class for weather entities using DataUpdateCoordinators.",
       "bare": true
@@ -6152,7 +6152,7 @@
       "kind": "method",
       "module": "homeassistant.components.weather.entity",
       "path": "homeassistant/components/weather/entity.py",
-      "line": 1055,
+      "line": 1063,
       "signature": "def _async_forecast_daily() -> list[Forecast] | None:",
       "doc": "Return the daily forecast in native units.",
       "bare": true
@@ -6164,7 +6164,7 @@
       "kind": "method",
       "module": "homeassistant.components.weather.entity",
       "path": "homeassistant/components/weather/entity.py",
-      "line": 1060,
+      "line": 1068,
       "signature": "def _async_forecast_hourly() -> list[Forecast] | None:",
       "doc": "Return the hourly forecast in native units.",
       "bare": true
@@ -6176,7 +6176,7 @@
       "kind": "method",
       "module": "homeassistant.components.weather.entity",
       "path": "homeassistant/components/weather/entity.py",
-      "line": 1065,
+      "line": 1073,
       "signature": "def _async_forecast_twice_daily() -> list[Forecast] | None:",
       "doc": "Return the twice daily forecast in native units.",
       "bare": true
@@ -6200,7 +6200,7 @@
       "kind": "class",
       "module": "homeassistant.components.weather.entity",
       "path": "homeassistant/components/weather/entity.py",
-      "line": 1102,
+      "line": 1110,
       "signature": "SingleCoordinatorWeatherEntity(\n    coordinator: _ObservationUpdateCoordinatorT,\n    context: Any = None,\n)",
       "doc": "A class for weather entities using a single DataUpdateCoordinators.",
       "bare": true
@@ -6332,7 +6332,7 @@
       "kind": "class",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 2280,
+      "line": 2306,
       "signature": "ConfigEntries(hass: HomeAssistant, hass_config: ConfigType)",
       "doc": "Manage the configuration entries.",
       "bare": true
@@ -6344,7 +6344,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 2348,
+      "line": 2377,
       "signature": "def async_entries(\n    domain: str | None = None,\n    include_ignore: bool = True,\n    include_disabled: bool = True,\n) -> list[ConfigEntry]:",
       "doc": "Return all entries or entries for a specific domain.",
       "bare": true
@@ -6356,7 +6356,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 2993,
+      "line": 3050,
       "signature": "async def async_forward_entry_setups(\n    entry: ConfigEntry,\n    platforms: Iterable[Platform | str],\n) -> None:",
       "doc": "Forward the setup of an entry to platforms.",
       "bare": true
@@ -6368,7 +6368,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 2371,
+      "line": 2400,
       "signature": "def async_loaded_entries(domain: str) -> list[ConfigEntry]:",
       "doc": "Return loaded entries for a specific domain.",
       "bare": true
@@ -6380,7 +6380,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 2583,
+      "line": 2640,
       "signature": "async def async_setup(\n    entry_id: str,\n    _lock: bool = True,\n) -> bool:",
       "doc": "Set up a config entry.",
       "bare": false
@@ -6392,7 +6392,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 3099,
+      "line": 3156,
       "signature": "async def async_unload_platforms_or_raise(\n    entry: ConfigEntry,\n    platforms: Iterable[Platform | str],\n) -> None:",
       "doc": "Forward the unloading of an entry to platforms, raising on failure.",
       "bare": true
@@ -6404,7 +6404,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 2748,
+      "line": 2805,
       "signature": "def async_update_entry(\n    entry: ConfigEntry,\n    *,\n    data: Mapping[str, Any] | Undefined = Undefined,\n    discovery_keys: MappingProxyType[\n        str, tuple[DiscoveryKey, ...]\n    ] | Undefined = Undefined,\n    minor_version: int | Undefined = Undefined,\n    options: Mapping[str, Any] | Undefined = Undefined,\n    pref_disable_new_entities: bool | Undefined = Undefined,\n    pref_disable_polling: bool | Undefined = Undefined,\n    title: str | Undefined = Undefined,\n    unique_id: str | Undefined | None = Undefined,\n    version: int | Undefined = Undefined,\n) -> bool:",
       "doc": "Update a config entry.",
       "bare": true
@@ -6416,7 +6416,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 2928,
+      "line": 2985,
       "signature": "def async_update_subentry(\n    entry: ConfigEntry,\n    subentry: ConfigSubentry,\n    *,\n    data: Mapping[str, Any] | Undefined = Undefined,\n    title: str | Undefined = Undefined,\n    unique_id: str | Undefined | None = Undefined,\n) -> bool:",
       "doc": "Update a config subentry.",
       "bare": true
@@ -6428,7 +6428,7 @@
       "kind": "class",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 435,
+      "line": 439,
       "signature": "ConfigEntry(\n    *,\n    created_at: datetime | None = None,\n    data: Mapping[str, Any],\n    disabled_by: ConfigEntryDisabler | None = None,\n    discovery_keys: MappingProxyType[\n        str, tuple[DiscoveryKey, ...]\n    ],\n    domain: str,\n    entry_id: str | None = None,\n    minor_version: int,\n    modified_at: datetime | None = None,\n    options: Mapping[str, Any] | None,\n    pref_disable_new_entities: bool | None = None,\n    pref_disable_polling: bool | None = None,\n    source: str,\n    state: ConfigEntryState = ConfigEntryState.NOT_LOADED,\n    subentries_data: Iterable[\n        ConfigSubentryData | ConfigSubentryDataWithId\n    ] | None,\n    title: str,\n    unique_id: str | None,\n    version: int,\n)",
       "doc": "Hold a configuration entry.",
       "bare": true
@@ -6440,7 +6440,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 1402,
+      "line": 1412,
       "signature": "def async_on_state_change(\n    func: CALLBACK_TYPE,\n) -> CALLBACK_TYPE:",
       "doc": "Add a function to call when a config entry changes its state.",
       "bare": true
@@ -6452,7 +6452,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 1366,
+      "line": 1376,
       "signature": "def async_on_unload(\n    func: Callable[[], Coroutine[Any, Any, None] | None],\n) -> None:",
       "doc": "Add a function to call when config entry is unloaded.",
       "bare": true
@@ -6464,7 +6464,7 @@
       "kind": "enum",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 153,
+      "line": 157,
       "signature": "class ConfigEntryState(Enum):",
       "doc": "Config entry state.",
       "bare": true,
@@ -6486,7 +6486,7 @@
       "kind": "class",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 3246,
+      "line": 3437,
       "signature": "class ConfigFlow(ConfigEntryBaseFlow):",
       "doc": "Base class for config flows with some helpers.",
       "bare": true
@@ -6498,7 +6498,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 3349,
+      "line": 3540,
       "signature": "def _abort_if_unique_id_configured(\n    updates: dict[str, Any] | None = None,\n    reload_on_update: bool = True,\n    *,\n    error: str = 'already_configured',\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n) -> None:",
       "doc": "Abort if the unique ID is already configured.",
       "bare": true
@@ -6510,7 +6510,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 3328,
+      "line": 3519,
       "signature": "def _abort_if_unique_id_mismatch(\n    *,\n    reason: str = 'unique_id_mismatch',\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n) -> None:",
       "doc": "Abort if the unique ID does not match the reauth/reconfigure context.",
       "bare": true
@@ -6522,7 +6522,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 3868,
+      "line": 4059,
       "signature": "def _get_reauth_entry() -> ConfigEntry:",
       "doc": "Return the reauth config entry linked to the current context.",
       "bare": true
@@ -6534,7 +6534,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 3880,
+      "line": 4071,
       "signature": "def _get_reconfigure_entry() -> ConfigEntry:",
       "doc": "Return the reconfigure config entry linked to the current context.",
       "bare": true
@@ -6546,7 +6546,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 3442,
+      "line": 3633,
       "signature": "def _set_confirm_only() -> None:",
       "doc": "Deprecated no-op; the confirm only flag it used to set was never read.",
       "bare": true
@@ -6558,7 +6558,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 3266,
+      "line": 3457,
       "signature": "def async_get_options_flow(\n    config_entry: ConfigEntry,\n) -> OptionsFlow:",
       "doc": "Get the options flow for this handler.",
       "bare": true
@@ -6570,7 +6570,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 3649,
+      "line": 3840,
       "signature": "async def async_on_create_entry(\n    result: ConfigFlowResult,\n) -> ConfigFlowResult:",
       "doc": "Runs after a config flow has created a config entry.",
       "bare": true
@@ -6582,7 +6582,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 3405,
+      "line": 3596,
       "signature": "async def async_set_unique_id(\n    unique_id: str | None = None,\n    *,\n    raise_on_progress: bool = True,\n) -> ConfigEntry | None:",
       "doc": "Set a unique ID for the config flow.",
       "bare": true
@@ -6594,7 +6594,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 3856,
+      "line": 4047,
       "signature": "def is_matching(other_flow: Self) -> bool:",
       "doc": "Return True if other_flow is matching this flow.",
       "bare": true
@@ -6606,7 +6606,7 @@
       "kind": "class",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 415,
+      "line": 419,
       "signature": "class ConfigSubentry:",
       "doc": "Container for a configuration subentry.",
       "bare": true
@@ -6618,7 +6618,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 4129,
+      "line": 4320,
       "signature": "def _get_entry() -> ConfigEntry:",
       "doc": "Return the config entry linked to the current context.",
       "bare": true
@@ -6630,7 +6630,7 @@
       "kind": "method",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 4141,
+      "line": 4332,
       "signature": "def _get_reconfigure_subentry() -> ConfigSubentry:",
       "doc": "Return the reconfigure config subentry linked to the current context.",
       "bare": true
@@ -6642,7 +6642,7 @@
       "kind": "class",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 4227,
+      "line": 4418,
       "signature": "class OptionsFlow(ConfigEntryBaseFlow):",
       "doc": "Base class for config options flows.",
       "bare": true
@@ -6654,7 +6654,7 @@
       "kind": "class",
       "module": "homeassistant.config_entries",
       "path": "homeassistant/config_entries.py",
-      "line": 4301,
+      "line": 4492,
       "signature": "class OptionsFlowWithReload(OptionsFlow):",
       "doc": "Automatic reloading class for config options flows.",
       "bare": true
@@ -6678,7 +6678,7 @@
       "kind": "enum",
       "module": "homeassistant.const",
       "path": "homeassistant/const.py",
-      "line": 1035,
+      "line": 1046,
       "signature": "class EntityCategory(StrEnum):",
       "doc": "Category of an entity.",
       "bare": true,
@@ -6694,7 +6694,7 @@
       "kind": "enum",
       "module": "homeassistant.const",
       "path": "homeassistant/const.py",
-      "line": 596,
+      "line": 605,
       "signature": "class UnitOfTemperature(StrEnum):",
       "doc": "Temperature units.",
       "bare": true,
@@ -7166,7 +7166,7 @@
       "kind": "method",
       "module": "homeassistant.data_entry_flow",
       "path": "homeassistant/data_entry_flow.py",
-      "line": 720,
+      "line": 724,
       "signature": "def add_suggested_values_to_schema(\n    data_schema: probatio.Schema,\n    suggested_values: Mapping[str, Any] | None,\n) -> probatio.Schema:",
       "doc": "Make a copy of the schema, populated with suggested values.",
       "bare": true
@@ -7178,7 +7178,7 @@
       "kind": "method",
       "module": "homeassistant.data_entry_flow",
       "path": "homeassistant/data_entry_flow.py",
-      "line": 786,
+      "line": 790,
       "signature": "def async_create_entry(\n    *,\n    title: str | None = None,\n    data: Mapping[str, Any],\n    description: str | None = None,\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n) -> _FlowResultT:",
       "doc": "Finish flow.",
       "bare": true
@@ -7190,7 +7190,7 @@
       "kind": "method",
       "module": "homeassistant.data_entry_flow",
       "path": "homeassistant/data_entry_flow.py",
-      "line": 833,
+      "line": 837,
       "signature": "def async_external_step(\n    *,\n    step_id: str | None = None,\n    url: str,\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n) -> _FlowResultT:",
       "doc": "Return the definition of an external step for the user to take.",
       "bare": true
@@ -7202,7 +7202,7 @@
       "kind": "method",
       "module": "homeassistant.data_entry_flow",
       "path": "homeassistant/data_entry_flow.py",
-      "line": 855,
+      "line": 859,
       "signature": "def async_external_step_done(\n    *,\n    next_step_id: str,\n) -> _FlowResultT:",
       "doc": "Return the definition of an external step for the user to take.",
       "bare": true
@@ -7214,7 +7214,7 @@
       "kind": "method",
       "module": "homeassistant.data_entry_flow",
       "path": "homeassistant/data_entry_flow.py",
-      "line": 758,
+      "line": 762,
       "signature": "def async_show_form(\n    *,\n    step_id: str | None = None,\n    data_schema: probatio.Schema | None = None,\n    errors: dict[str, str] | None = None,\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n    last_step: bool | None = None,\n    preview: str | None = None,\n) -> _FlowResultT:",
       "doc": "Return the definition of a form to gather user input.",
       "bare": true
@@ -7226,7 +7226,7 @@
       "kind": "method",
       "module": "homeassistant.data_entry_flow",
       "path": "homeassistant/data_entry_flow.py",
-      "line": 936,
+      "line": 947,
       "signature": "def async_show_menu(\n    *,\n    step_id: str | None = None,\n    menu_options: Container[str],\n    sort: bool = False,\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n) -> _FlowResultT:",
       "doc": "Show a navigation menu to the user.",
       "bare": true
@@ -7238,8 +7238,8 @@
       "kind": "method",
       "module": "homeassistant.data_entry_flow",
       "path": "homeassistant/data_entry_flow.py",
-      "line": 865,
-      "signature": "def async_show_progress(\n    *,\n    step_id: str | None = None,\n    progress_action: str,\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n    progress_task: asyncio.Task[Any] | None = None,\n) -> _FlowResultT:",
+      "line": 869,
+      "signature": "def async_show_progress(\n    *,\n    step_id: str | None = None,\n    progress_action: str,\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n    progress_task: asyncio.Task[Any] | None = None,\n    translation_domain: str | None = None,\n) -> _FlowResultT:",
       "doc": "Show a progress message to the user, without user input allowed.",
       "bare": true
     },
@@ -7454,7 +7454,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.aiohttp_client",
       "path": "homeassistant/helpers/aiohttp_client.py",
-      "line": 250,
+      "line": 255,
       "signature": "def async_create_clientsession(\n    hass: HomeAssistant,\n    verify_ssl: bool = True,\n    auto_cleanup: bool = True,\n    family: socket.AddressFamily = socket.AF_UNSPEC,\n    ssl_cipher: ssl_util.SSLCipherList = ssl_util.SSLCipherList.PYTHON_DEFAULT,\n    **kwargs: Any,\n) -> aiohttp.ClientSession:",
       "doc": "Create a new ClientSession with kwargs, i.e. for cookies.",
       "bare": true
@@ -7466,7 +7466,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.aiohttp_client",
       "path": "homeassistant/helpers/aiohttp_client.py",
-      "line": 221,
+      "line": 226,
       "signature": "def async_get_clientsession(\n    hass: HomeAssistant,\n    verify_ssl: bool = True,\n    family: socket.AddressFamily = socket.AF_UNSPEC,\n    ssl_cipher: ssl_util.SSLCipherList = ssl_util.SSLCipherList.PYTHON_DEFAULT,\n) -> aiohttp.ClientSession:",
       "doc": "Return default aiohttp ClientSession.",
       "bare": true
@@ -7556,27 +7556,27 @@
       "bare": false
     },
     {
+      "id": "homeassistant.helpers.config_entry_oauth2_flow.AbstractOAuth2BaseFlowHandler.async_oauth_create_entry",
+      "name": "async_oauth_create_entry",
+      "qualname": "AbstractOAuth2BaseFlowHandler.async_oauth_create_entry",
+      "kind": "method",
+      "module": "homeassistant.helpers.config_entry_oauth2_flow",
+      "path": "homeassistant/helpers/config_entry_oauth2_flow.py",
+      "line": 781,
+      "signature": "async def async_oauth_create_entry(\n    data: dict,\n) -> config_entries.ConfigFlowResult:",
+      "doc": "Create an entry for the flow.",
+      "bare": true
+    },
+    {
       "id": "homeassistant.helpers.config_entry_oauth2_flow.AbstractOAuth2FlowHandler",
       "name": "AbstractOAuth2FlowHandler",
       "qualname": "AbstractOAuth2FlowHandler",
       "kind": "class",
       "module": "homeassistant.helpers.config_entry_oauth2_flow",
       "path": "homeassistant/helpers/config_entry_oauth2_flow.py",
-      "line": 387,
+      "line": 842,
       "signature": "AbstractOAuth2FlowHandler()",
-      "doc": "Handle a config flow.",
-      "bare": true
-    },
-    {
-      "id": "homeassistant.helpers.config_entry_oauth2_flow.AbstractOAuth2FlowHandler.async_oauth_create_entry",
-      "name": "async_oauth_create_entry",
-      "qualname": "AbstractOAuth2FlowHandler.async_oauth_create_entry",
-      "kind": "method",
-      "module": "homeassistant.helpers.config_entry_oauth2_flow",
-      "path": "homeassistant/helpers/config_entry_oauth2_flow.py",
-      "line": 566,
-      "signature": "async def async_oauth_create_entry(\n    data: dict,\n) -> config_entries.ConfigFlowResult:",
-      "doc": "Create an entry for the flow.",
+      "doc": "Handle an authorization code grant config flow.",
       "bare": true
     },
     {
@@ -7586,10 +7586,11 @@
       "kind": "class",
       "module": "homeassistant.helpers.config_entry_oauth2_flow",
       "path": "homeassistant/helpers/config_entry_oauth2_flow.py",
-      "line": 118,
-      "signature": "class AbstractOAuth2Implementation(ABC):",
-      "doc": "Base class to abstract OAuth2 authentication.",
-      "bare": true
+      "line": 229,
+      "signature": "AbstractOAuth2Implementation = AbstractAuthorizationCodeImplementation",
+      "doc": "Base class for an OAuth2 authorization code grant implementation.",
+      "bare": true,
+      "aliasOf": "AbstractAuthorizationCodeImplementation"
     },
     {
       "id": "homeassistant.helpers.config_entry_oauth2_flow.async_get_config_entry_implementation",
@@ -7598,8 +7599,8 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_entry_oauth2_flow",
       "path": "homeassistant/helpers/config_entry_oauth2_flow.py",
-      "line": 674,
-      "signature": "async def async_get_config_entry_implementation(\n    hass: HomeAssistant,\n    config_entry: config_entries.ConfigEntry,\n) -> AbstractOAuth2Implementation:",
+      "line": 1095,
+      "signature": "async def async_get_config_entry_implementation(\n    hass: HomeAssistant,\n    config_entry: config_entries.ConfigEntry,\n) -> AbstractOAuth2BaseImplementation:",
       "doc": "Return the implementation for this config entry.",
       "bare": true
     },
@@ -7610,8 +7611,8 @@
       "kind": "class",
       "module": "homeassistant.helpers.config_entry_oauth2_flow",
       "path": "homeassistant/helpers/config_entry_oauth2_flow.py",
-      "line": 755,
-      "signature": "OAuth2Session(\n    hass: HomeAssistant,\n    config_entry: config_entries.ConfigEntry,\n    implementation: AbstractOAuth2Implementation,\n)",
+      "line": 1176,
+      "signature": "OAuth2Session(\n    hass: HomeAssistant,\n    config_entry: config_entries.ConfigEntry,\n    implementation: AbstractOAuth2BaseImplementation,\n)",
       "doc": "Session to make requests authenticated with OAuth2.",
       "bare": true
     },
@@ -7622,7 +7623,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.config_entry_oauth2_flow",
       "path": "homeassistant/helpers/config_entry_oauth2_flow.py",
-      "line": 783,
+      "line": 1204,
       "signature": "async def async_ensure_token_valid() -> None:",
       "doc": "Ensure that the current token is valid.",
       "bare": true
@@ -7646,7 +7647,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 217,
+      "line": 213,
       "signature": "def boolean(value: Any) -> bool:",
       "doc": "Validate and coerce a boolean value.",
       "bare": false
@@ -7658,7 +7659,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 336,
+      "line": 341,
       "signature": "def entity_id(value: Any) -> str:",
       "doc": "Validate Entity ID.",
       "bare": false
@@ -7670,7 +7671,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 380,
+      "line": 385,
       "signature": "def entity_ids(value: str | list) -> list[str]:",
       "doc": "Validate Entity IDs.",
       "bare": false
@@ -7682,7 +7683,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 474,
+      "line": 479,
       "signature": "def icon(value: Any) -> str:",
       "doc": "Validate icon.",
       "bare": false
@@ -7694,7 +7695,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 286,
+      "line": 282,
       "signature": "def isfile(value: Any) -> str:",
       "doc": "Validate that the value is an existing file.",
       "bare": false
@@ -7706,7 +7707,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 635,
+      "line": 640,
       "signature": "def slug(value: Any) -> str:",
       "doc": "Validate value is a valid slug.",
       "bare": false
@@ -7718,7 +7719,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 686,
+      "line": 691,
       "signature": "def string(value: Any) -> str:",
       "doc": "Coerce value to string, except for None, list or dict.",
       "bare": false
@@ -7730,7 +7731,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 713,
+      "line": 718,
       "signature": "def temperature_unit(value: Any) -> UnitOfTemperature:",
       "doc": "Validate and transform temperature unit.",
       "bare": false
@@ -7742,7 +7743,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 723,
+      "line": 728,
       "signature": "def template(value: Any) -> template_helper.Template:",
       "doc": "Validate a jinja2 template.",
       "bare": false
@@ -7754,7 +7755,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 524,
+      "line": 529,
       "signature": "def time(value: Any) -> time_sys:",
       "doc": "Validate and transform a time.",
       "bare": false
@@ -7766,7 +7767,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 824,
+      "line": 829,
       "signature": "def time_zone(value: str) -> str:",
       "doc": "Validate timezone.",
       "bare": false
@@ -7778,7 +7779,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.config_validation",
       "path": "homeassistant/helpers/config_validation.py",
-      "line": 857,
+      "line": 862,
       "signature": "def url(\n    value: Any,\n    _schema_list: frozenset[\n        UrlProtocolSchema\n    ] = EXTERNAL_URL_PROTOCOL_SCHEMA_LIST,\n) -> str:",
       "doc": "Validate a URL.",
       "bare": false
@@ -7826,7 +7827,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.deprecation",
       "path": "homeassistant/helpers/deprecation.py",
-      "line": 442,
+      "line": 449,
       "signature": "class EnumWithDeprecatedMembers(EnumType):",
       "doc": "Enum with deprecated members.",
       "bare": true
@@ -7850,7 +7851,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 5008,
+      "line": 5121,
       "signature": "def async_entries_for_config_entry(\n    registry: DeviceRegistry,\n    config_entry_id: str,\n) -> list[DeviceEntry]:",
       "doc": "Return entries that match a config entry.",
       "bare": false
@@ -7862,7 +7863,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 847,
+      "line": 911,
       "signature": "class ChildDeviceEntry(BaseDeviceEntry):",
       "doc": "Child Device Registry Entry.",
       "bare": true
@@ -7874,7 +7875,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 317,
+      "line": 385,
       "signature": "class ChildDeviceInfo(_DeviceInfoMapping):",
       "doc": "Entity device information for a child device in the device registry.",
       "bare": true
@@ -7886,7 +7887,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 673,
+      "line": 737,
       "signature": "class DeviceEntry(BaseDeviceEntry):",
       "doc": "Device Registry Entry.",
       "bare": true
@@ -7916,7 +7917,7 @@
       "kind": "enum",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 364,
+      "line": 432,
       "signature": "class DeviceEntryType(StrEnum):",
       "doc": "Device entry type.",
       "bare": true,
@@ -7931,7 +7932,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 282,
+      "line": 350,
       "signature": "class DeviceInfo(_DeviceInfoMapping):",
       "doc": "Entity device information for device registry.",
       "bare": true
@@ -7943,7 +7944,7 @@
       "kind": "exception",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 370,
+      "line": 438,
       "signature": "class DeviceInfoError(HomeAssistantError):",
       "doc": "Raised when device info is invalid.",
       "bare": true
@@ -7955,7 +7956,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 2878,
+      "line": 2965,
       "signature": "def async_get_or_create_child(\n    *,\n    config_entry_id: str,\n    config_subentry_id: str | Undefined | None = Undefined,\n    disabled_by: DeviceEntryDisabler | Undefined | None = Undefined,\n    identifiers: set[tuple[str, str]],\n    name: str | Undefined | None = Undefined,\n    parent_device_id: str,\n    suggested_area: str | Undefined | None = Undefined,\n    translation_key: str | None = None,\n    translation_placeholders: Mapping[\n        str, str\n    ] | None = None,\n) -> ChildDeviceEntry:",
       "doc": "Get child device.",
       "bare": true
@@ -7967,7 +7968,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 2912,
+      "line": 2999,
       "signature": "def async_get_or_create_child_from_info(\n    *,\n    config_entry_id: str,\n    config_subentry_id: str | Undefined | None = Undefined,\n    device_info: ChildDeviceInfo,\n) -> ChildDeviceEntry:",
       "doc": "Get child device.",
       "bare": true
@@ -7979,7 +7980,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 2515,
+      "line": 2602,
       "signature": "def async_get_or_create_from_info(\n    *,\n    config_entry_id: str,\n    config_subentry_id: str | Undefined | None = Undefined,\n    device_info: DeviceInfo,\n) -> DeviceEntry:",
       "doc": "Get device.",
       "bare": true
@@ -7991,7 +7992,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 4372,
+      "line": 4485,
       "signature": "def async_remove_device(device_id: str) -> None:",
       "doc": "Remove a device or child device from the device registry.",
       "bare": true
@@ -8003,7 +8004,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 4105,
+      "line": 4205,
       "signature": "def async_update_child_device(\n    device_id: str,\n    *,\n    area_id: str | Undefined | None = Undefined,\n    disabled_by: DeviceEntryDisabler | Undefined | None = Undefined,\n    labels: set[str] | Undefined = Undefined,\n    name_by_user: str | Undefined | None = Undefined,\n    name: str | Undefined | None = Undefined,\n    new_identifiers: set[\n        tuple[str, str]\n    ] | Undefined = Undefined,\n) -> ChildDeviceEntry:",
       "doc": "Update child device attributes.",
       "bare": true
@@ -8015,7 +8016,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.device_registry",
       "path": "homeassistant/helpers/device_registry.py",
-      "line": 506,
+      "line": 570,
       "signature": "def format_mac(mac: str) -> str:",
       "doc": "Format the mac address string for entry into dev reg.",
       "bare": true
@@ -8123,7 +8124,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.entity_registry",
       "path": "homeassistant/helpers/entity_registry.py",
-      "line": 1420,
+      "line": 1431,
       "signature": "def async_get_entity_id(\n    domain: str,\n    platform: str,\n    unique_id: str,\n) -> str | None:",
       "doc": "Check if an entity_id is currently registered.",
       "bare": true
@@ -8147,7 +8148,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.entity",
       "path": "homeassistant/helpers/entity.py",
-      "line": 1474,
+      "line": 1478,
       "signature": "def add_to_platform_abort() -> None:",
       "doc": "Abort adding an entity to a platform.",
       "bare": true
@@ -8159,7 +8160,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.entity",
       "path": "homeassistant/helpers/entity.py",
-      "line": 1484,
+      "line": 1488,
       "signature": "async def add_to_platform_finish() -> None:",
       "doc": "Finish adding an entity to a platform.",
       "bare": true
@@ -8171,7 +8172,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.entity",
       "path": "homeassistant/helpers/entity.py",
-      "line": 1447,
+      "line": 1451,
       "signature": "def add_to_platform_start(\n    hass: HomeAssistant,\n    platform: EntityPlatform,\n    parallel_updates: asyncio.Semaphore | None,\n) -> None:",
       "doc": "Start adding an entity to a platform.",
       "bare": true
@@ -8183,7 +8184,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.entity",
       "path": "homeassistant/helpers/entity.py",
-      "line": 1434,
+      "line": 1438,
       "signature": "def async_on_remove(func: CALLBACK_TYPE) -> None:",
       "doc": "Add a function to call when entity is removed or not added.",
       "bare": true
@@ -8195,7 +8196,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.entity",
       "path": "homeassistant/helpers/entity.py",
-      "line": 1549,
+      "line": 1554,
       "signature": "async def async_prepare_to_add_to_hass() -> None:",
       "doc": "Run before the entity is added to hass.",
       "bare": true
@@ -8207,7 +8208,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.entity",
       "path": "homeassistant/helpers/entity.py",
-      "line": 1590,
+      "line": 1595,
       "signature": "def async_registry_entry_updated() -> None:",
       "doc": "Run when the entity registry entry has been updated.",
       "bare": true
@@ -8255,7 +8256,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.entity",
       "path": "homeassistant/helpers/entity.py",
-      "line": 1921,
+      "line": 1926,
       "signature": "class ToggleEntity(Entity):",
       "doc": "An abstract class for entities that can be turned on and off.",
       "bare": true
@@ -8536,7 +8537,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.http",
       "path": "homeassistant/helpers/http.py",
-      "line": 130,
+      "line": 133,
       "signature": "class HomeAssistantView:",
       "doc": "Base view for all views.",
       "bare": true
@@ -8560,7 +8561,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.httpx_client",
       "path": "homeassistant/helpers/httpx_client.py",
-      "line": 87,
+      "line": 91,
       "signature": "def create_async_httpx_client(\n    hass: HomeAssistant,\n    verify_ssl: bool = True,\n    auto_cleanup: bool = True,\n    ssl_cipher_list: SSLCipherList = SSLCipherList.PYTHON_DEFAULT,\n    alpn_protocols: SSLALPNProtocols = SSL_ALPN_HTTP11,\n    **kwargs: Any,\n) -> httpx2.AsyncClient:",
       "doc": "Create a new httpx2.AsyncClient with kwargs, i.e. for cookies.",
       "bare": true
@@ -8572,7 +8573,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.httpx_client",
       "path": "homeassistant/helpers/httpx_client.py",
-      "line": 44,
+      "line": 45,
       "signature": "def get_async_client(\n    hass: HomeAssistant,\n    verify_ssl: bool = True,\n    alpn_protocols: SSLALPNProtocols = SSL_ALPN_HTTP11,\n) -> httpx2.AsyncClient:",
       "doc": "Return default httpx AsyncClient.",
       "bare": true
@@ -8632,7 +8633,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.intent",
       "path": "homeassistant/helpers/intent.py",
-      "line": 1328,
+      "line": 1348,
       "signature": "Intent(\n    hass: HomeAssistant,\n    platform: str,\n    intent_type: str,\n    slots: _SlotsType,\n    text_input: str | None,\n    context: Context,\n    language: str,\n    assistant: str | None = None,\n    device_id: str | None = None,\n    satellite_id: str | None = None,\n    conversation_agent_id: str | None = None,\n)",
       "doc": "Hold the intent.",
       "bare": true
@@ -8656,7 +8657,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.intent",
       "path": "homeassistant/helpers/intent.py",
-      "line": 884,
+      "line": 903,
       "signature": "class IntentHandler:",
       "doc": "Intent handler registration.",
       "bare": true
@@ -8668,7 +8669,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.intent",
       "path": "homeassistant/helpers/intent.py",
-      "line": 902,
+      "line": 921,
       "signature": "def async_validate_slots(slots: _SlotsType) -> _SlotsType:",
       "doc": "Validate slot information.",
       "bare": true
@@ -8680,7 +8681,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.intent",
       "path": "homeassistant/helpers/intent.py",
-      "line": 1440,
+      "line": 1460,
       "signature": "IntentResponse(language: str, intent: Intent | None = None)",
       "doc": "Response to an intent.",
       "bare": true
@@ -8692,7 +8693,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.intent",
       "path": "homeassistant/helpers/intent.py",
-      "line": 1432,
+      "line": 1452,
       "signature": "class IntentResponseTarget:",
       "doc": "Target of the intent response.",
       "bare": true
@@ -8704,7 +8705,7 @@
       "kind": "enum",
       "module": "homeassistant.helpers.intent",
       "path": "homeassistant/helpers/intent.py",
-      "line": 1378,
+      "line": 1398,
       "signature": "class IntentResponseType(Enum):",
       "doc": "Type of the intent response.",
       "bare": true,
@@ -8722,7 +8723,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.intent",
       "path": "homeassistant/helpers/intent.py",
-      "line": 1284,
+      "line": 1304,
       "signature": "ServiceIntentHandler(\n    intent_type: str,\n    domain: str,\n    service: str,\n    *,\n    required_slots: _IntentSlotsType | None = None,\n    optional_slots: _IntentSlotsType | None = None,\n    required_domains: set[str] | None = None,\n    required_features: int | None = None,\n    required_states: set[str] | None = None,\n    description: str | None = None,\n    platforms: set[str] | None = None,\n    device_classes: set[type[StrEnum]] | None = None,\n)",
       "doc": "Service Intent handler registration.",
       "bare": true
@@ -8907,7 +8908,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.llm",
       "path": "homeassistant/helpers/llm.py",
-      "line": 325,
+      "line": 327,
       "signature": "class API(ABC):",
       "doc": "An API to expose to LLMs.",
       "bare": true
@@ -8919,7 +8920,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.llm",
       "path": "homeassistant/helpers/llm.py",
-      "line": 233,
+      "line": 235,
       "signature": "class APIInstance:",
       "doc": "Instance of an API to be used by an LLM.",
       "bare": true
@@ -8931,7 +8932,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.llm",
       "path": "homeassistant/helpers/llm.py",
-      "line": 364,
+      "line": 418,
       "signature": "IntentTool(\n    name: str,\n    intent_handler: intent.IntentHandler,\n    *,\n    title: str | None = None,\n    integration: str | None = None,\n    annotations: ToolAnnotations = ToolAnnotations(),\n)",
       "doc": "LLM Tool representing an Intent.",
       "bare": true
@@ -8943,7 +8944,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.llm",
       "path": "homeassistant/helpers/llm.py",
-      "line": 150,
+      "line": 152,
       "signature": "class LLMContext:",
       "doc": "Tool input to be processed.",
       "bare": true
@@ -8955,7 +8956,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.llm",
       "path": "homeassistant/helpers/llm.py",
-      "line": 205,
+      "line": 207,
       "signature": "class Tool:",
       "doc": "LLM Tool base class.",
       "bare": true
@@ -8967,7 +8968,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.llm",
       "path": "homeassistant/helpers/llm.py",
-      "line": 192,
+      "line": 194,
       "signature": "class ToolAnnotations:",
       "doc": "Properties describing how a tool behaves.",
       "bare": true
@@ -8979,7 +8980,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.llm",
       "path": "homeassistant/helpers/llm.py",
-      "line": 173,
+      "line": 175,
       "signature": "class ToolInput:",
       "doc": "Tool input to be processed.",
       "bare": true
@@ -8991,7 +8992,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.llm",
       "path": "homeassistant/helpers/llm.py",
-      "line": 184,
+      "line": 186,
       "signature": "class ToolResult:",
       "doc": "Result of a tool call.",
       "bare": true
@@ -9075,7 +9076,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.restore_state",
       "path": "homeassistant/helpers/restore_state.py",
-      "line": 427,
+      "line": 438,
       "signature": "class RestoreEntity(Entity):",
       "doc": "Mixin class for restoring previous entity state.",
       "bare": true
@@ -9225,13 +9226,25 @@
       "bare": true
     },
     {
+      "id": "homeassistant.helpers.service.async_extract_entities",
+      "name": "async_extract_entities",
+      "qualname": "async_extract_entities",
+      "kind": "function",
+      "module": "homeassistant.helpers.service",
+      "path": "homeassistant/helpers/service.py",
+      "line": 375,
+      "signature": "async def async_extract_entities(\n    entities: Iterable[_EntityT],\n    service_call: ServiceCall,\n    expand_group: bool = True,\n) -> list[_EntityT]:",
+      "doc": "Extract a list of entity objects from a service call.",
+      "bare": false
+    },
+    {
       "id": "homeassistant.helpers.service.async_get_config_entry",
       "name": "async_get_config_entry",
       "qualname": "async_get_config_entry",
       "kind": "function",
       "module": "homeassistant.helpers.service",
       "path": "homeassistant/helpers/service.py",
-      "line": 1378,
+      "line": 1389,
       "signature": "def async_get_config_entry(\n    hass: HomeAssistant,\n    domain: str,\n    entry_id: str | None,\n) -> ConfigEntry:",
       "doc": "Get and validate a service config entry.",
       "bare": true
@@ -9243,7 +9256,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.service",
       "path": "homeassistant/helpers/service.py",
-      "line": 1023,
+      "line": 1022,
       "signature": "def async_register_admin_service(\n    hass: HomeAssistant,\n    domain: str,\n    service: str,\n    service_func: Callable[\n        [ServiceCall],\n        Coroutine[\n            Any,\n            Any,\n            ServiceResponse | EntityServiceResponse,\n        ] | ServiceResponse | EntityServiceResponse | None,\n    ],\n    schema: VolSchemaType = probatio.Schema(\n        {}, extra=probatio.PREVENT_EXTRA\n    ),\n    supports_response: SupportsResponse = SupportsResponse.NONE,\n    *,\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n) -> None:",
       "doc": "Register a service that requires admin access.",
       "bare": true
@@ -9255,7 +9268,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.service",
       "path": "homeassistant/helpers/service.py",
-      "line": 1298,
+      "line": 1309,
       "signature": "def async_register_platform_entity_service(\n    hass: HomeAssistant,\n    service_domain: str,\n    service_name: str,\n    *,\n    admin_only: bool = False,\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n    entity_device_classes: Iterable[\n        str | None\n    ] | None = None,\n    entity_domain: str,\n    func: str | Callable[..., Any],\n    required_features: Iterable[int] | None = None,\n    schema: VolDictType | VolSchemaType | None,\n    supports_response: SupportsResponse = SupportsResponse.NONE,\n) -> None:",
       "doc": "Help registering a platform entity service.",
       "bare": true
@@ -9309,13 +9322,73 @@
       "bare": true
     },
     {
+      "id": "homeassistant.helpers.target",
+      "name": "homeassistant.helpers.target",
+      "qualname": "homeassistant.helpers.target",
+      "kind": "module",
+      "module": "homeassistant.helpers.target",
+      "path": "homeassistant/helpers/target.py",
+      "line": 1,
+      "signature": "homeassistant.helpers.target",
+      "doc": "Helpers for dealing with entity targets.",
+      "bare": false
+    },
+    {
+      "id": "homeassistant.helpers.target.async_extract_referenced_entity_ids",
+      "name": "async_extract_referenced_entity_ids",
+      "qualname": "async_extract_referenced_entity_ids",
+      "kind": "function",
+      "module": "homeassistant.helpers.target",
+      "path": "homeassistant/helpers/target.py",
+      "line": 202,
+      "signature": "def async_extract_referenced_entity_ids(\n    hass: HomeAssistant,\n    target_selection: TargetSelection,\n    expand_group: bool = True,\n    *,\n    primary_entities_only: bool = True,\n) -> SelectedEntities:",
+      "doc": "Extract referenced entity IDs from a target selection.",
+      "bare": true
+    },
+    {
+      "id": "homeassistant.helpers.target.async_track_target_selector_state_change_event",
+      "name": "async_track_target_selector_state_change_event",
+      "qualname": "async_track_target_selector_state_change_event",
+      "kind": "function",
+      "module": "homeassistant.helpers.target",
+      "path": "homeassistant/helpers/target.py",
+      "line": 716,
+      "signature": "async def async_track_target_selector_state_change_event(\n    hass: HomeAssistant,\n    target_selector_config: ConfigType,\n    action: Callable[[TargetStateChangedData], Any],\n    entity_filter: Callable[\n        [set[str]], set[str]\n    ] = lambda x: x,\n    on_entities_update: Callable[\n        [set[str], set[str], Mapping[str, State | None]],\n        Coroutine[Any, Any, None] | None,\n    ] | None = None,\n    *,\n    primary_entities_only: bool = True,\n) -> CALLBACK_TYPE:",
+      "doc": "Track state changes for entities in a target selector.",
+      "bare": true
+    },
+    {
+      "id": "homeassistant.helpers.target.TargetEntityChangeTracker",
+      "name": "TargetEntityChangeTracker",
+      "qualname": "TargetEntityChangeTracker",
+      "kind": "class",
+      "module": "homeassistant.helpers.target",
+      "path": "homeassistant/helpers/target.py",
+      "line": 512,
+      "signature": "TargetEntityChangeTracker(\n    hass: HomeAssistant,\n    target_selection: TargetSelection,\n    entity_filter: Callable[[set[str]], set[str]],\n    *,\n    primary_entities_only: bool = True,\n)",
+      "doc": "Helper class to manage entity change tracking for targets.",
+      "bare": true
+    },
+    {
+      "id": "homeassistant.helpers.target.TargetSelection",
+      "name": "TargetSelection",
+      "qualname": "TargetSelection",
+      "kind": "class",
+      "module": "homeassistant.helpers.target",
+      "path": "homeassistant/helpers/target.py",
+      "line": 65,
+      "signature": "TargetSelection(config: ConfigType)",
+      "doc": "Class to represent target selection.",
+      "bare": true
+    },
+    {
       "id": "homeassistant.helpers.template.Template.async_render_to_info",
       "name": "async_render_to_info",
       "qualname": "Template.async_render_to_info",
       "kind": "method",
       "module": "homeassistant.helpers.template",
       "path": "homeassistant/helpers/template/__init__.py",
-      "line": 563,
+      "line": 612,
       "signature": "def async_render_to_info(\n    variables: TemplateVarsType = None,\n    strict: bool = False,\n    log_fn: Callable[[int, str], None] | None = None,\n    **kwargs: Any,\n) -> RenderInfo:",
       "doc": "Render the template and collect an entity filter.",
       "bare": true
@@ -9411,7 +9484,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.update_coordinator",
       "path": "homeassistant/helpers/update_coordinator.py",
-      "line": 716,
+      "line": 920,
       "signature": "CoordinatorEntity(\n    coordinator: _DataUpdateCoordinatorT,\n    context: Any = None,\n)",
       "doc": "A class for entities using DataUpdateCoordinator.",
       "bare": true
@@ -9423,7 +9496,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.update_coordinator",
       "path": "homeassistant/helpers/update_coordinator.py",
-      "line": 80,
+      "line": 114,
       "signature": "DataUpdateCoordinator(\n    hass: HomeAssistant,\n    logger: logging.Logger,\n    *,\n    config_entry: config_entries.ConfigEntry | Undefined | None = Undefined,\n    name: str,\n    update_interval: timedelta | None = None,\n    update_method: Callable[\n        [], Awaitable[_DataT]\n    ] | None = None,\n    setup_method: Callable[\n        [], Awaitable[None]\n    ] | None = None,\n    request_refresh_debouncer: Debouncer[\n        Coroutine[Any, Any, None]\n    ] | None = None,\n    always_update: bool = True,\n)",
       "doc": "Class to manage fetching data from single endpoint.",
       "bare": true
@@ -9435,7 +9508,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.update_coordinator",
       "path": "homeassistant/helpers/update_coordinator.py",
-      "line": 340,
+      "line": 388,
       "signature": "async def async_config_entry_first_refresh() -> None:",
       "doc": "Refresh data for the first time when a config entry is setup.",
       "bare": true
@@ -9447,7 +9520,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.update_coordinator",
       "path": "homeassistant/helpers/update_coordinator.py",
-      "line": 238,
+      "line": 273,
       "signature": "def async_contexts() -> Generator[Any]:",
       "doc": "Return all registered contexts.",
       "bare": true
@@ -9459,7 +9532,7 @@
       "kind": "method",
       "module": "homeassistant.helpers.update_coordinator",
       "path": "homeassistant/helpers/update_coordinator.py",
-      "line": 644,
+      "line": 699,
       "signature": "def async_set_updated_data(data: _DataT) -> None:",
       "doc": "Manually update data, notify listeners and reset refresh interval.",
       "bare": true
@@ -9471,7 +9544,7 @@
       "kind": "class",
       "module": "homeassistant.helpers.update_coordinator",
       "path": "homeassistant/helpers/update_coordinator.py",
-      "line": 662,
+      "line": 717,
       "signature": "class TimestampDataUpdateCoordinator(\n    DataUpdateCoordinator[_DataT],\n):",
       "doc": "DataUpdateCoordinator which keeps track of the last successful update.",
       "bare": true
@@ -9483,7 +9556,7 @@
       "kind": "exception",
       "module": "homeassistant.helpers.update_coordinator",
       "path": "homeassistant/helpers/update_coordinator.py",
-      "line": 48,
+      "line": 55,
       "signature": "class UpdateFailed(HomeAssistantError):",
       "doc": "Raised when an update has failed.",
       "bare": true
@@ -9495,7 +9568,7 @@
       "kind": "exception",
       "module": "homeassistant.helpers.update_coordinator",
       "path": "homeassistant/helpers/update_coordinator.py",
-      "line": 62,
+      "line": 76,
       "signature": "class UpdateFailedUnreachable(UpdateFailed):",
       "doc": "Raised when an update failed because the device or service is unreachable.",
       "bare": true
@@ -9507,7 +9580,7 @@
       "kind": "function",
       "module": "homeassistant.setup",
       "path": "homeassistant/setup.py",
-      "line": 148,
+      "line": 181,
       "signature": "async def async_setup_component(\n    hass: core.HomeAssistant,\n    domain: str,\n    config: ConfigType,\n) -> bool:",
       "doc": "Set up a component and all its dependencies.",
       "bare": true
@@ -9567,7 +9640,7 @@
       "kind": "function",
       "module": "homeassistant.util.dt",
       "path": "homeassistant/util/dt.py",
-      "line": 177,
+      "line": 182,
       "signature": "def as_local(dattim: dt.datetime) -> dt.datetime:",
       "doc": "Convert a UTC datetime object to local time zone.",
       "bare": false

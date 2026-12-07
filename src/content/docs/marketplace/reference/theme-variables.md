@@ -8,7 +8,7 @@ order: 4
 
 A [theme](/glossary/theme/) sets variables of the frontend. This page lists the ones a theme can set, with the default value of each. For how to write a theme, and which variables most themes set, start with [Publish a theme](/marketplace/guides/themes/).
 
-The tables on this page are generated from the frontend source, at [`afcf7d4e08`](https://github.com/home-assistant/frontend/commit/afcf7d4e080b86bc2bf01e32070099e60dc74dab) of the `dev` branch. Variables can be renamed or removed in any release, so test your theme with every beta.
+The tables on this page are generated from the frontend source, at [`b92b7af8ab`](https://github.com/home-assistant/frontend/commit/b92b7af8ab0df5c42c70a5e2424e3268a56e4701) of the `dev` branch. Variables can be renamed or removed in any release, so test your theme with every beta.
 
 In a theme file, a variable has no `--` in front, the way this page shows them. In the frontend source, and in CSS, it does: `primary-color` in your theme is `--primary-color` in the code.
 
@@ -430,7 +430,7 @@ You don't need to set the `rgb-` variables. When a theme sets a variable to a he
 | `state-climate-fan_only-color` | `var(--cyan-color)` | Same |
 | `state-climate-heat-color` | `var(--deep-orange-color)` | Same |
 | `state-climate-heat-cool-color` | `var(--amber-color)` | Same |
-| `state-cover-active-color` | `var(--purple-color)` | Same |
+| `state-cover-active-color` | `var(--blue-color)` | Same |
 | `state-device_tracker-active-color` | `var(--blue-color)` | Same |
 | `state-device_tracker-home-color` | `var(--green-color)` | Same |
 | `state-fan-active-color` | `var(--cyan-color)` | Same |
