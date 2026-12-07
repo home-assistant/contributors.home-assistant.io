@@ -61,7 +61,7 @@ To include a device or entity registry entry, convert it with `device_entry_as_d
 
 ### Redact repair issues
 
-The download also includes every [repair issue](/core/integrations/repairs/) of your integration, not only those of the config entry or device. For a [persistent](/core/integrations/repairs/#persistence) issue, that includes its `translation_placeholders` and `data`. For other issues, it only includes IDs and dates. Your diagnostics functions don't return the issues, so the keys they redact don't apply to them.
+The download also includes every [repair issue](/core/integrations/repairs/) of your integration, not only those of the config entry or device. Every issue is exported with its metadata, like its `issue_id`, `domain`, `config_entry_id`, `created` and `dismissed_version`. For a [persistent](/core/integrations/repairs/#persistence) issue, the export also includes its `translation_placeholders` and `data`, and more metadata such as its `severity` and `translation_key`. Your diagnostics functions don't return the issues, so the keys they redact don't apply to them.
 
 To redact the issues, list the keys in `ISSUE_KEYS_TO_REDACT` in `diagnostics.py`. Home Assistant passes the `translation_placeholders` and `data` of every issue of your integration through `async_redact_data` with these keys, in both config entry and device diagnostics:
 
