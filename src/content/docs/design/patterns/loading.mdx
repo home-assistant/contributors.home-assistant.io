@@ -128,7 +128,7 @@ html`
 
 - Turn it on with `loading`, or fire a `skeleton-loading` event from inside the content with `fireEvent(this, "skeleton-loading", { loading: true })`, then `{ loading: false }` when it's done. The nearest overlay picks it up. Use `fireEvent`, as the event has to bubble and cross shadow roots to get there.
 - Every dashboard card and badge is already wrapped in an overlay through `hui-card` and `hui-badge`. Don't add another one inside a card.
-- With a `skeleton-key`, the overlay remembers how tall the content was once loaded and holds that height the next time it loads. Cards set one from their config. Make your own with `skeletonKey()` from `src/components/skeleton/skeleton-sizes.ts`.
+- With a `skeleton-key`, the overlay remembers how tall the content was once loaded and holds that height the next time it loads. Cards set one from their config, except in the card editor's preview, where heights aren't remembered. Make your own with `skeletonKey()` from `src/components/skeleton/skeleton-sizes.ts`.
 - When you add a card type that loads its own code and is taller than one row, add its typical height to `LAZY_LOAD_HEIGHTS` in `src/panels/lovelace/create-element/create-card-element.ts`, for its first visit.
 - Mark an element with `data-skeleton="none"` to leave it out and showing, `keep` to leave it showing but read what's inside it, or `text`, `round`, or `block` to draw it as one piece of that shape.
 - Put your own skeleton in the `skeleton` slot to use it instead of the one read from the content.
