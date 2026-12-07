@@ -1,6 +1,6 @@
 ---
 title: Redact repair issue data in diagnostics
-description: Integrations can define ISSUE_KEYS_TO_REDACT in diagnostics.py, to redact sensitive data in the repair issues included in their diagnostics.
+description: Integrations can define ISSUE_KEYS_TO_REDACT in diagnostics.py to redact sensitive data in the repair issues included in their diagnostics.
 date: 2026-12-04
 authors:
   - Erik Montnémery
