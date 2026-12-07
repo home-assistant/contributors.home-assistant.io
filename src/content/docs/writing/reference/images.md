@@ -103,9 +103,9 @@ To opt an image out of the lightbox, add the `data-no-lightbox` attribute or the
 
 To explain the parts of an image, like the sidebar, toolbar, and cards of a dashboard, you can put callouts on it. Each callout outlines one part and shows a number or letter in a marker. Selecting a callout jumps to that part's description in a list below the image. The [Dashboards](https://www.home-assistant.io/dashboards/#sidebar-toolbar-and-dashboard-elements) page uses this.
 
-The `docs/image_callouts.html` [include](/writing/reference/liquid/#reusable-text) draws the callouts over the image, so the image itself stays clean. Use an image without markers or outlines. It takes three steps.
+The `docs/image_callouts.html` [include](/writing/reference/liquid/#reusable-text) draws the callouts over the image, so the image itself stays clean. Use an image without markers or outlines. It takes three steps, and a fourth when you add callouts to more than one image on the page.
 
-1. In the front matter of the page, list the callouts. Give each one a `number`, a short `label`, the area to outline (`x`, `y`, `width`, and `height`), and the center of its marker (`marker_x` and `marker_y`). Despite its name, `number` can also be a letter. It's what the marker shows, and each callout needs its own. The position and size values are pixels of the image, counted from its top left corner. You can pick any name for the list. To put callouts on more than one image of a page, give each image its own list.
+1. In the front matter of the page, list the callouts. Give each one a `number`, a short `label`, the area to outline (`x`, `y`, `width`, and `height`), and the center of its marker (`marker_x` and `marker_y`). Despite its name, `number` can also be a letter. It's what the marker shows, and each callout needs its own. The position and size values are pixels of the image, counted from its top left corner. You can pick any name for the list.
 
    ```yaml
    interface_callouts:
@@ -160,6 +160,14 @@ The `docs/image_callouts.html` [include](/writing/reference/liquid/#reusable-tex
    Markdown cannot set an ID on a list item, so the `span` is what the callout links to. When a reader selects a callout, the matching item is highlighted. The label in the `span` gives screen readers something to read when the link takes them there.
 
    Don't leave blank lines between the items, and don't wrap the `span` in anything else, like bold. Otherwise the item isn't highlighted.
+
+4. To put callouts on another image of the same page, repeat the previous steps for that image. Give it new names, so that each image gets its own markers and its links go to its own list:
+
+   - In the front matter, add a second list with its own unique name, like `toolbar_callouts`. The numbers can start at 1 again.
+   - In the include, set `callouts` to the new list, like `page.toolbar_callouts`, and give it its own unique `id`, like `toolbar`.
+   - In the list below the image, use the new `id` in each `span`, like `toolbar-1`.
+
+   If two images share the same list, they show the same markers. If they share the same `id`, the callouts of the second image link to the list of the first.
 
 Screen readers don't read the picture itself or the numbers drawn in the markers. They announce the image as a group named by its `alt` text, and each callout as a link named by its `number` and its `label` from the front matter, like "1. Sidebar header" or "B. Sidebar header". The list below the image then reads each label again, so screen reader users hear every label twice: once as a link in the image, and once in the list. Use the same label in the front matter and in the list, so both say the same thing. Keyboard users can move through the callouts with Tab, and the callout in focus is outlined.
 
