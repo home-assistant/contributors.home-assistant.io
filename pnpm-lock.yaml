@@ -232,7 +232,7 @@ importers:
         version: 0.11.7
       satteri-callouts:
         specifier: ^1.0.2
-        version: 1.0.2(satteri@0.11.7)
+        version: 1.0.3(satteri@0.11.7)
       sharp:
         specifier: ^0.35.5
         version: 0.35.6(@types/node@26.6.11)
@@ -2420,11 +2420,11 @@ packages:
     resolution: {integrity: sha512-OLllvoVcDUU2YGZHS9aiwxaj2o6Ebu/ndDNeZ7JenjtybGfqx/WdpyA87YteID7Jh23DIosdvwwCdRq7PDGjww==}
     engines: {node: '>=16'}
 
-  satteri-callouts@1.0.2:
-    resolution: {integrity: sha512-Mef9QPMNtQIPU6POHAAGRiU8cS1WHA7dUCQUFqunQo6766bXjWuQdKJHHn6mSXbctmnOEBhHLtOYdvKb34CzUA==}
+  satteri-callouts@1.0.3:
+    resolution: {integrity: sha512-wfY5uD301ox/Not9SgfY7tw+tktsgW3YKSyWjmDoDZChCHsj68ZmAv9x2dTAdfJJrD6v6v/1KO22QDO3A9kMNQ==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
-      satteri: ^0.9.4 || ^0.10.0 || ^0.11.7
+      satteri: ^0.9.4 || ^0.10.0 || ^0.11.6
 
   satteri@0.11.7:
     resolution: {integrity: sha512-xDOSxkc1ew3z3IovIjmsqJaVHRXTGYJkPvx0LL/U6o90km8kSU+pmrZVvnWd5creJeE0UnvMEienlkPuYQdJaA==}
@@ -4955,10 +4955,12 @@ snapshots:
       parse-css-color: 0.2.1
       postcss-value-parser: 4.2.0
 
-  satteri-callouts@1.0.2(satteri@0.11.7):
+  satteri-callouts@1.0.3(satteri@0.11.7):
     dependencies:
+      '@types/hast': 3.0.5
       hast-util-from-html: 2.1.0
       hast-util-to-html: 9.0.7
+      property-information: 7.2.0
       satteri: 0.11.7
 
   satteri@0.11.7:
