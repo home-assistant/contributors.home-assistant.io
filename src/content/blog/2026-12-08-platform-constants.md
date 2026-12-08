@@ -102,7 +102,7 @@ payload = {LATEST_VERSION: "1.2.3"}
 
 ## Generic constants of homeassistant.const
 
-The generic constants in `homeassistant.const`, like `SERVICE_TURN_ON`, `ATTR_TEMPERATURE`, or `ATTR_CODE`, are not deprecated by this change. Their replacement depends on the domain you call, so the platform enums cover them too. For example, use `LightService.TURN_ON` to call `light.turn_on`, and `ClimateServiceArgument.TEMPERATURE` for the temperature of `climate.set_temperature`. You can already use those members today.
+The platform enums also replace the generic constants in `homeassistant.const`, like `SERVICE_TURN_ON`, `ATTR_TEMPERATURE`, or `ATTR_CODE`. Their replacement depends on the domain you call. For example, use `LightService.TURN_ON` to call `light.turn_on`, and `ClimateServiceArgument.TEMPERATURE` for the temperature of `climate.set_temperature`.
 
 ## Deprecated constants by platform
 
@@ -155,7 +155,7 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `SERVICE_ALARM_DISARM` | `AlarmControlPanelService.DISARM` |
 | `SERVICE_ALARM_TRIGGER` | `AlarmControlPanelService.TRIGGER` |
 
-`ATTR_CODE`, `ATTR_CODE_FORMAT`, and the `SERVICE_ALARM_*` constants are only deprecated when you import them from `homeassistant.components.alarm_control_panel`. Importing them from `homeassistant.const` isn't deprecated.
+`ATTR_CODE`, `ATTR_CODE_FORMAT`, and the `SERVICE_ALARM_*` constants are deprecated when you import them from `homeassistant.components.alarm_control_panel`.
 
 ### button
 
@@ -283,7 +283,7 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `ATTR_LONGITUDE` | `EntityStateAttribute.LONGITUDE` |
 | `ATTR_SOURCE` | `GeolocationEntityStateAttribute.SOURCE` |
 
-`ATTR_LATITUDE` and `ATTR_LONGITUDE` are only deprecated when you import them from `homeassistant.components.geo_location`. `ATTR_DISTANCE` has no replacement: use `"distance"` or a local constant.
+`ATTR_LATITUDE` and `ATTR_LONGITUDE` are deprecated when you import them from `homeassistant.components.geo_location`. `ATTR_DISTANCE` has no replacement: use `"distance"` or a local constant.
 
 ### humidifier
 
@@ -312,7 +312,7 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | --- | --- |
 | `SERVICE_PRESS` | `InputButtonService.PRESS` |
 
-`SERVICE_PRESS` is only deprecated when you import it from `homeassistant.components.input_button`.
+`SERVICE_PRESS` is deprecated when you import it from `homeassistant.components.input_button`.
 
 ### lawn_mower
 
@@ -403,7 +403,7 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `SERVICE_SELECT_SOURCE` | `MediaPlayerService.SELECT_SOURCE` |
 | `SERVICE_UNJOIN` | `MediaPlayerService.UNJOIN` |
 
-`ATTR_ENTITY_PICTURE` is only deprecated when you import it from `homeassistant.components.media_player`.
+`ATTR_ENTITY_PICTURE` is deprecated when you import it from `homeassistant.components.media_player`.
 
 ### notify
 
@@ -452,7 +452,7 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `ATTR_TRANSITION` | `SceneServiceArgument.TRANSITION` |
 | `SERVICE_TURN_ON` | `SceneService.TURN_ON` |
 
-These constants are only deprecated when you import them from `homeassistant.components.scene`.
+These constants are deprecated when you import them from `homeassistant.components.scene`.
 
 ### select
 
@@ -492,7 +492,7 @@ These constants are only deprecated when you import them from `homeassistant.com
 | `SERVICE_TURN_OFF` | `SwitchService.TURN_OFF` |
 | `SERVICE_TURN_ON` | `SwitchService.TURN_ON` |
 
-These constants are only deprecated when you import them from `homeassistant.components.switch`.
+These constants are deprecated when you import them from `homeassistant.components.switch`.
 
 ### text
 
