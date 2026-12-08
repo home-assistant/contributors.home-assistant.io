@@ -1,6 +1,6 @@
 ---
 title: "Deprecated platform constants"
-description: "The old ATTR_* and SERVICE_* constants of the entity platforms are deprecated, and will be removed in Home Assistant Core 2028.2. Use the platform enums instead."
+description: "The old ATTR_* and SERVICE_* constants of the entity platforms and other integrations are deprecated, and will be removed in Home Assistant Core 2028.2. Use the enums instead."
 date: 2026-12-08
 authors:
   - epenet
@@ -8,7 +8,7 @@ areas:
   - core
 ---
 
-The old `ATTR_*` and `SERVICE_*` constants of the entity platforms are deprecated, because the platform enums replace them. They will be removed in Home Assistant Core 2028.2. Until then, using one of them logs a warning. If your custom integration doesn't import any of the constants listed [by platform](#deprecated-constants-by-platform) below, you don't need to do anything.
+The old `ATTR_*` and `SERVICE_*` constants of the entity platforms and other integrations are deprecated, because their enums replace them. They will be removed in Home Assistant Core 2028.2. Until then, using one of them logs a warning. If your custom integration doesn't import any of the constants listed [by integration](#deprecated-constants-by-integration) below, you don't need to do anything.
 
 The entity platforms have enums for their state attributes, capability attributes, action names, and action fields, like `LightEntityStateAttribute`, `LightEntityCapabilityAttribute`, `LightService`, and `LightServiceArgument`. The first ones came with Home Assistant Core 2026.7, and most platforms followed up to 2026.11. A generic constant like `ATTR_BRIGHTNESS` says what a string is, but not what it belongs to: the same key can be a state attribute, an action field, or a key of your own data. An enum member shows that role wherever you use it. The reasons are in the architecture discussion [Recommendations for the use of constants](https://github.com/home-assistant/architecture/discussions/1406).
 
@@ -104,9 +104,9 @@ payload = {LATEST_VERSION: "1.2.3"}
 
 The platform enums also replace the generic constants in `homeassistant.const`, like `SERVICE_TURN_ON`, `ATTR_TEMPERATURE`, or `ATTR_CODE`. Their replacement depends on the domain you call. For example, use `LightService.TURN_ON` to call `light.turn_on`, and `ClimateServiceArgument.TEMPERATURE` for the temperature of `climate.set_temperature`.
 
-## Deprecated constants by platform
+## Deprecated constants by integration
 
-Each table lists the deprecated constants of one platform, and the enum member to use instead. The enums can be imported from the platform, like `from homeassistant.components.light import LightServiceArgument`. The only exception is `EntityStateAttribute`, the enum of the state attributes shared by all entities: import it from `homeassistant.const`.
+Each table lists the deprecated constants of one integration, and the enum member to use instead. The enums can be imported from the integration, like `from homeassistant.components.light import LightServiceArgument`. The only exception is `EntityStateAttribute`, the enum of the state attributes shared by all entities: import it from `homeassistant.const`.
 
 ### ai_task
 
@@ -155,6 +155,16 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `SERVICE_ALARM_DISARM` | `AlarmControlPanelService.DISARM` |
 | `SERVICE_ALARM_TRIGGER` | `AlarmControlPanelService.TRIGGER` |
 
+### automation
+
+| Old constant | Replacement |
+| --- | --- |
+| `ATTR_LAST_TRIGGERED` | `AutomationEntityStateAttribute.LAST_TRIGGERED` |
+| `SERVICE_RELOAD` | `AutomationService.RELOAD` |
+| `SERVICE_TOGGLE` | `AutomationService.TOGGLE` |
+| `SERVICE_TURN_OFF` | `AutomationService.TURN_OFF` |
+| `SERVICE_TURN_ON` | `AutomationService.TURN_ON` |
+
 ### button
 
 | Old constant | Replacement |
@@ -165,6 +175,13 @@ Each table lists the deprecated constants of one platform, and the enum member t
 
 | Old constant | Replacement |
 | --- | --- |
+| `CREATE_EVENT_SERVICE` | `CalendarService.CREATE_EVENT` |
+| `EVENT_DURATION` | `CalendarServiceArgument.DURATION` |
+| `EVENT_END_DATE` | `CalendarServiceArgument.END_DATE` |
+| `EVENT_END_DATETIME` | `CalendarServiceArgument.END_DATE_TIME` |
+| `EVENT_IN` | `CalendarServiceArgument.IN` |
+| `EVENT_START_DATE` | `CalendarServiceArgument.START_DATE` |
+| `EVENT_START_DATETIME` | `CalendarServiceArgument.START_DATE_TIME` |
 | `SERVICE_GET_EVENTS` | `CalendarService.GET_EVENTS` |
 
 ### camera
@@ -174,11 +191,16 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `ATTR_FILENAME` | `CameraServiceArgument.FILENAME` |
 | `ATTR_FORMAT` | `CameraServiceArgument.FORMAT` |
 | `ATTR_MEDIA_PLAYER` | `CameraServiceArgument.MEDIA_PLAYER` |
+| `CONF_DURATION` | `CameraServiceArgument.DURATION` |
+| `CONF_FILENAME` | `CameraServiceArgument.FILENAME` |
+| `CONF_LOOKBACK` | `CameraServiceArgument.LOOKBACK` |
 | `SERVICE_DISABLE_MOTION` | `CameraService.DISABLE_MOTION_DETECTION` |
 | `SERVICE_ENABLE_MOTION` | `CameraService.ENABLE_MOTION_DETECTION` |
 | `SERVICE_PLAY_STREAM` | `CameraService.PLAY_STREAM` |
 | `SERVICE_RECORD` | `CameraService.RECORD` |
 | `SERVICE_SNAPSHOT` | `CameraService.SNAPSHOT` |
+| `SERVICE_TURN_OFF` | `CameraService.TURN_OFF` |
+| `SERVICE_TURN_ON` | `CameraService.TURN_ON` |
 
 ### climate
 
@@ -206,6 +228,7 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `ATTR_TARGET_TEMP_HIGH` | `ClimateEntityStateAttribute.TARGET_TEMP_HIGH`, or `ClimateServiceArgument.TARGET_TEMP_HIGH` in action data |
 | `ATTR_TARGET_TEMP_LOW` | `ClimateEntityStateAttribute.TARGET_TEMP_LOW`, or `ClimateServiceArgument.TARGET_TEMP_LOW` in action data |
 | `ATTR_TARGET_TEMP_STEP` | `ClimateEntityCapabilityAttribute.TARGET_TEMP_STEP` |
+| `ATTR_TEMPERATURE` | `ClimateServiceArgument.TEMPERATURE` |
 | `SERVICE_SET_FAN_MODE` | `ClimateService.SET_FAN_MODE` |
 | `SERVICE_SET_HUMIDITY` | `ClimateService.SET_HUMIDITY` |
 | `SERVICE_SET_HVAC_MODE` | `ClimateService.SET_HVAC_MODE` |
@@ -213,6 +236,9 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `SERVICE_SET_SWING_HORIZONTAL_MODE` | `ClimateService.SET_SWING_HORIZONTAL_MODE` |
 | `SERVICE_SET_SWING_MODE` | `ClimateService.SET_SWING_MODE` |
 | `SERVICE_SET_TEMPERATURE` | `ClimateService.SET_TEMPERATURE` |
+| `SERVICE_TOGGLE` | `ClimateService.TOGGLE` |
+| `SERVICE_TURN_OFF` | `ClimateService.TURN_OFF` |
+| `SERVICE_TURN_ON` | `ClimateService.TURN_ON` |
 
 ### conversation
 
@@ -224,6 +250,15 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `ATTR_TEXT` | `ConversationServiceArgument.TEXT` |
 | `SERVICE_PROCESS` | `ConversationService.PROCESS` |
 
+### counter
+
+| Old constant | Replacement |
+| --- | --- |
+| `SERVICE_DECREMENT` | `CounterService.DECREMENT` |
+| `SERVICE_INCREMENT` | `CounterService.INCREMENT` |
+| `SERVICE_RESET` | `CounterService.RESET` |
+| `SERVICE_SET_VALUE` | `CounterService.SET_VALUE` |
+
 ### cover
 
 | Old constant | Replacement |
@@ -234,11 +269,22 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `ATTR_POSITION` | `CoverServiceArgument.POSITION` |
 | `ATTR_SPEED` | `CoverServiceArgument.SPEED` |
 | `ATTR_TILT_POSITION` | `CoverServiceArgument.TILT_POSITION` |
+| `SERVICE_CLOSE_COVER` | `CoverService.CLOSE` |
+| `SERVICE_CLOSE_COVER_TILT` | `CoverService.CLOSE_TILT` |
+| `SERVICE_OPEN_COVER` | `CoverService.OPEN` |
+| `SERVICE_OPEN_COVER_TILT` | `CoverService.OPEN_TILT` |
+| `SERVICE_SET_COVER_POSITION` | `CoverService.SET_POSITION` |
+| `SERVICE_SET_COVER_TILT_POSITION` | `CoverService.SET_TILT_POSITION` |
+| `SERVICE_STOP_COVER` | `CoverService.STOP` |
+| `SERVICE_STOP_COVER_TILT` | `CoverService.STOP_TILT` |
+| `SERVICE_TOGGLE` | `CoverService.TOGGLE` |
+| `SERVICE_TOGGLE_COVER_TILT` | `CoverService.TOGGLE_TILT` |
 
 ### date
 
 | Old constant | Replacement |
 | --- | --- |
+| `ATTR_DATE` | `DateServiceArgument.DATE` |
 | `SERVICE_SET_VALUE` | `DateService.SET_VALUE` |
 
 ### datetime
@@ -271,6 +317,9 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `SERVICE_SET_DIRECTION` | `FanService.SET_DIRECTION` |
 | `SERVICE_SET_PERCENTAGE` | `FanService.SET_PERCENTAGE` |
 | `SERVICE_SET_PRESET_MODE` | `FanService.SET_PRESET_MODE` |
+| `SERVICE_TOGGLE` | `FanService.TOGGLE` |
+| `SERVICE_TURN_OFF` | `FanService.TURN_OFF` |
+| `SERVICE_TURN_ON` | `FanService.TURN_ON` |
 
 ### geo_location
 
