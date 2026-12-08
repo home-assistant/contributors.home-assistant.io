@@ -8,7 +8,7 @@ areas:
   - core
 ---
 
-The old `ATTR_*` and `SERVICE_*` constants of the entity platforms and helper integrations are deprecated, because their enums replace them. They will be removed in Home Assistant Core 2028.2. Until then, using one of them logs a warning. If your custom integration doesn't import any of the constants listed [by integration](#deprecated-constants-by-integration) below, you don't need to do anything.
+The old `ATTR_*` and `SERVICE_*` constants of the entity platforms and helper integrations are deprecated, because their enums replace them. They will be removed in Home Assistant Core 2028.2. Until then, using one of them logs a warning. If your custom integration doesn't use anything listed [by integration](#deprecated-constants-by-integration) below, you don't need to do anything.
 
 The entity platforms have enums for their state attributes, capability attributes, action names, and action fields, like `LightEntityStateAttribute`, `LightEntityCapabilityAttribute`, `LightService`, and `LightServiceArgument`. The first ones came with Home Assistant Core 2026.7, and most platforms followed up to 2026.11. A generic constant like `ATTR_BRIGHTNESS` says what a string is, but not what it belongs to: the same key can be a state attribute, an action field, or a key of your own data. An enum member shows that role wherever you use it. The reasons are in the architecture discussion [Recommendations for the use of constants](https://github.com/home-assistant/architecture/discussions/1406).
 
@@ -228,7 +228,7 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `ATTR_TARGET_TEMP_HIGH` | `ClimateEntityStateAttribute.TARGET_TEMP_HIGH`, or `ClimateServiceArgument.TARGET_TEMP_HIGH` in action data |
 | `ATTR_TARGET_TEMP_LOW` | `ClimateEntityStateAttribute.TARGET_TEMP_LOW`, or `ClimateServiceArgument.TARGET_TEMP_LOW` in action data |
 | `ATTR_TARGET_TEMP_STEP` | `ClimateEntityCapabilityAttribute.TARGET_TEMP_STEP` |
-| `ATTR_TEMPERATURE` | `ClimateServiceArgument.TEMPERATURE` |
+| `ATTR_TEMPERATURE` | `ClimateEntityStateAttribute.TARGET_TEMPERATURE`, or `ClimateServiceArgument.TEMPERATURE` in action data |
 | `SERVICE_SET_FAN_MODE` | `ClimateService.SET_FAN_MODE` |
 | `SERVICE_SET_HUMIDITY` | `ClimateService.SET_HUMIDITY` |
 | `SERVICE_SET_HVAC_MODE` | `ClimateService.SET_HVAC_MODE` |
