@@ -10,7 +10,7 @@ areas:
 
 The old `ATTR_*` and `SERVICE_*` constants of the entity platforms are deprecated, because the platform enums replace them. They will be removed in Home Assistant Core 2028.2. Until then, using one of them logs a warning. If your custom integration doesn't import any of the constants listed [by platform](#deprecated-constants-by-platform) below, you don't need to do anything.
 
-Since Home Assistant Core 2026.7, the entity platforms have enums for their state attributes, capability attributes, action names, and action fields, like `LightEntityStateAttribute`, `LightEntityCapabilityAttribute`, `LightService`, and `LightServiceArgument`. A generic constant like `ATTR_BRIGHTNESS` says what a string is, but not what it belongs to: the same key can be a state attribute, an action field, or a key of your own data. An enum member shows that role wherever you use it. The reasons are in the architecture discussion [Recommendations for the use of constants](https://github.com/home-assistant/architecture/discussions/1406).
+The entity platforms have enums for their state attributes, capability attributes, action names, and action fields, like `LightEntityStateAttribute`, `LightEntityCapabilityAttribute`, `LightService`, and `LightServiceArgument`. The first ones came with Home Assistant Core 2026.7, and most platforms followed up to 2026.11. A generic constant like `ATTR_BRIGHTNESS` says what a string is, but not what it belongs to: the same key can be a state attribute, an action field, or a key of your own data. An enum member shows that role wherever you use it. The reasons are in the architecture discussion [Recommendations for the use of constants](https://github.com/home-assistant/architecture/discussions/1406).
 
 The enum members are `StrEnum` members with the same values as the old constants, so state attributes and action data don't change.
 
@@ -106,7 +106,7 @@ The generic constants in `homeassistant.const`, like `SERVICE_TURN_ON`, `ATTR_TE
 
 ## Deprecated constants by platform
 
-Each table lists the deprecated constants of one platform, and the enum member to use instead. The enums can be imported from the platform, like `from homeassistant.components.light import LightServiceArgument`.
+Each table lists the deprecated constants of one platform, and the enum member to use instead. The enums can be imported from the platform, like `from homeassistant.components.light import LightServiceArgument`. The only exception is `EntityStateAttribute`, the enum of the state attributes shared by all entities: import it from `homeassistant.const`.
 
 ### ai_task
 
@@ -144,7 +144,24 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | Old constant | Replacement |
 | --- | --- |
 | `ATTR_CHANGED_BY` | `AlarmControlPanelEntityStateAttribute.CHANGED_BY` |
+| `ATTR_CODE` | `AlarmControlPanelServiceArgument.CODE` |
 | `ATTR_CODE_ARM_REQUIRED` | `AlarmControlPanelEntityStateAttribute.CODE_ARM_REQUIRED` |
+| `ATTR_CODE_FORMAT` | `AlarmControlPanelEntityStateAttribute.CODE_FORMAT` |
+| `SERVICE_ALARM_ARM_AWAY` | `AlarmControlPanelService.ARM_AWAY` |
+| `SERVICE_ALARM_ARM_CUSTOM_BYPASS` | `AlarmControlPanelService.ARM_CUSTOM_BYPASS` |
+| `SERVICE_ALARM_ARM_HOME` | `AlarmControlPanelService.ARM_HOME` |
+| `SERVICE_ALARM_ARM_NIGHT` | `AlarmControlPanelService.ARM_NIGHT` |
+| `SERVICE_ALARM_ARM_VACATION` | `AlarmControlPanelService.ARM_VACATION` |
+| `SERVICE_ALARM_DISARM` | `AlarmControlPanelService.DISARM` |
+| `SERVICE_ALARM_TRIGGER` | `AlarmControlPanelService.TRIGGER` |
+
+`ATTR_CODE`, `ATTR_CODE_FORMAT`, and the `SERVICE_ALARM_*` constants are only deprecated when you import them from `homeassistant.components.alarm_control_panel`. Importing them from `homeassistant.const` isn't deprecated.
+
+### button
+
+| Old constant | Replacement |
+| --- | --- |
+| `SERVICE_PRESS` | `ButtonService.PRESS` |
 
 ### calendar
 
