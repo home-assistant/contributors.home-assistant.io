@@ -155,7 +155,6 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `SERVICE_ALARM_DISARM` | `AlarmControlPanelService.DISARM` |
 | `SERVICE_ALARM_TRIGGER` | `AlarmControlPanelService.TRIGGER` |
 
-`ATTR_CODE`, `ATTR_CODE_FORMAT`, and the `SERVICE_ALARM_*` constants are deprecated when you import them from `homeassistant.components.alarm_control_panel`.
 
 ### button
 
@@ -283,7 +282,7 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `ATTR_LONGITUDE` | `EntityStateAttribute.LONGITUDE` |
 | `ATTR_SOURCE` | `GeolocationEntityStateAttribute.SOURCE` |
 
-`ATTR_LATITUDE` and `ATTR_LONGITUDE` are deprecated when you import them from `homeassistant.components.geo_location`. `ATTR_DISTANCE` has no replacement: use `"distance"` or a local constant.
+`ATTR_DISTANCE` has no replacement: use `"distance"` or a local constant.
 
 ### humidifier
 
@@ -312,7 +311,6 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | --- | --- |
 | `SERVICE_PRESS` | `InputButtonService.PRESS` |
 
-`SERVICE_PRESS` is deprecated when you import it from `homeassistant.components.input_button`.
 
 ### lawn_mower
 
@@ -403,7 +401,6 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `SERVICE_SELECT_SOURCE` | `MediaPlayerService.SELECT_SOURCE` |
 | `SERVICE_UNJOIN` | `MediaPlayerService.UNJOIN` |
 
-`ATTR_ENTITY_PICTURE` is deprecated when you import it from `homeassistant.components.media_player`.
 
 ### notify
 
@@ -452,7 +449,6 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `ATTR_TRANSITION` | `SceneServiceArgument.TRANSITION` |
 | `SERVICE_TURN_ON` | `SceneService.TURN_ON` |
 
-These constants are deprecated when you import them from `homeassistant.components.scene`.
 
 ### select
 
@@ -492,7 +488,6 @@ These constants are deprecated when you import them from `homeassistant.componen
 | `SERVICE_TURN_OFF` | `SwitchService.TURN_OFF` |
 | `SERVICE_TURN_ON` | `SwitchService.TURN_ON` |
 
-These constants are deprecated when you import them from `homeassistant.components.switch`.
 
 ### text
 
