@@ -1,6 +1,6 @@
 ---
 title: "Deprecated platform constants"
-description: "The old ATTR_* and SERVICE_* constants of the entity platforms and other integrations are deprecated, and will be removed in Home Assistant Core 2028.2. Use the enums instead."
+description: "The old ATTR_* and SERVICE_* constants of the entity platforms and helper integrations are deprecated, and will be removed in Home Assistant Core 2028.2. Use the enums instead."
 date: 2026-12-08
 authors:
   - epenet
@@ -8,7 +8,7 @@ areas:
   - core
 ---
 
-The old `ATTR_*` and `SERVICE_*` constants of the entity platforms and other integrations are deprecated, because their enums replace them. They will be removed in Home Assistant Core 2028.2. Until then, using one of them logs a warning. If your custom integration doesn't import any of the constants listed [by integration](#deprecated-constants-by-integration) below, you don't need to do anything.
+The old `ATTR_*` and `SERVICE_*` constants of the entity platforms and helper integrations are deprecated, because their enums replace them. They will be removed in Home Assistant Core 2028.2. Until then, using one of them logs a warning. If your custom integration doesn't import any of the constants listed [by integration](#deprecated-constants-by-integration) below, you don't need to do anything.
 
 The entity platforms have enums for their state attributes, capability attributes, action names, and action fields, like `LightEntityStateAttribute`, `LightEntityCapabilityAttribute`, `LightService`, and `LightServiceArgument`. The first ones came with Home Assistant Core 2026.7, and most platforms followed up to 2026.11. A generic constant like `ATTR_BRIGHTNESS` says what a string is, but not what it belongs to: the same key can be a state attribute, an action field, or a key of your own data. An enum member shows that role wherever you use it. The reasons are in the architecture discussion [Recommendations for the use of constants](https://github.com/home-assistant/architecture/discussions/1406).
 
