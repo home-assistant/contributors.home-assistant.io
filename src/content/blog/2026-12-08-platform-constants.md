@@ -155,7 +155,6 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `SERVICE_ALARM_DISARM` | `AlarmControlPanelService.DISARM` |
 | `SERVICE_ALARM_TRIGGER` | `AlarmControlPanelService.TRIGGER` |
 
-
 ### button
 
 | Old constant | Replacement |
@@ -311,7 +310,6 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | --- | --- |
 | `SERVICE_PRESS` | `InputButtonService.PRESS` |
 
-
 ### lawn_mower
 
 | Old constant | Replacement |
@@ -401,7 +399,6 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `SERVICE_SELECT_SOURCE` | `MediaPlayerService.SELECT_SOURCE` |
 | `SERVICE_UNJOIN` | `MediaPlayerService.UNJOIN` |
 
-
 ### notify
 
 | Old constant | Replacement |
@@ -449,7 +446,6 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `ATTR_TRANSITION` | `SceneServiceArgument.TRANSITION` |
 | `SERVICE_TURN_ON` | `SceneService.TURN_ON` |
 
-
 ### select
 
 | Old constant | Replacement |
@@ -487,7 +483,6 @@ Each table lists the deprecated constants of one platform, and the enum member t
 | `SERVICE_TOGGLE` | `SwitchService.TOGGLE` |
 | `SERVICE_TURN_OFF` | `SwitchService.TURN_OFF` |
 | `SERVICE_TURN_ON` | `SwitchService.TURN_ON` |
-
 
 ### text
 
