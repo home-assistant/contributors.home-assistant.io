@@ -450,16 +450,16 @@ The height comes from `--feature-height`, the height of a tile card feature. Out
 
 ### ha-control-select
 
-```ts
-html`<ha-control-select
+```html
+<ha-control-select
   .options=${[
     { value: "low", label: "Low", path: mdiFanSpeed1 },
     { value: "high", label: "High", path: mdiFanSpeed3 },
   ]}
   .value=${"low"}
   .label=${"Fan speed"}
-  @value-changed=${this._speedChanged}
-></ha-control-select>`
+  @value-changed=${this._speedChanged}>
+</ha-control-select>
 ```
 
 Attributes:
