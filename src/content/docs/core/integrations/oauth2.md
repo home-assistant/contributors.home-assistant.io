@@ -16,14 +16,14 @@ python3 -m script.scaffold config_flow_oauth2
 
 ## How it fits together
 
-The authorization code grant needs a client ID and a client secret: the credentials of an application registered at the service. There are two ways a user gets those:
+With the authorization code grant, Home Assistant needs the credentials of an application registered at the service: a client ID, and usually a client secret. There are two ways a user gets those:
 
 - **Application credentials**: the user registers their own application at the service, and enters its client ID and secret in Home Assistant. Every integration that uses the authorization code grant must support this.
 - **Home Assistant Link account linking**: Nabu Casa registered an application with the service, so users with a subscription can link their account without registering anything. This gives the best experience. To add your integration to it, contact [partner@openhomefoundation.org](mailto:partner@openhomefoundation.org).
 
 Both end up as an implementation, a subclass of `AbstractOAuth2Implementation`. The config flow lets the user pick one if there are several, and uses it to log in.
 
-Both use the authorization code grant, which almost every service offers. For a service that only offers the device authorization grant, see [the device authorization grant](#the-device-authorization-grant).
+Both use the authorization code grant. For a service that only offers the device authorization grant, see [the device authorization grant](#the-device-authorization-grant).
 
 Your library has to be built so that Home Assistant can refresh tokens for it: it asks for a valid token before each request, instead of handling the refresh itself. See [OAuth 2 in your API library](/core/integrations/api-library/#oauth-2) for how to build that.
 
@@ -141,6 +141,8 @@ from typing import Any
 
 from homeassistant.helpers import config_entry_oauth2_flow
 
+from .const import DOMAIN
+
 
 class OAuth2FlowHandler(
     config_entry_oauth2_flow.AbstractOAuth2FlowHandler, domain=DOMAIN
@@ -257,6 +259,8 @@ import logging
 from typing import Any
 
 from homeassistant.helpers import config_entry_oauth2_flow
+
+from .const import DOMAIN
 
 
 class OAuth2FlowHandler(

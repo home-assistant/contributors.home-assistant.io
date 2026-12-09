@@ -1,14 +1,14 @@
 ---
 title: OAuth 2.0 device authorization grant
-description: The OAuth2 helper now supports the device authorization grant (RFC 8628) for providers that offer no authorization code grant, and the implementation base classes were split per grant.
-date: 2026-11-25
+description: The OAuth 2.0 helper now supports the device authorization grant (RFC 8628) for providers that offer no authorization code grant, and the implementation base classes were split per grant.
+date: 2026-12-09
 authors:
   - Erwin Douna
 areas:
   - core
 ---
 
-The OAuth2 helper now supports the device authorization grant ([RFC 8628](https://www.rfc-editor.org/rfc/rfc8628)), next to the authorization code grant it already supported. With the device flow, Home Assistant requests a device code, shows the user a short code and a verification URL, and polls the provider until the user approves the request on another device.
+The OAuth 2.0 helper now supports the device authorization grant ([RFC 8628](https://www.rfc-editor.org/rfc/rfc8628)), next to the authorization code grant it already supported. With the device flow, Home Assistant requests a device code, shows the user a short code and a verification URL, and polls the provider until the user approves the request on another device.
 
 Use it only for providers that don't offer the authorization code grant. When a provider supports both, the authorization code grant is preferred, and an integration implements one grant, never both. This follows [architecture discussion #1299](https://github.com/home-assistant/architecture/discussions/1299).
 
@@ -99,6 +99,6 @@ When the user has approved, the helper calls `async_oauth_create_entry`, exactly
 
 `AbstractOAuth2Implementation` stays available as an alias of `AbstractAuthorizationCodeImplementation`, so implementations that subclass it keep working unchanged.
 
-The functions that handle implementations of any grant are now typed with `AbstractOAuth2BaseImplementation`: `async_register_implementation`, `async_get_implementations`, `async_add_implementation_provider`, and `OAuth2Session`. `async_get_config_entry_implementation` also returns the base class now, since it serves both grants. Custom integrations that annotate these results with the old type may need to update their annotations to pass type checking, and code that calls authorization-code-specific methods such as `async_generate_authorize_url` on the result needs to narrow the type first; nothing changes at runtime.
+The functions and classes that handle implementations of any grant are now typed with `AbstractOAuth2BaseImplementation`: `async_register_implementation`, `async_get_implementations`, `async_add_implementation_provider`, and `OAuth2Session`. `async_get_config_entry_implementation` also returns the base class now, since it serves both grants. Custom integrations that annotate these results with the old type may need to update their annotations to pass type checking, and code that calls authorization-code-specific methods such as `async_generate_authorize_url` on the result needs to narrow the type first; nothing changes at runtime.
 
-More details are in the [OAuth2 documentation](/core/integrations/oauth2/#the-device-authorization-grant).
+More details are in the [OAuth 2.0 documentation](/core/integrations/oauth2/#the-device-authorization-grant).
