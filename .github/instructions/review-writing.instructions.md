@@ -30,9 +30,9 @@ This is the short form of the style guide (`src/content/docs/writing/reference/s
 - Indentation other than 2 spaces, or list items not indented under their key.
 - A comment without a space after `#` or a capital letter.
 - `\n` or a long single-line string instead of `|` or `>`.
-- Options set to their default, or empty sections: `mode: single`, `conditions: []`, `data: {}`.
+- Options set to their default, unless the example is about that option, or empty sections: `mode: single`, `conditions: []`, `data: {}`.
 - Placeholders not in capitals with underscores, like `YOUR_API_KEY`.
-- A list around a single value, or several values in one comma-separated string.
+- For options that accept one value or a list of values, like `entity_id`: a list around a single value, or several values in one comma-separated string. This does not apply to options that take a list of mappings, like `actions` or `sequence`.
 - An `entity_id` at the action level or under `data`, instead of under `target`.
 - A single mapping for `triggers`, `conditions`, `actions`, or `sequence`, instead of a list.
 - A template where plain YAML can do the job, double quotes inside a template, a filter without spaces around `|`, or the `states` object instead of `states()`, `is_state()`, `state_attr()`, or `is_state_attr()`.
