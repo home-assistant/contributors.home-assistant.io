@@ -370,12 +370,22 @@ These commands don't come from `websocket_api` itself, but from integrations tha
 
 ### List entities for display
 
-`config/entity_registry/list_for_display` comes from the `config` integration. It returns the entity registry in a compact format: just what a client needs to show entities, with short keys to keep the message small. Any authenticated user can call it. It takes no parameters.
+`config/entity_registry/list_for_display` comes from the `config` integration. It returns the entity registry in a compact format: just what a client needs to show entities, with short keys to keep the message small. Any authenticated user can call it. Without parameters, it returns every entity.
 
 ```json
 {
   "id": 40,
   "type": "config/entity_registry/list_for_display"
+}
+```
+
+From Home Assistant 2026.12, it also takes `entity_ids`, a list of entity IDs, and the keys of an entity filter: `include_domains`, `include_entity_globs`, `include_entities`, `exclude_domains`, `exclude_entity_globs`, and `exclude_entities`. With both, an entity has to match both.
+
+```json
+{
+  "id": 41,
+  "type": "config/entity_registry/list_for_display",
+  "entity_ids": ["light.living_room", "sensor.living_room_signal"]
 }
 ```
 
@@ -394,7 +404,6 @@ These commands don't come from `websocket_api` itself, but from integrations tha
         "lb": [],
         "di": "a1b2c3d4e5f6",
         "np": "area",
-        "hn": true,
         "en": "Ceiling"
       },
       {
@@ -405,7 +414,6 @@ These commands don't come from `websocket_api` itself, but from integrations tha
         "np": "device",
         "tk": "signal",
         "ec": 1,
-        "hn": true,
         "dp": 0
       }
     ]
@@ -429,11 +437,10 @@ These commands don't come from `websocket_api` itself, but from integrations tha
 | `tk` | string | The translation key of the entity, used to translate its name and state. |
 | `ec` | number | The entity category, as a key of `entity_categories`. |
 | `hb` | boolean | `true` when the entity is hidden, by the user or by the integration. |
-| `hn` | boolean | `true` when the entity [uses `has_entity_name`](/core/entities/naming/), so its name doesn't include the device name. |
 | `en` | string | The entity name. The name the user set, otherwise the name from the integration. For an integration that doesn't use `has_entity_name`, the name from the integration has the device name stripped from its start, when it starts with it. |
 | `dp` | number | Sensors only: the number of decimals to show. The precision the user set, otherwise the precision the integration suggests. |
 
-For the full registry entries, with all fields, use `config/entity_registry/list` (all entries) or `config/entity_registry/get_entries` (the entries for a list of `entity_ids`).
+For more fields, use `config/entity_registry/list` (all entries, disabled ones included) or `config/entity_registry/get_entries` (the entries for a list of `entity_ids`). `get_entries` also sends fields that `list` leaves out: `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`.
 
 ### Expose entities to voice assistants
 
