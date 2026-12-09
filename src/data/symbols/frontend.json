@@ -1,7 +1,43 @@
 {
   "repository": "home-assistant/frontend",
-  "commit": "fc640e236dc3ad82dfdb533970aaa816ebe48c47",
+  "commit": "b92b7af8ab0df5c42c70a5e2424e3268a56e4701",
   "symbols": [
+    {
+      "id": "src/common/color/compute-color.ts:computeCssColor",
+      "name": "computeCssColor",
+      "qualname": "computeCssColor",
+      "kind": "function",
+      "module": "src/common/color/compute-color.ts",
+      "path": "src/common/color/compute-color.ts",
+      "line": 54,
+      "signature": "computeCssColor(color: string): string",
+      "doc": "Compose a CSS variable out of a theme color & then resolve it",
+      "bare": true
+    },
+    {
+      "id": "src/common/color/compute-color.ts:computeCssVariableName",
+      "name": "computeCssVariableName",
+      "qualname": "computeCssVariableName",
+      "kind": "function",
+      "module": "src/common/color/compute-color.ts",
+      "path": "src/common/color/compute-color.ts",
+      "line": 41,
+      "signature": "computeCssVariableName(color: string): string",
+      "doc": "Compose a CSS variable out of a theme color",
+      "bare": true
+    },
+    {
+      "id": "src/common/condition/subscribe-visibility.ts:subscribeVisibility",
+      "name": "subscribeVisibility",
+      "qualname": "subscribeVisibility",
+      "kind": "function",
+      "module": "src/common/condition/subscribe-visibility.ts",
+      "path": "src/common/condition/subscribe-visibility.ts",
+      "line": 24,
+      "signature": "subscribeVisibility(\n  hass: HomeAssistant,\n  conditions: VisibilityCondition[],\n  onChange: (\n    result: ConditionEvaluation, error?: string\n  ) => void,\n  context: ConditionContext = {}\n): VisibilitySubscription",
+      "doc": "Live visibility of a list of dashboard visibility conditions, for code without a Lit host, such as custom cards and plugins.",
+      "bare": true
+    },
     {
       "id": "src/common/decorators/consume-context-entry.ts:consumeEntityStates",
       "name": "consumeEntityStates",
@@ -9,7 +45,7 @@
       "kind": "function",
       "module": "src/common/decorators/consume-context-entry.ts",
       "path": "src/common/decorators/consume-context-entry.ts",
-      "line": 107,
+      "line": 110,
       "signature": "consumeEntityStates(config: ConsumeEntryConfig)",
       "doc": "Like {@link consumeEntityState} but for one or more entity IDs at `entityIdPath` (a string or string array; wrapped with {@link ensureArray}).",
       "bare": true
@@ -45,7 +81,7 @@
       "kind": "function",
       "module": "src/common/dom/apply_themes_on_element.ts",
       "path": "src/common/dom/apply_themes_on_element.ts",
-      "line": 33,
+      "line": 38,
       "signature": "applyThemesOnElement(\n  element,\n  themes: HomeAssistant[\"themes\"],\n  selectedTheme?: string,\n  themeSettings?: Partial<HomeAssistant[\"selectedTheme\"]>,\n  main?: boolean\n)",
       "doc": "Apply a theme to an element by setting the CSS variables on it.",
       "bare": true
@@ -111,13 +147,25 @@
       "bare": true
     },
     {
+      "id": "src/components/list/ha-list-selectable-mixin.ts:SelectableMixin.clearSelection",
+      "name": "clearSelection",
+      "qualname": "SelectableMixin.clearSelection",
+      "kind": "method",
+      "module": "src/components/list/ha-list-selectable-mixin.ts",
+      "path": "src/components/list/ha-list-selectable-mixin.ts",
+      "line": 43,
+      "signature": "SelectableMixin.clearSelection()",
+      "doc": null,
+      "bare": true
+    },
+    {
       "id": "src/data/alarm_control_panel.ts:AlarmControlPanelEntityFeature",
       "name": "AlarmControlPanelEntityFeature",
       "qualname": "AlarmControlPanelEntityFeature",
       "kind": "enum",
       "module": "src/data/alarm_control_panel.ts",
       "path": "src/data/alarm_control_panel.ts",
-      "line": 21,
+      "line": 22,
       "signature": "enum AlarmControlPanelEntityFeature {\n  ARM_HOME,\n  ARM_AWAY,\n  ARM_NIGHT,\n  TRIGGER,\n  ARM_CUSTOM_BYPASS,\n  ARM_VACATION,\n}",
       "doc": null,
       "bare": true,
@@ -470,6 +518,24 @@
       ]
     },
     {
+      "id": "src/data/feature/valve_entity_feature.ts:ValveEntityFeature",
+      "name": "ValveEntityFeature",
+      "qualname": "ValveEntityFeature",
+      "kind": "enum",
+      "module": "src/data/feature/valve_entity_feature.ts",
+      "path": "src/data/feature/valve_entity_feature.ts",
+      "line": 1,
+      "signature": "enum ValveEntityFeature {\n  OPEN,\n  CLOSE,\n  SET_POSITION,\n  STOP,\n}",
+      "doc": null,
+      "bare": true,
+      "members": [
+        "OPEN",
+        "CLOSE",
+        "SET_POSITION",
+        "STOP"
+      ]
+    },
+    {
       "id": "src/data/humidifier.ts:HumidifierEntityFeature",
       "name": "HumidifierEntityFeature",
       "qualname": "HumidifierEntityFeature",
@@ -573,7 +639,7 @@
       "module": "src/data/number.ts",
       "path": "src/data/number.ts",
       "line": 10,
-      "signature": "showNumberSlider(stateObj: HassEntity): boolean",
+      "signature": "showNumberSlider(stateObj: HassEntityState): boolean",
       "doc": null,
       "bare": true
     },
@@ -585,7 +651,7 @@
       "module": "src/data/timer.ts",
       "path": "src/data/timer.ts",
       "line": 106,
-      "signature": "computeDisplayTimer(\n  formatEntityState: FormatEntityStateFunc,\n  stateObj: HassEntity,\n  timeRemaining?: number\n): string | null",
+      "signature": "computeDisplayTimer(\n  formatEntityState: FormatEntityStateFunc,\n  stateObj: HassEntityState,\n  timeRemaining?: number\n): string | null",
       "doc": null,
       "bare": true
     },
@@ -608,7 +674,7 @@
       "kind": "enum",
       "module": "src/data/update.ts",
       "path": "src/data/update.ts",
-      "line": 20,
+      "line": 22,
       "signature": "enum UpdateEntityFeature {\n  INSTALL,\n  SPECIFIC_VERSION,\n  PROGRESS,\n  BACKUP,\n  RELEASE_NOTES,\n}",
       "doc": null,
       "bare": true,
@@ -627,7 +693,7 @@
       "kind": "function",
       "module": "src/data/update.ts",
       "path": "src/data/update.ts",
-      "line": 79,
+      "line": 81,
       "signature": "updateIsInstalling(entity: UpdateEntity): boolean",
       "doc": null,
       "bare": true
@@ -670,24 +736,6 @@
         "STATE",
         "START",
         "CLEAN_AREA"
-      ]
-    },
-    {
-      "id": "src/data/valve.ts:ValveEntityFeature",
-      "name": "ValveEntityFeature",
-      "qualname": "ValveEntityFeature",
-      "kind": "enum",
-      "module": "src/data/valve.ts",
-      "path": "src/data/valve.ts",
-      "line": 10,
-      "signature": "enum ValveEntityFeature {\n  OPEN,\n  CLOSE,\n  SET_POSITION,\n  STOP,\n}",
-      "doc": null,
-      "bare": true,
-      "members": [
-        "OPEN",
-        "CLOSE",
-        "SET_POSITION",
-        "STOP"
       ]
     },
     {
@@ -763,7 +811,7 @@
       "kind": "function",
       "module": "src/dialogs/generic/show-dialog-box.ts",
       "path": "src/dialogs/generic/show-dialog-box.ts",
-      "line": 89,
+      "line": 91,
       "signature": "showAlertDialog(\n  element: HTMLElement,\n  dialogParams: AlertDialogParams\n)",
       "doc": null,
       "bare": true
@@ -775,7 +823,7 @@
       "kind": "function",
       "module": "src/dialogs/generic/show-dialog-box.ts",
       "path": "src/dialogs/generic/show-dialog-box.ts",
-      "line": 94,
+      "line": 96,
       "signature": "showConfirmationDialog(\n  element: HTMLElement,\n  dialogParams: ConfirmationDialogParams\n)",
       "doc": null,
       "bare": true
@@ -787,7 +835,7 @@
       "kind": "function",
       "module": "src/dialogs/generic/show-dialog-box.ts",
       "path": "src/dialogs/generic/show-dialog-box.ts",
-      "line": 102,
+      "line": 104,
       "signature": "showPromptDialog(\n  element: HTMLElement,\n  dialogParams: PromptDialogParams\n)",
       "doc": null,
       "bare": true
@@ -799,7 +847,7 @@
       "kind": "function",
       "module": "src/dialogs/more-info/state_more_info_control.ts",
       "path": "src/dialogs/more-info/state_more_info_control.ts",
-      "line": 60,
+      "line": 61,
       "signature": "importMoreInfoControl(type: string)",
       "doc": null,
       "bare": true
@@ -944,7 +992,7 @@
       "module": "src/panels/lovelace/common/evaluate-filter.ts",
       "path": "src/panels/lovelace/common/evaluate-filter.ts",
       "line": 16,
-      "signature": "evaluateStateFilter(\n  stateObj: HassEntity,\n  filter: LegacyStateFilter\n): boolean",
+      "signature": "evaluateStateFilter(\n  stateObj: HassEntityState,\n  filter: LegacyStateFilter\n): boolean",
       "doc": null,
       "bare": true
     },
@@ -955,7 +1003,7 @@
       "kind": "function",
       "module": "src/panels/lovelace/common/validate-condition.ts",
       "path": "src/panels/lovelace/common/validate-condition.ts",
-      "line": 511,
+      "line": 521,
       "signature": "checkConditionsMet(\n  conditions: (Condition | LegacyCondition)[],\n  hass: ConditionHass,\n  context: ConditionContext\n): boolean",
       "doc": "Return the result of applying conditions",
       "bare": true
@@ -991,7 +1039,7 @@
       "kind": "function",
       "module": "src/panels/lovelace/create-element/create-card-element.ts",
       "path": "src/panels/lovelace/create-element/create-card-element.ts",
-      "line": 127,
+      "line": 129,
       "signature": "createCardElement(config: LovelaceCardConfig)",
       "doc": null,
       "bare": true
@@ -1063,8 +1111,8 @@
       "kind": "interface",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 335,
-      "signature": "interface HomeAssistant\n  extends\n    HomeAssistantRegistries,\n    HomeAssistantInternationalization,\n    HomeAssistantApi,\n    HomeAssistantFormatters,\n    HomeAssistantConnection,\n    HomeAssistantUI,\n    HomeAssistantConfig {\n  states: HassEntities;\n  services: HassServices;\n}",
+      "line": 341,
+      "signature": "interface HomeAssistant\n  extends\n    HomeAssistantRegistries,\n    HomeAssistantInternationalization,\n    HomeAssistantApi,\n    HomeAssistantFormatters,\n    HomeAssistantConnection,\n    HomeAssistantUI,\n    HomeAssistantConfig {\n  states: HassEntityStates;\n  services: HassServices;\n}",
       "doc": null,
       "bare": true
     },
@@ -1087,7 +1135,7 @@
       "kind": "property",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 328,
+      "line": 334,
       "signature": "HomeAssistant.auth: Auth & { external?: ExternalMessaging }",
       "doc": null,
       "bare": false
@@ -1135,7 +1183,7 @@
       "kind": "property",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 329,
+      "line": 335,
       "signature": "HomeAssistant.config: HassConfig & { logging?: HassLoggingConfig }",
       "doc": null,
       "bare": false
@@ -1147,7 +1195,7 @@
       "kind": "property",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 304,
+      "line": 310,
       "signature": "HomeAssistant.connected: boolean",
       "doc": null,
       "bare": false
@@ -1159,7 +1207,7 @@
       "kind": "property",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 303,
+      "line": 309,
       "signature": "HomeAssistant.connection: Connection",
       "doc": null,
       "bare": false
@@ -1207,8 +1255,8 @@
       "kind": "method",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 295,
-      "signature": "HomeAssistant.formatEntityName(\n  stateObj: HassEntity,\n  name?: string | EntityNameItem | EntityNameItem[],\n  options?: EntityNameOptions\n): string",
+      "line": 301,
+      "signature": "HomeAssistant.formatEntityName(\n  stateObj: HassEntityState,\n  name?: string | EntityNameItem | EntityNameItem[],\n  options?: EntityNameOptions\n): string",
       "doc": null,
       "bare": false
     },
@@ -1220,7 +1268,7 @@
       "module": "src/types.ts",
       "path": "src/types.ts",
       "line": 282,
-      "signature": "HomeAssistant.formatEntityState(\n  stateObj: HassEntity,\n  state?: string\n): string",
+      "signature": "HomeAssistant.formatEntityState(\n  stateObj: HassEntityState,\n  state?: string\n): string",
       "doc": null,
       "bare": false
     },
@@ -1279,7 +1327,7 @@
       "kind": "property",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 312,
+      "line": 318,
       "signature": "HomeAssistant.panels: Panels",
       "doc": null,
       "bare": false
@@ -1291,7 +1339,7 @@
       "kind": "property",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 345,
+      "line": 351,
       "signature": "HomeAssistant.services: HassServices",
       "doc": null,
       "bare": false
@@ -1303,8 +1351,8 @@
       "kind": "property",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 344,
-      "signature": "HomeAssistant.states: HassEntities",
+      "line": 350,
+      "signature": "HomeAssistant.states: HassEntityStates",
       "doc": null,
       "bare": false
     },
@@ -1315,7 +1363,7 @@
       "kind": "property",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 310,
+      "line": 316,
       "signature": "HomeAssistant.themes: Themes",
       "doc": null,
       "bare": false
@@ -1327,7 +1375,7 @@
       "kind": "property",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 330,
+      "line": 336,
       "signature": "HomeAssistant.user?: CurrentUser",
       "doc": null,
       "bare": false
@@ -1339,7 +1387,7 @@
       "kind": "property",
       "module": "src/types.ts",
       "path": "src/types.ts",
-      "line": 331,
+      "line": 337,
       "signature": "HomeAssistant.userData?: CoreFrontendUserData",
       "doc": null,
       "bare": false
@@ -1365,6 +1413,18 @@
       "path": "src/types.ts",
       "line": 269,
       "signature": "HomeAssistantApi.callApiRaw(\n  method: \"GET\" | \"POST\" | \"PUT\" | \"DELETE\",\n  path: string,\n  parameters?: Record<string, any>,\n  headers?: Record<string, string>,\n  signal?: AbortSignal\n): Promise<Response>",
+      "doc": null,
+      "bare": true
+    },
+    {
+      "id": "src/types.ts:HomeAssistantApi.callService",
+      "name": "callService",
+      "qualname": "HomeAssistantApi.callService",
+      "kind": "method",
+      "module": "src/types.ts",
+      "path": "src/types.ts",
+      "line": 255,
+      "signature": "HomeAssistantApi.callService<T = any>(\n  domain: ServiceCallRequest[\"domain\"],\n  service: ServiceCallRequest[\"service\"],\n  serviceData?: ServiceCallRequest[\"serviceData\"],\n  target?: ServiceCallRequest[\"target\"],\n  notifyOnError?: boolean,\n  returnResponse?: boolean\n): Promise<ServiceCallResponse<T>>",
       "doc": null,
       "bare": true
     },
