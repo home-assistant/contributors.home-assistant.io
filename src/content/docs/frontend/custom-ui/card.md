@@ -170,6 +170,18 @@ Avoid `config/entity_registry/list` without parameters in a card, and the `exten
 
 `config/entity_registry/list` can also send only the entries of some devices or config entries, when you pass `device_ids` or `config_entry_ids`. Use it to find the entities of a config entry, since `hass.entities` doesn't have their `config_entry_id`. See [List entities for display](/core/internals/websocket-api/#list-entities-for-display) for all its parameters.
 
+On one Home Assistant 2026.12 installation with 4,523 registry entries, 2,800 of them disabled, the list was 2.8 MB of JSON, compared with 261 KB for `config/entity_registry/list_for_display`, which `hass.entities` is built from. On a 1 GB Android tablet, fetching and parsing the full list took 1.4 to 1.7 seconds over 3 runs.
+
+To check your own installation, run this in the browser console on a dashboard. It prints the number of entries, the size of the JSON in characters, and the time it took in milliseconds:
+
+```js
+const hass = document.querySelector("home-assistant").hass;
+const start = performance.now();
+const list = await hass.callWS({ type: "config/entity_registry/list" });
+const ms = performance.now() - start;
+console.log(list.length, JSON.stringify(list).length, ms);
+```
+
 ## Card helpers
 
 The frontend offers a few helpers to custom cards, for example to create a built-in card inside yours:
