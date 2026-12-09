@@ -143,6 +143,31 @@ disconnectedCallback() {
 
 The callback gets the value of the context, and with `subscribe` set, it is called again on every change. Always unsubscribe when the card is removed. The keys of the contexts, like `states`, `entities`, `hassApi`, and `hassInternationalization`, are defined in [`src/data/context/index.ts`](https://github.com/home-assistant/frontend/blob/dev/src/data/context/index.ts).
 
+### Find entities and devices
+
+The registries are in `hass` too, as `hass.entities`, `hass.devices`, `hass.areas`, and `hass.floors`, and in the contexts of the same names. To find the entities of a device, filter `hass.entities`:
+
+```js
+const entityIds = Object.values(hass.entities)
+  .filter((entity) => entity.device_id === deviceId)
+  .map((entity) => entity.entity_id);
+```
+
+When the registry changes, the frontend fetches it again and `hass.entities` becomes a new object, so compare it with `!==` to know when to look again.
+
+`hass.entities` only has the fields the interface needs. When your card needs more, like the `unique_id`, `config_entry_id`, or `options` of an entity, ask for just the entities you need:
+
+```js
+const entries = await hass.callWS({
+  type: "config/entity_registry/get_entries",
+  entity_ids: entityIds,
+});
+```
+
+The result is keyed by entity ID, with `null` for an ID that is not in the registry.
+
+Avoid `config/entity_registry/list` in a card. It sends every entity in the registry, disabled ones included, with all their fields. In a large home, that can be several megabytes for each card that asks for it, and on a wall tablet or an older phone, it makes the dashboard noticeably slower to load.
+
 ## Card helpers
 
 The frontend offers a few helpers to custom cards, for example to create a built-in card inside yours:
