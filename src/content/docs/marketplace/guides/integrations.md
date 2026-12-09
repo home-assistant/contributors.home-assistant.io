@@ -101,7 +101,7 @@ An integration can ship its own JavaScript for the frontend, like a custom card,
 
 1. Put the built JavaScript inside the integration folder, like `custom_components/my_integration/www/`. Commit the built files, or build them in your release workflow and [ship a ZIP file](/marketplace/guides/releases/#ship-a-zip-file).
 2. Add `frontend` and `http` to [`dependencies`](/core/integrations/manifest/#dependencies) in your manifest, so Home Assistant sets them up before your integration.
-3. Serve the folder with `hass.http.async_register_static_paths`, and add the script to the frontend with `add_extra_js_url`. Remove it again with `remove_extra_js_url` when the config entry unloads.
+3. Serve the folder with `hass.http.async_register_static_paths` in `async_setup`, and add the script to the frontend with `add_extra_js_url` in `async_setup_entry`. Remove it again with `remove_extra_js_url` when the config entry unloads.
 
 Home Assistant keeps each URL only once, however many config entries add it. When your integration allows more than one entry, remove the URL only when the last one unloads, as the example does.
 
@@ -115,7 +115,8 @@ from homeassistant.components.frontend import (
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant
-from homeassistant.util.hass_dict import HassKey
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.typing import ConfigType
 
 DOMAIN = "my_integration"
 VERSION = "1.0.0"
@@ -123,18 +124,22 @@ STATIC_URL = f"/{DOMAIN}"
 STATIC_DIR = Path(__file__).parent / "www"
 # The version makes browsers load the new file after an update
 SCRIPT_URL = f"{STATIC_URL}/my-card.js?v={VERSION}"
-DATA_STATIC: HassKey[bool] = HassKey(f"{DOMAIN}_static")
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Serve the frontend code."""
+    # A static path can't be removed, and Home Assistant sets up the config
+    # entries of a domain at the same time, so register it here, once per run
+    await hass.http.async_register_static_paths(
+        [StaticPathConfig(STATIC_URL, str(STATIC_DIR), False)]
+    )
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Serve the frontend code, and load it on every page."""
-    # A static path can't be removed, so register it once per run
-    if not hass.data.get(DATA_STATIC):
-        await hass.http.async_register_static_paths(
-            [StaticPathConfig(STATIC_URL, str(STATIC_DIR), False)]
-        )
-        hass.data[DATA_STATIC] = True
-
+    """Load the frontend code on every page."""
     add_extra_js_url(hass, SCRIPT_URL)
     return True
 
@@ -156,8 +161,7 @@ Loading the script from your integration isn't required. Your integration can se
 
 ```yaml title="configuration.yaml"
 frontend:
-  extra_module_url:
-    - /my_integration/my-card.js
+  extra_module_url: /my_integration/my-card.js
 ```
 
 [Loading extra JavaScript](https://www.home-assistant.io/integrations/frontend/#loading-extra-javascript), in the documentation of the frontend integration, has the details.
