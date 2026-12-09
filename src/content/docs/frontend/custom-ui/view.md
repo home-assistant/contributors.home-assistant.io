@@ -46,6 +46,8 @@ views:
         entity: light.living_room
 ```
 
+The view editor only offers the built-in view types, and there is no list like `window.customCards` to add yours to. So people set a custom view type in YAML: with **Edit in YAML** in the menu of the view editor, or in the **Raw configuration editor** of the dashboard. Say so in your README.
+
 ## What a view gets
 
 | Property | What it is |
