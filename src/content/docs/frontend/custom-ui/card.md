@@ -166,7 +166,9 @@ const entries = await hass.callWS({
 
 The result is keyed by entity ID, with `null` for an ID that is not in the registry.
 
-Avoid `config/entity_registry/list` in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included, with more fields for each than `hass.entities` has, and the dashboard has to download and parse all of it on top of what it already loaded.
+Avoid `config/entity_registry/list` without parameters in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included, with more fields for each than `hass.entities` has, and the dashboard has to download and parse all of it on top of what it already loaded.
+
+`config/entity_registry/list` can also send only the entries of some devices or config entries, when you pass `device_ids` or `config_entry_ids`. Use it to find the entities of a config entry, since `hass.entities` doesn't have their `config_entry_id`. See [List entities for display](/core/internals/websocket-api/#list-entities-for-display) for all its parameters.
 
 ## Card helpers
 

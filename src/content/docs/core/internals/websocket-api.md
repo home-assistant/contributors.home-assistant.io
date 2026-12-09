@@ -443,6 +443,8 @@ From Home Assistant 2026.12, it takes the same `entity_ids`, `include`, and `exc
 
 For more fields, use `config/entity_registry/list` (all entries, disabled ones included) or `config/entity_registry/get_entries` (the entries for a list of `entity_ids`). `get_entries` also sends fields that `list` leaves out: `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`.
 
+`config/entity_registry/list` takes the same `entity_ids`, `include`, and `exclude`, plus `device_ids` and `config_entry_ids`: lists of device and config entry IDs. It then only sends the entries that match every parameter you pass. An empty list limits nothing.
+
 ### Expose entities to voice assistants
 
 The `homeassistant` integration keeps track of which entities are exposed to which voice assistant. These commands manage that. All of them need an admin.
