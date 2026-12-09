@@ -36,6 +36,7 @@ Your web interface is served under a path that changes per installation, like `/
 - From Home Assistant 2026.12, Home Assistant adds the header `X-Forwarded-Prefix` to every request, with the path your app is served under. Use it when you need to build absolute URLs, or to set a base path in software that supports one. Many web frameworks and reverse proxies apply it for you once you turn that on, like Werkzeug with `ProxyFix(x_prefix=1)` or Spring Boot with `server.forward-headers-strategy=framework`.
 - The older header `X-Ingress-Path` has the same value. It is deprecated and will be removed in Home Assistant 2027.12. If your app also supports releases before 2026.12, read `X-Forwarded-Prefix` if it is available, and fall back to `X-Ingress-Path` if it is not. Never apply both, or your URLs get the path twice.
 - Releases before 2026.12 pass on any `X-Forwarded-Prefix` the client sends. Set `homeassistant: 2026.12.0` in `config.yaml` before you trust the header.
+- If your app runs a proxy like nginx in front of software that applies `X-Forwarded-Prefix` on its own, and the proxy already rewrites paths, remove the header in the proxy, for example with `proxy_set_header X-Forwarded-Prefix "";` in nginx. Otherwise, the software builds its URLs with a prefix your proxy does not expect.
 - The ingress URL is also available from the Supervisor API, as `ingress_url` and `ingress_entry` in `GET /addons/self/info`.
 
 If the start page of your app is not at `/`, set `ingress_entry` to its path.

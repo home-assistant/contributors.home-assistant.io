@@ -24,7 +24,15 @@ Relative URLs work without knowing the prefix. Your app does need it to build an
 
 Search your app for `X-Ingress-Path`, including the configuration of its web server or proxy. It can also be spelled `HTTP_X_INGRESS_PATH`, as in Python WSGI and PHP, or `$http_x_ingress_path`, as in nginx.
 
-If you do not find it, you most likely do not need to change anything. If you do, continue with the next section.
+If you find it, continue with the next section.
+
+If you do not find it, your app can still be affected. Some software applies `X-Forwarded-Prefix` on its own once it is set up to trust a proxy, like Spring Boot with `server.forward-headers-strategy=framework`, Werkzeug with `ProxyFix(x_prefix=1)`, or Laravel and Symfony with trusted proxies. If your app runs such software behind its own proxy, like nginx, and that proxy rewrites paths, the software now gets a prefix it did not get before. The pages then point to the wrong URLs and fail to load. To keep the old behavior, remove the header in your proxy. In nginx:
+
+```nginx
+proxy_set_header X-Forwarded-Prefix "";
+```
+
+If neither applies, you do not need to change anything.
 
 ## What to do
 
