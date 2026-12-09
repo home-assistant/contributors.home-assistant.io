@@ -111,6 +111,8 @@ async def async_install(
 
 Some updates need a person to do something outside Home Assistant, like confirm the update on the screen of the device, press a button, or turn the device off and on again. Set `manual_action` to an `UpdateManualAction` to say what. Its texts are translations, so users see them in their own language.
 
+Use a manual action when someone has to do something for the install to finish. For a warning to read before installing, like not interrupting the device while it updates, use a release notes message (`release_notes_messages`). The update dialog shows those above the release notes, and only for entities that support release notes. A manual action is part of the state, so the updates list, the confirmation before **Update** and **Update all**, and automations can use it too. An entity can have both, and its release notes messages shouldn't repeat the manual action.
+
 Set it as soon as you know the update needs it, ideally before the install starts. The frontend then warns users before they start the install. They might be away from home, and the device might be unusable until someone acts. If you only find out during the install, set it then.
 
 While the install waits for the person, report the `UpdateInstallPhase.WAITING_FOR_USER` phase. The manual action stays the same during the whole install, so you don't switch it on and off. Automations can use `install_phase: waiting_for_user` to notify someone.

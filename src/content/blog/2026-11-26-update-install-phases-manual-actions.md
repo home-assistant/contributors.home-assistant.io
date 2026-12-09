@@ -55,6 +55,8 @@ Set it as soon as you know the update needs it, ideally before the install start
 
 While the install waits for the person, report the `WAITING_FOR_USER` phase. Automations can use `install_phase: waiting_for_user` to notify someone. If the update only takes effect after the person does something, like a power cycle, keep the install in progress in that phase until it's done.
 
+A manual action is for when someone has to do something for the install to finish. A warning to read before installing, like not interrupting the device while it updates, is a release notes message (`release_notes_messages`). Those only show in the update dialog, above the release notes, so use a manual action when the updates list, the confirmation before the install, or automations need to know too. An entity can have both.
+
 ## What changes for your integration
 
 Nothing, unless you want to use them. Both properties default to `None`. Every update entity has the two new state attributes though, so update the state snapshots of your tests.
