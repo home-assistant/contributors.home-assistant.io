@@ -4,7 +4,7 @@ description: Where the files of each type go in your repository, what the Market
 order: 2
 ---
 
-Every type needs a public GitHub repository with a `hacs.json` and a README in the root. Beyond that, each type has its own layout. A repository holds one item of one type.
+Every type needs a public GitHub repository with a `hacs.json` and a README in the root. Beyond that, each type has its own layout. A repository holds one item of one type. An integration can still bring its own frontend code, like a custom card, and stays an integration: see [bring your own frontend code](/marketplace/guides/integrations/#bring-your-own-frontend-code).
 
 ## Every repository
 
