@@ -59,6 +59,20 @@ Users post diagnostics in public issues. Make sure nothing sensitive ends up in 
 
 To include a device or entity registry entry, convert it with `device_entry_as_dict` or `entity_entry_as_dict` from `homeassistant.components.diagnostics`. They leave out the internal fields of the entry.
 
+### Redact repair issues
+
+The download also includes every [repair issue](/core/integrations/repairs/) of your integration, not only those of the config entry or device. Every issue is exported with its metadata, like its `issue_id`, `domain`, `config_entry_id`, `created` and `dismissed_version`. For a [persistent](/core/integrations/repairs/#persistence) issue, the export also includes its `translation_placeholders` and `data`, and more metadata such as its `severity` and `translation_key`. Your diagnostics functions don't return the issues, so the keys they redact don't apply to them.
+
+To redact the issues, list the keys in `ISSUE_KEYS_TO_REDACT` in `diagnostics.py`. Home Assistant passes the `translation_placeholders` and `data` of every issue of your integration through `async_redact_data` with these keys, in both config entry and device diagnostics:
+
+```python title="diagnostics.py"
+from homeassistant.const import CONF_HOST
+
+ISSUE_KEYS_TO_REDACT = {CONF_HOST, "config"}
+```
+
+Other fields of an issue, like its `issue_id`, are never redacted, so don't put sensitive data in them.
+
 ## Test diagnostics
 
 Test the output with a snapshot, so changes to it show up in review. The test helpers `get_diagnostics_for_config_entry` and `get_diagnostics_for_device` in `tests/components/diagnostics` return what users would download. See [snapshot tests](/core/development/tests/#snapshot-tests).

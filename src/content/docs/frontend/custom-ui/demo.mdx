@@ -4,7 +4,7 @@ description: Embed working dashboard cards, including your own custom card, on a
 sidebarLabel: Live demos
 order: 9
 source: https://github.com/home-assistant/frontend/tree/dev/demo/src/embed
-lastVerified: 2026-11-05
+lastVerified: 2026-12-03
 ---
 
 import EmbedDemo from "../../../../components/docs/EmbedDemo.astro";
@@ -470,7 +470,7 @@ The cards follow the light or dark mode of the browser. When your site has its o
 
 Some cards need data that is not an entity. To set it, put an object in the script tag of the provider instead of the list. The object has the list in `entities`, and any of these keys:
 
-- `areas`: a list of areas, each with an `area_id` and a `name`. Without it, each `area_id` of the entities and devices becomes an area.
+- `areas`: a list of areas, each with an `area_id` and a `name`, and optionally an `icon` and a `picture`, the URL of an image. Without it, each `area_id` of the entities and devices becomes an area.
 - `devices`: a list of devices, each with an `id` and a `name`, and optionally a `manufacturer`, a `model`, and an `area_id`. An entity belongs to a device through its `device_id`, so cards and strategies find the device and its name.
 - `calendars`: the events of calendar entities, by entity ID. Each event has a `summary`, a `start`, and an `end`. Calendars that are not listed here get sample events around today. A calendar with an empty list has no events.
 - `energy`: the energy settings, the keys you need from the `energy/get_prefs` response. Without it, energy is not set up.
@@ -489,6 +489,7 @@ entities:
 areas:
   - area_id: kitchen
     name: Kitchen
+    icon: mdi:silverware-fork-knife
 devices:
   - id: kitchen_ceiling
     name: Kitchen ceiling light
