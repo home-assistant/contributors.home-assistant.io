@@ -166,7 +166,7 @@ const entries = await hass.callWS({
 
 The result is keyed by entity ID, with `null` for an ID that is not in the registry.
 
-Avoid `config/entity_registry/list` in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included. In a large home, that can be a few megabytes, and on a wall tablet or an older phone, it makes the dashboard noticeably slower to load.
+Avoid `config/entity_registry/list` in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included, with more fields for each than `hass.entities` has, and the dashboard has to download and parse all of it on top of what it already loaded.
 
 ## Card helpers
 
