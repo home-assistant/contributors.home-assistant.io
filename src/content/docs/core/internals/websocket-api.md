@@ -147,7 +147,7 @@ Ends any subscription. `subscription` is the `id` of the command that started it
 
 ### Subscribe to entities
 
-`subscribe_entities` is how the frontend follows states. It sends all states the user may read first, then only the changes, in a compact format. To limit it, pass `entity_ids`, a filter, or both. The filter has an `include` and an `exclude`, each with optional lists of `domains`, `entity_globs`, and `entities`. When you pass both, an entity has to be in `entity_ids` and pass the filter. An empty `entity_ids` list limits nothing.
+`subscribe_entities` is how the frontend follows states. It sends all states the user may read first, then only the changes, in a compact format. To limit it, pass `entity_ids`, the optional `include` and `exclude` keys, or both. `include` and `exclude` each take optional lists of `domains`, `entity_globs`, and `entities`. An entity listed in the `entities` of `include` is kept even when `exclude` matches it. When you pass `entity_ids` and a filter, an entity has to be in `entity_ids` and pass the filter. An empty `entity_ids` list limits nothing.
 
 ```json
 {
@@ -370,18 +370,18 @@ These commands don't come from `websocket_api` itself, but from integrations tha
 
 ### List entities for display
 
-`config/entity_registry/list_for_display` comes from the `config` integration. It returns the entity registry in a compact format: just what a client needs to show entities, with short keys to keep the message small. Any authenticated user can call it. Without parameters, it returns every entity.
+`config/entity_registry/list_for_display` comes from the `config` integration. It returns the entity registry in a compact format: just what a client needs to show entities, with short keys to keep the message small. Any authenticated user can call it. Without parameters, it returns every enabled entity.
 
 ```json
 {
-  "id": 40,
+  "id": 39,
   "type": "config/entity_registry/list_for_display"
 }
 ```
 
 ```json
 {
-  "id": 40,
+  "id": 39,
   "type": "result",
   "success": true,
   "result": {
@@ -430,11 +430,11 @@ These commands don't come from `websocket_api` itself, but from integrations tha
 | `en` | string | The entity name. The name the user set, otherwise the name from the integration. For an integration that doesn't [use `has_entity_name`](/core/entities/naming/), the name from the integration has the device name stripped from its start, when it starts with it. |
 | `dp` | number | Sensors only: the number of decimals to show. The precision the user set, otherwise the precision the integration suggests. |
 
-From Home Assistant 2026.12, it takes the same `entity_ids` and filter as [`subscribe_entities`](#subscribe-to-entities), and `entities` then only holds the entities that match:
+From Home Assistant 2026.12, it takes the same `entity_ids`, `include`, and `exclude` as [`subscribe_entities`](#subscribe-to-entities), and `entities` then only holds the entities that match:
 
 ```json
 {
-  "id": 41,
+  "id": 40,
   "type": "config/entity_registry/list_for_display",
   "include": {"domains": ["light"]},
   "exclude": {"entities": ["light.bedroom"]}
