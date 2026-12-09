@@ -147,7 +147,7 @@ Ends any subscription. `subscription` is the `id` of the command that started it
 
 ### Subscribe to entities
 
-`subscribe_entities` is how the frontend follows states. It sends all states the user may read first, then only the changes, in a compact format. Pass `entity_ids` to limit it.
+`subscribe_entities` is how the frontend follows states. It sends all states the user may read first, then only the changes, in a compact format. To limit it, pass `entity_ids`, a filter, or both. The filter has an `include` and an `exclude`, each with optional lists of `domains`, `entity_globs`, and `entities`. When you pass both, an entity has to be in `entity_ids` and pass the filter. An empty `entity_ids` list limits nothing.
 
 ```json
 {
@@ -379,16 +379,6 @@ These commands don't come from `websocket_api` itself, but from integrations tha
 }
 ```
 
-From Home Assistant 2026.12, it also takes `entity_ids`, a list of entity IDs, and the keys of an entity filter: `include_domains`, `include_entity_globs`, `include_entities`, `exclude_domains`, `exclude_entity_globs`, and `exclude_entities`. With both, an entity has to match both.
-
-```json
-{
-  "id": 41,
-  "type": "config/entity_registry/list_for_display",
-  "entity_ids": ["light.living_room", "sensor.living_room_signal"]
-}
-```
-
 ```json
 {
   "id": 40,
@@ -437,8 +427,19 @@ From Home Assistant 2026.12, it also takes `entity_ids`, a list of entity IDs, a
 | `tk` | string | The translation key of the entity, used to translate its name and state. |
 | `ec` | number | The entity category, as a key of `entity_categories`. |
 | `hb` | boolean | `true` when the entity is hidden, by the user or by the integration. |
-| `en` | string | The entity name. The name the user set, otherwise the name from the integration. For an integration that doesn't use `has_entity_name`, the name from the integration has the device name stripped from its start, when it starts with it. |
+| `en` | string | The entity name. The name the user set, otherwise the name from the integration. For an integration that doesn't [use `has_entity_name`](/core/entities/naming/), the name from the integration has the device name stripped from its start, when it starts with it. |
 | `dp` | number | Sensors only: the number of decimals to show. The precision the user set, otherwise the precision the integration suggests. |
+
+From Home Assistant 2026.12, it takes the same `entity_ids` and filter as [`subscribe_entities`](#subscribe-to-entities), and `entities` then only holds the entities that match:
+
+```json
+{
+  "id": 41,
+  "type": "config/entity_registry/list_for_display",
+  "include": {"domains": ["light"]},
+  "exclude": {"entities": ["light.bedroom"]}
+}
+```
 
 For more fields, use `config/entity_registry/list` (all entries, disabled ones included) or `config/entity_registry/get_entries` (the entries for a list of `entity_ids`). `get_entries` also sends fields that `list` leaves out: `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`.
 
