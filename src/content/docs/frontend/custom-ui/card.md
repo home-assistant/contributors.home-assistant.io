@@ -153,7 +153,7 @@ const entityIds = Object.values(hass.entities)
   .map((entity) => entity.entity_id);
 ```
 
-When the registry changes, the frontend fetches it again and `hass.entities` becomes a new object, so compare it with `!==` to know when to look again.
+The device of an entity is `hass.devices[hass.entities[entityId]?.device_id]`. When an entity in `hass.entities` is added, removed, or changed, `hass.entities` becomes a new object, so compare it with `!==` to know when to look again.
 
 `hass.entities` only has the fields the interface needs. When your card needs more, like the `unique_id`, `config_entry_id`, or `options` of an entity, ask for just the entities you need:
 
@@ -164,9 +164,9 @@ const entries = await hass.callWS({
 });
 ```
 
-The result is keyed by entity ID, with `null` for an ID that is not in the registry.
+The result is keyed by entity ID, with `null` for an ID that is not in the registry. A change to these fields alone doesn't give you a new `hass.entities`.
 
-Avoid `config/entity_registry/list` in a card. It sends every entity in the registry, disabled ones included, with all their fields. In a large home, that can be several megabytes for each card that asks for it, and on a wall tablet or an older phone, it makes the dashboard noticeably slower to load.
+Avoid `config/entity_registry/list` in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included. In a large home, that can be a few megabytes, and on a wall tablet or an older phone, it makes the dashboard noticeably slower to load.
 
 ## Card helpers
 
