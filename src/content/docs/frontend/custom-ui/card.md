@@ -166,7 +166,13 @@ const entries = await hass.callWS({
 
 The result is keyed by entity ID, with `null` for an ID that is not in the registry.
 
-Avoid `config/entity_registry/list` in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included, with more fields for each than `hass.entities` has, and the dashboard has to download and parse all of it on top of what it already loaded.
+Avoid `config/entity_registry/list` in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included, with more fields for each than `hass.entities` has, and the dashboard has to download and parse all of it on top of what it already loaded. On one installation with 4,523 registry entries, 2,800 of them disabled, the list was 2.8 MB, against 261 KB for `config/entity_registry/list_for_display`, which `hass.entities` is built from. A 1 GB Android tablet took 1.4 to 1.7 seconds to fetch and parse it. To check the size on yours, run this in the browser console on a dashboard:
+
+```js
+const hass = document.querySelector("home-assistant").hass;
+const list = await hass.callWS({ type: "config/entity_registry/list" });
+console.log(list.length, JSON.stringify(list).length);
+```
 
 ## Card helpers
 
