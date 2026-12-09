@@ -434,8 +434,6 @@ Without parameters, it returns every entity that isn't disabled. To get only som
 
 For more fields, use `config/entity_registry/list` (all entries, disabled ones included) or `config/entity_registry/get_entries` (the entries for a list of `entity_ids`). `get_entries` also sends fields that `list` leaves out: `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`.
 
-`config/entity_registry/list` takes the same `entity_ids`, `include`, and `exclude`, plus `device_ids` and `config_entry_ids`: lists of device and config entry IDs. It then only sends the entries that match every parameter you pass. An empty list limits nothing.
-
 #### Limit the entities
 
 `config/entity_registry/list_for_display` and `subscribe_entities` take the same optional fields to limit the entities they return. A client that follows a few entities can send the same fields to both commands, and gets the states and the registry entries of the same entities.
@@ -460,6 +458,15 @@ For more fields, use `config/entity_registry/list` (all entries, disabled ones i
 An empty list or an empty map limits nothing, so a command without any of these fields, or with only empty ones, returns every entity. When both `entity_ids` and a filter are given, an entity has to match both. When `include` and `exclude` both match an entity, the rules are the ones of the [`EntityFilter` helper](https://github.com/home-assistant/core/blob/dev/homeassistant/helpers/entityfilter.py): for example, an entity listed under `include` `entities` is kept even when its domain is excluded.
 
 `list_for_display` accepts these fields since Home Assistant 2026.12. Older versions reject the command with `invalid_format` when they are present.
+
+`config/entity_registry/list` takes these fields too, plus two of its own. It keeps disabled entries, as it does without fields.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `device_ids` | list of strings | Optional. Only the entries of these devices. |
+| `config_entry_ids` | list of strings | Optional. Only the entries of these config entries, with or without a device. |
+
+An entry has to match every field you pass, and an empty list limits nothing. Versions without these fields reject the command with `invalid_format` when they are present.
 
 ### Expose entities to voice assistants
 

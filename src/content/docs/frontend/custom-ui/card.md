@@ -180,7 +180,7 @@ const ms = performance.now() - start;
 console.log(list.length, JSON.stringify(list).length, ms);
 ```
 
-`config/entity_registry/list` can also send only the entries of some devices or config entries, when you pass `device_ids` or `config_entry_ids`. Use it to find the entities of a config entry, since `hass.entities` doesn't have their `config_entry_id`. See [List entities for display](/core/internals/websocket-api/#list-entities-for-display) for all its parameters.
+`config/entity_registry/list` can also send only the entries of some devices or config entries, when you pass `device_ids` or `config_entry_ids`. Use it to find the entities of a config entry, since `hass.entities` doesn't have their `config_entry_id`. See [Limit the entities](/core/internals/websocket-api/#limit-the-entities) for all its parameters.
 
 ## Card helpers
 
