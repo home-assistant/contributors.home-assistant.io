@@ -235,7 +235,7 @@ Resource usage of a container.
 | Key | Type | Description |
 | --- | --- | --- |
 | `mode` | string | `infrastructure`, `mesh`, `adhoc`, or `ap` |
-| `auth` | string | `open`, `wep`, `wpa-psk`, or `unsupported` |
+| `auth` | string | `open`, `wep`, `wpa-psk`, `sae` (WPA3-Personal), or `unsupported` |
 | `ssid` | string | Name of the network |
 | `signal` | integer or null | Signal strength in percent |
 
