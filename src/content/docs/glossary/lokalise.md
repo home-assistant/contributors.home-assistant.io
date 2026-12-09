@@ -1,6 +1,6 @@
 ---
 title: "Lokalise"
-description: "The platform where the community translates Home Assistant: the frontend, the integrations, and the companion apps."
+description: "The platform where the community translates Home Assistant: the frontend, the integrations, the companion apps, and the installer."
 sidebarGroup: "Contributing"
 term:
   related:
