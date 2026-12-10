@@ -20,7 +20,7 @@ Check this before you write any code.
 
 Home Assistant Core no longer accepts new integrations.
 Publish your new integration in the [Marketplace](/marketplace/) instead, as a [custom integration](/glossary/custom-integration/).
-You own it, you release when you want, and a fix can reach users the same day you write it, without waiting for the next Home Assistant release.
+As a custom integration, you're not tied to the release schedule of Home Assistant.
 [Publish a custom integration](/marketplace/guides/integrations/) explains what is different outside core.
 
 New integrations only come into core through curation: the project picks the integrations it thinks belong in core, and invites them in.

@@ -132,5 +132,5 @@ While you wait, review other pull requests. The template asks you to review two,
 
 - Read [after you open a pull request](/core/development/review-process/) to know what to expect.
 - Look at the [development checklist](/core/development/checklist/) before your next change.
-- Want to build something bigger? Start with [building integrations](/core/integrations/). A new integration of your own goes to the [Marketplace](/marketplace/), not to core.
+- Want to build something bigger? Start with [building integrations](/core/integrations/). A new integration of your own goes to the [Marketplace](/marketplace/).
   See [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).
