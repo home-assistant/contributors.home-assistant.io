@@ -1,13 +1,18 @@
 ---
 title: Create an integration
-description: Generate a new integration with the scaffold script, and learn what the smallest possible integration looks like.
+description: Generate an integration in core with the scaffold script, and learn what the smallest possible integration looks like.
 sidebarGroup: Getting started
 order: 4
 ---
 
-The fastest way to start a new integration is the scaffold script in the [core repository](https://github.com/home-assistant/core). It asks you a few questions and generates a working integration with a config flow, tests, and translations, so you can start with the part that is specific to your device or service.
+The fastest way to start an integration in core is the scaffold script in the [core repository](https://github.com/home-assistant/core). It asks you a few questions and generates a working integration with a config flow, tests, and translations, so you can start with the part that is specific to your device or service.
 
 This page is the reference for the scaffold and the parts of an integration. Want to be walked through it instead? Follow the [tutorial](/core/integrations/tutorial/).
+
+The scaffold creates the integration inside your core checkout, for an integration that the project invited into core.
+Building a new integration on your own? It goes to the Marketplace instead, as the next section explains.
+[Publish a custom integration](/marketplace/guides/integrations/) shows how to lay out its repository.
+From [the smallest possible integration](#the-smallest-possible-integration) on, this page applies to your integration too.
 
 ## New integrations go to the Marketplace
 
