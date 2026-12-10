@@ -23,11 +23,9 @@ Publish your new integration in the [Marketplace](/marketplace/) instead, as a [
 As a custom integration, you're not tied to the release schedule of Home Assistant.
 [Publish a custom integration](/marketplace/guides/integrations/) explains what is different outside core.
 
-New integrations only come into core through curation: the project picks the integrations it thinks belong in core, and invites them in.
-For example, integrations that a lot of the community uses, brands the project wants to support out of the box, or partners.
-It can also be an integration that grew big in the Marketplace.
-You can't apply for this.
-If the project thinks your integration belongs in core, it reaches out to you.
+New integrations only come into core through curation: the project picks the integrations it thinks belong in core and invites them in.
+Those can be integrations that a lot of the community uses, brands the project wants to support out of the box, partners, or an integration that grew big in the Marketplace.
+You can't apply for this, so there is nothing you need to do: if the project thinks your integration belongs in core, it reaches out to you.
 
 Are you a brand that wants to partner with Home Assistant?
 See the [Works with Home Assistant](https://works-with.home-assistant.io) partner program, or email [partner@home-assistant.io](mailto:partner@home-assistant.io).
