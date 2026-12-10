@@ -50,7 +50,7 @@ Home Assistant is spread over many repositories, most of them in the [home-assis
 | You want to | Go to |
 | --- | --- |
 | Fix a bug in an integration | core |
-| Add a new integration | core, then home-assistant.io for its documentation, and brands for its logo |
+| Add a new integration | Its own repository, published in the [Marketplace](/marketplace/). Core no longer accepts new integrations: see [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace) |
 | Change something in the UI | frontend, or core if it is text of an integration |
 | Fix documentation | home-assistant.io |
 | Report a bug | The repository of the part that has the bug. Not sure? Ask on [Discord](https://www.home-assistant.io/join-chat). |

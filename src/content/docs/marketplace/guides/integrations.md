@@ -7,7 +7,8 @@ order: 1
 
 A [custom integration](/glossary/custom-integration/) is built the same way as an integration in core. Everything in [Building integrations](/core/integrations/) applies: the manifest, config flows, entities, fetching data, and tests. This page only covers what is different when you publish it yourself.
 
-For a new integration, the Marketplace is the recommended place to start, also when you want it in core one day. See [does it belong in core](/core/integrations/create/#does-it-belong-in-core).
+Core no longer accepts new integrations, so the Marketplace is where a new integration goes.
+See [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).
 
 ## Put it in its own repository
 
@@ -122,8 +123,12 @@ Changes in core can break a custom integration. Changes to what custom integrati
 
 The [integration quality scale](/core/quality-scale/) has no tiers for custom integrations, but its rules are still a good guide.
 
-## Bring it to core
+## When core invites your integration
 
-Once your integration has matured and has a user base, ask in the **#developers** channel on [Discord](https://www.home-assistant.io/join-chat/) whether it should ship built in. [Does it belong in core](/core/integrations/create/#does-it-belong-in-core) lists what core asks for, and every new integration in core needs the [Bronze rules](/core/quality-scale/rules/#bronze) of the quality scale.
+New integrations only come into core through curation: the project picks the integrations it thinks belong in core and invites them in, sometimes one that grew big in the Marketplace.
+You can't apply for this, so there is nothing you need to do: if the project thinks your integration belongs in core, it reaches out to you.
+[New integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace) explains how curation works.
+
+An integration that comes into core needs the [Bronze rules](/core/quality-scale/rules/#bronze) of the quality scale.
 
 Some differences on this page turn around in core. For example, the brand images go to the [brands repository](/core/integrations/brands/), and the translations come from `strings.json`.
