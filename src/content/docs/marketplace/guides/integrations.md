@@ -125,11 +125,9 @@ The [integration quality scale](/core/quality-scale/) has no tiers for custom in
 
 ## When core invites your integration
 
-New integrations only come into core through curation: the project picks the integrations it thinks belong in core, and invites them in.
-It can be an integration that grew big in the Marketplace.
-You can't apply for this.
-If the project thinks your integration belongs in core, it reaches out to you.
-See [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).
+New integrations only come into core through curation: the project picks the integrations it thinks belong in core and invites them in, sometimes one that grew big in the Marketplace.
+You can't apply for this, so there is nothing you need to do: if the project thinks your integration belongs in core, it reaches out to you.
+[New integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace) explains how curation works.
 
 An integration that comes into core needs the [Bronze rules](/core/quality-scale/rules/#bronze) of the quality scale.
 

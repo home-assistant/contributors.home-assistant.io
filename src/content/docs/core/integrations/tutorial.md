@@ -23,8 +23,8 @@ New to the words config entry, platform, or coordinator? Read [how an integratio
 ## Before you start
 
 - **A development environment.** Set one up with [your first contribution](/core/first-contribution/#2-set-up-your-environment) or the [development environment](/core/development/environment/) guide. Run every command on this page from the root of your core checkout, inside that environment.
-- **An integration the project invited into core.** Core no longer accepts new integrations on its own.
-  See [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).
+- **A device or service to integrate.** Building it as a custom integration for the Marketplace? The code is the same, so this tutorial applies to yours too.
+  [Publish a custom integration](/marketplace/guides/integrations/) explains what is different, like publishing it instead of opening the pull request in step 12.
 - **Some Python.** You should be comfortable with classes, `async` and `await`, and type hints. You do not need to know Home Assistant's code yet.
 - **Time.** Plan a few evenings. The review afterwards takes longer than writing the code, often weeks. That is normal.
 
