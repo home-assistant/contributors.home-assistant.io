@@ -9,7 +9,9 @@ Sharing is a big part of what makes Home Assistant, Home Assistant. Someone buil
 
 The [Marketplace](/glossary/marketplace/) is where users find and install that work. It is built into Home Assistant starting with 2026.11, under **Settings** > **Marketplace**. It grew out of [HACS](/glossary/hacs/), the community store that people installed as a custom integration for years, and it uses the same catalog and the same `hacs.json` file. An integration, card, theme, or template that works with HACS today most likely works in the Marketplace too, though the Marketplace checks a few things more strictly before it installs. AppDaemon apps and Python scripts are the exception: the Marketplace does not handle them.
 
-The Marketplace is also where a new integration or dashboard card starts. Publish it here, and once it has matured and has a user base, reach out to the maintainers to see whether it should ship built in. See [does it belong in core](/core/integrations/create/#does-it-belong-in-core).
+The Marketplace is also where new integrations go, because core no longer accepts them.
+See [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).
+A new dashboard card starts here too: once it has matured and has a user base, reach out to the maintainers to see whether it should ship built in.
 
 ## What you can share
 

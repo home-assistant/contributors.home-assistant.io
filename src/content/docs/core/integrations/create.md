@@ -9,23 +9,29 @@ The fastest way to start a new integration is the scaffold script in the [core r
 
 This page is the reference for the scaffold and the parts of an integration. Want to be walked through it instead? Follow the [tutorial](/core/integrations/tutorial/).
 
-## Does it belong in core?
+## New integrations go to the Marketplace
 
 Check this before you write any code.
 
-For a new integration, the project recommends that you publish it in the [Marketplace](/marketplace/) first, as a [custom integration](/glossary/custom-integration/). You gain experience, and you can iterate faster. Once it has matured and has a user base, ask in the **#developers** channel on [Discord](https://www.home-assistant.io/join-chat/) whether it should ship built in. [Publish a custom integration](/marketplace/guides/integrations/) explains what is different outside core.
+Home Assistant Core no longer accepts new integrations.
+Publish your new integration in the [Marketplace](/marketplace/) instead, as a [custom integration](/glossary/custom-integration/).
+You own it, you release when you want, and a fix can reach users the same day you write it, without waiting for the next Home Assistant release.
+[Publish a custom integration](/marketplace/guides/integrations/) explains what is different outside core.
 
-To ship built in, an integration has to meet these requirements:
+New integrations only come into core through curation: the project picks the integrations it thinks belong in core, and invites them in.
+For example, integrations that a lot of the community uses, brands the project wants to support out of the box, or partners.
+It can also be an integration that grew big in the Marketplace.
+You can't apply for this.
+If the project thinks your integration belongs in core, it reaches out to you.
 
-- The product or service must be available for people to buy and use today. Products that are not released yet, private betas, and crowdfunding projects do not qualify.
-- It must be established, with an actual user base. Home Assistant is not a marketing platform for new products.
-- All communication goes through a Python library on PyPI that meets the [dependency-transparency](/core/quality-scale/dependency-transparency/) rule. See [build a Python library](/core/integrations/api-library/).
+Are you a brand that wants to partner with Home Assistant?
+See the [Works with Home Assistant](https://works-with.home-assistant.io) partner program, or email [partner@home-assistant.io](mailto:partner@home-assistant.io).
 
-Not sure where yours fits? Ask in **#developers** before you start.
+The blog post [New integrations now go to the Home Assistant Marketplace](/blog/2026/12/01/new-integrations-go-to-the-marketplace/) explains why.
 
 ## Keep the first pull request small
 
-A new integration must reach the Bronze tier of the [integration quality scale](/core/quality-scale/), and nothing more. Reviewers ask for a minimal first pull request:
+When the project invites a new integration into core, it must reach the Bronze tier of the [integration quality scale](/core/quality-scale/), and nothing more. Reviewers ask for a minimal first pull request:
 
 - One platform only, like just `sensor`.
 - No diagnostics, custom actions, reauthentication flow, or reconfigure flow.

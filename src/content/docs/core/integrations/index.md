@@ -17,7 +17,10 @@ An [integration](/glossary/integration/) connects Home Assistant to a device, a 
 This part of the site walks through all of it, task by task. It is written for people who write Python. You do not need to read it front to back: start with the tutorial, and come back for the rest when your integration needs it.
 
 > [!TIP]
-> Want to add support for a new device or service? Read [how an integration fits in](/core/integrations/concepts/), then build one in the [tutorial](/core/integrations/tutorial/). Check first whether it [belongs in core](/core/integrations/create/#does-it-belong-in-core): the project recommends publishing a new integration in the [Marketplace](/marketplace/) first, and new integrations in core need to reach at least the Bronze tier of the [quality scale](/core/quality-scale/).
+> Want to add support for a new device or service?
+> Core no longer accepts new integrations, so publish yours in the [Marketplace](/marketplace/): see [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).
+> Read [how an integration fits in](/core/integrations/concepts/), then [publish a custom integration](/marketplace/guides/integrations/).
+> A custom integration is built the same way as one in core, so the pages in this section apply to yours too.
 
 ## Getting started
 

@@ -10,6 +10,12 @@ In this tutorial, you build a complete integration for an air quality monitor on
 
 By the end, your integration meets every rule of the Bronze tier of the [quality scale](/core/quality-scale/), the minimum for a new integration in core. Each step says which rules it takes care of, and the last steps check them all off.
 
+> [!IMPORTANT]
+> Core no longer accepts new integrations: they go to the [Marketplace](/marketplace/), and only come into core when the project invites them.
+> See [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).
+> Building a new integration on your own? A custom integration is built the same way, so the code in this tutorial carries over.
+> [Publish a custom integration](/marketplace/guides/integrations/) explains what is different.
+
 The monitor and its library, `exampleair`, are made up for this tutorial. Follow along with your own device and its library: the shape of the code is the same, only the names and the data change. The code is modeled on `theben_conexa`, a small Bronze integration for a local device that was recently added to core, with a sensor platform, a coordinator, and the same set of tests. Where it helps, open its code next to this page.
 
 New to the words config entry, platform, or coordinator? Read [how an integration fits in](/core/integrations/concepts/) first. It takes five minutes.
@@ -17,7 +23,8 @@ New to the words config entry, platform, or coordinator? Read [how an integratio
 ## Before you start
 
 - **A development environment.** Set one up with [your first contribution](/core/first-contribution/#2-set-up-your-environment) or the [development environment](/core/development/environment/) guide. Run every command on this page from the root of your core checkout, inside that environment.
-- **A device or service that fits in core.** It must be available for people to buy and use today, and have an actual user base. See [create an integration](/core/integrations/create/#does-it-belong-in-core). For a new integration, the project recommends that you publish it in the [Marketplace](/marketplace/) first. A custom integration is built the same way, so everything you learn here carries over.
+- **An integration the project invited into core.** Core no longer accepts new integrations on its own.
+  See [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).
 - **Some Python.** You should be comfortable with classes, `async` and `await`, and type hints. You do not need to know Home Assistant's code yet.
 - **Time.** Plan a few evenings. The review afterwards takes longer than writing the code, often weeks. That is normal.
 
@@ -1007,7 +1014,8 @@ Hassfest now runs the validators of the rules you marked `done`, like `config-fl
 
 ## 12. Open the pull request
 
-Publishing in the Marketplace first? Follow [publish a custom integration](/marketplace/guides/integrations/) instead, and come back to this step once your integration has matured and has a user base.
+This step is for an integration the project invited into core.
+Building a new integration on your own? Core doesn't accept it, so follow [publish a custom integration](/marketplace/guides/integrations/) instead.
 
 Before you push, run the linters on everything, and run hassfest one last time without skipping anything. Include every file they change, also outside your integration folder:
 
