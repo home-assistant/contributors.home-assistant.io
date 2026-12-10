@@ -20,7 +20,8 @@ This part of the site walks through all of it, task by task. It is written for p
 > Want to add support for a new device or service?
 > Core no longer accepts new integrations, so publish yours in the [Marketplace](/marketplace/): see [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).
 > Read [how an integration fits in](/core/integrations/concepts/), then [publish a custom integration](/marketplace/guides/integrations/).
-> A custom integration is built the same way as one in core, so the pages in this section apply to yours too.
+> A custom integration is built the same way as one in core, so most pages in this section apply to yours too.
+> [Publish a custom integration](/marketplace/guides/integrations/) lists what is different, like the repository layout, brand images, and translations.
 
 ## Getting started
 
