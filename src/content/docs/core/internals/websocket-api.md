@@ -147,7 +147,7 @@ Ends any subscription. `subscription` is the `id` of the command that started it
 
 ### Subscribe to entities
 
-`subscribe_entities` is how the frontend follows states. It sends all states the user may read first, then only the changes, in a compact format. Pass `entity_ids` to limit it.
+`subscribe_entities` is how the frontend follows states. It sends all states the user may read first, then only the changes, in a compact format. Pass `entity_ids` to limit it, or an `include` and `exclude` filter, described under [limit the entities](#limit-the-entities).
 
 ```json
 {
@@ -370,7 +370,7 @@ These commands don't come from `websocket_api` itself, but from integrations tha
 
 ### List entities for display
 
-`config/entity_registry/list_for_display` comes from the `config` integration. It returns the entity registry in a compact format: just what a client needs to show entities, with short keys to keep the message small. Any authenticated user can call it. It takes no parameters.
+`config/entity_registry/list_for_display` comes from the `config` integration. It returns the entity registry in a compact format: just what a client needs to show entities, with short keys to keep the message small. Any authenticated user can call it.
 
 ```json
 {
@@ -378,6 +378,8 @@ These commands don't come from `websocket_api` itself, but from integrations tha
   "type": "config/entity_registry/list_for_display"
 }
 ```
+
+Without parameters, it returns every entity that isn't disabled. To get only some of them, [limit the entities](#limit-the-entities) with the same fields as `subscribe_entities`.
 
 ```json
 {
@@ -394,7 +396,6 @@ These commands don't come from `websocket_api` itself, but from integrations tha
         "lb": [],
         "di": "a1b2c3d4e5f6",
         "np": "area",
-        "hn": true,
         "en": "Ceiling"
       },
       {
@@ -405,7 +406,6 @@ These commands don't come from `websocket_api` itself, but from integrations tha
         "np": "device",
         "tk": "signal",
         "ec": 1,
-        "hn": true,
         "dp": 0
       }
     ]
@@ -429,11 +429,84 @@ These commands don't come from `websocket_api` itself, but from integrations tha
 | `tk` | string | The translation key of the entity, used to translate its name and state. |
 | `ec` | number | The entity category, as a key of `entity_categories`. |
 | `hb` | boolean | `true` when the entity is hidden, by the user or by the integration. |
-| `hn` | boolean | `true` when the entity [uses `has_entity_name`](/core/entities/naming/), so its name doesn't include the device name. |
-| `en` | string | The entity name. The name the user set, otherwise the name from the integration. For an integration that doesn't use `has_entity_name`, the name from the integration has the device name stripped from its start, when it starts with it. |
+| `en` | string | The entity name. The name the user set, otherwise the name from the integration. For an integration that doesn't [use `has_entity_name`](/core/entities/naming/), the name from the integration has the device name stripped from its start, when it starts with it. |
 | `dp` | number | Sensors only: the number of decimals to show. The precision the user set, otherwise the precision the integration suggests. |
 
-For the full registry entries, with all fields, use `config/entity_registry/list` (all entries) or `config/entity_registry/get_entries` (the entries for a list of `entity_ids`).
+For more fields, use `config/entity_registry/list` (all entries, disabled ones included) or `config/entity_registry/get_entries` (the entries for a list of `entity_ids`). `get_entries` also sends fields that `list` leaves out: `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`.
+
+#### Limit the entities
+
+`config/entity_registry/list_for_display` and `subscribe_entities` take the same optional fields to limit the entities they return. A client that follows a few entities can send the same fields to both commands, and gets the states and the registry entries of the same entities.
+
+```json
+{
+  "id": 42,
+  "type": "config/entity_registry/list_for_display",
+  "include": {
+    "domains": ["light"],
+    "entities": ["switch.fan"]
+  }
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `entity_ids` | list of strings | Optional. Only these entities. IDs that don't exist are ignored. |
+| `include` | map | Optional. The entities to keep, with any of `domains`, `entities`, and `entity_globs`, each a list of strings. An entity is kept when it matches one of them. |
+| `exclude` | map | Optional. The entities to leave out, with the same three keys as `include`. |
+
+An empty list or an empty map limits nothing, so a command without any of these fields, or with only empty ones, returns every entity. When both `entity_ids` and a filter are given, an entity has to match both. When `include` and `exclude` both match an entity, the rules are the ones of the [`EntityFilter` helper](https://github.com/home-assistant/core/blob/dev/homeassistant/helpers/entityfilter.py): for example, an entity listed under `include` `entities` is kept even when its domain is excluded.
+
+`list_for_display` accepts these fields since Home Assistant 2026.12. Older versions reject the command with `invalid_format` when they are present.
+
+`config/entity_registry/list` takes `include` and `exclude` too, and one field of its own. It doesn't take `entity_ids`. To get the entries of a few entities, use `config/entity_registry/get_entries`, or [subscribe to them](#subscribe-to-entity-registry-entries). It keeps disabled entries, as it does without fields.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `config_entry_ids` | list of strings | Optional. Only the entries of these config entries, with or without a device. IDs that don't exist are ignored. Entries that belong to no config entry are left out. |
+
+An entry has to match every field you pass, and an empty list limits nothing. Versions without these fields reject the command with `invalid_format` when they are present.
+
+### Subscribe to entity registry entries
+
+`config/entity_registry/subscribe_entries` comes from the `config` integration too. It sends the registry entries of the entities you name, then only the ones that change. Like `get_entries`, any authenticated user can call it. `entity_ids` is required.
+
+```json
+{
+  "id": 45,
+  "type": "config/entity_registry/subscribe_entries",
+  "entity_ids": ["light.living_room", "sensor.not_registered"]
+}
+```
+
+The server answers with a `result` that is `null`, then sends `event` messages with the `id` of the command. Each event is a map of entity ID to its entry, or to `null` when the entity isn't in the registry. This is the first event, with the entry shortened:
+
+```json
+{
+  "id": 45,
+  "type": "event",
+  "event": {
+    "light.living_room": {
+      "entity_id": "light.living_room",
+      "platform": "hue",
+      "name": "Ceiling",
+      "area_id": "living_room",
+      "device_id": "a1b2c3d4e5f6",
+      "disabled_by": null
+    },
+    "sensor.not_registered": null
+  }
+}
+```
+
+An entry has the fields of `config/entity_registry/get_entries`: the ones `list` sends, plus `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`. Disabled entries are sent too.
+
+- The first event holds the entries of the IDs in `entity_ids`, each once, even when you repeat an ID. An ID that isn't in the registry, or isn't a valid entity ID, reads as `null` and doesn't fail the command.
+- Later events only hold the IDs from `entity_ids` that were created, updated, or removed. A removed entry is `null`. A change to any other entity sends nothing.
+- When an entity gets a new ID, the old ID reads as `null` and the new ID has its entry. You only get the IDs you named, so when you named just one of them, you get just that one.
+- Each entry is sent in full, so replace what you have for that ID.
+
+To stop, send [`unsubscribe_events`](#unsubscribe) with the `id` of this command as the `subscription`. Versions without this command answer with `unknown_command`.
 
 ### Expose entities to voice assistants
 

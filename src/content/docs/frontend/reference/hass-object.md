@@ -24,7 +24,7 @@ Inside the frontend itself, leaf components use [contexts](/frontend/architectur
 | Property | What it is |
 | --- | --- |
 | `states` | The states of all entities, keyed by entity ID. |
-| `entities` | The entity registry, keyed by entity ID, with the fields the interface needs, like the name, icon, area, and device. |
+| `entities` | The entity registry, keyed by entity ID, with the fields the interface needs, like the name, icon, area, device, and platform. Disabled entities are left out. |
 | `devices` | The device registry, keyed by device ID. |
 | `areas` | The area registry, keyed by area ID. |
 | `floors` | The floor registry, keyed by floor ID. |

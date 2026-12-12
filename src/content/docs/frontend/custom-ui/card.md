@@ -143,6 +143,62 @@ disconnectedCallback() {
 
 The callback gets the value of the context, and with `subscribe` set, it is called again on every change. Always unsubscribe when the card is removed. The keys of the contexts, like `states`, `entities`, `hassApi`, and `hassInternationalization`, are defined in [`src/data/context/index.ts`](https://github.com/home-assistant/frontend/blob/dev/src/data/context/index.ts).
 
+### Find entities and devices
+
+The registries are in `hass` too, as `hass.entities`, `hass.devices`, `hass.areas`, and `hass.floors`, and in the contexts of the same names. To find the entities of a device, filter `hass.entities`:
+
+```js
+const entityIds = Object.values(hass.entities)
+  .filter((entity) => entity.device_id === deviceId)
+  .map((entity) => entity.entity_id);
+```
+
+The device of an entity is `hass.devices[hass.entities[entityId]?.device_id]`. When an entity in `hass.entities` is added, removed, or changed, `hass.entities` becomes a new object, so compare it with `!==` to know when to look again.
+
+`hass.entities` only has the fields the interface needs. When your card needs more, like the `unique_id`, `config_entry_id`, or `options` of an entity, ask for just the entities you need:
+
+```js
+const entries = await hass.callWS({
+  type: "config/entity_registry/get_entries",
+  entity_ids: entityIds,
+});
+```
+
+The result is keyed by entity ID, with `null` for an ID that is not in the registry.
+
+Avoid `config/entity_registry/list` without parameters in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included, with more fields for each than `hass.entities` has, and the dashboard has to download and parse all of it on top of what it already loaded.
+
+On one Home Assistant 2026.12 installation with 4,523 registry entries, 2,800 of them disabled, the list was 2.8 MB of JSON, compared with 261 KB for `config/entity_registry/list_for_display`, which `hass.entities` is built from. On a 1 GB Android tablet, fetching and parsing the full list took 1.4 to 1.7 seconds over 3 runs.
+
+To check your own installation, run this in the browser console on a dashboard. It prints the number of entries, the size of the JSON in characters, and the time it took in milliseconds:
+
+```js
+const hass = document.querySelector("home-assistant").hass;
+const start = performance.now();
+const list = await hass.callWS({ type: "config/entity_registry/list" });
+const ms = performance.now() - start;
+console.log(list.length, JSON.stringify(list).length, ms);
+```
+
+`config/entity_registry/list` can also send only the entries of some config entries, when you pass `config_entry_ids`, or the ones that match an `include` or `exclude` filter. Use `config_entry_ids` to find the entities of a config entry, since `hass.entities` doesn't have their `config_entry_id`. See [Limit the entities](/core/internals/websocket-api/#limit-the-entities) for all its parameters.
+
+To keep those entries current, subscribe with `config/entity_registry/subscribe_entries` instead of calling `get_entries` again. The first event has the entries of all the entities, and later events only the ones that changed, so merge each event into what you have:
+
+```js
+this._entries = {};
+this._unsubscribe = await hass.connection.subscribeMessage(
+  (changes) => {
+    this._entries = { ...this._entries, ...changes };
+  },
+  {
+    type: "config/entity_registry/subscribe_entries",
+    entity_ids: entityIds,
+  }
+);
+```
+
+After a reconnect, the library subscribes again, and the first event then has the current entries. Call `this._unsubscribe()` when the card is removed. See [Subscribe to entity registry entries](/core/internals/websocket-api/#subscribe-to-entity-registry-entries) for what the events hold.
+
 ## Card helpers
 
 The frontend offers a few helpers to custom cards, for example to create a built-in card inside yours:
