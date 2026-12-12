@@ -180,7 +180,24 @@ const ms = performance.now() - start;
 console.log(list.length, JSON.stringify(list).length, ms);
 ```
 
-`config/entity_registry/list` can also send only the entries of some devices or config entries, when you pass `device_ids` or `config_entry_ids`. Use it to find the entities of a config entry, since `hass.entities` doesn't have their `config_entry_id`. See [Limit the entities](/core/internals/websocket-api/#limit-the-entities) for all its parameters.
+`config/entity_registry/list` can also send only the entries of some config entries, when you pass `config_entry_ids`, or the ones that match an `include` or `exclude` filter. Use `config_entry_ids` to find the entities of a config entry, since `hass.entities` doesn't have their `config_entry_id`. See [Limit the entities](/core/internals/websocket-api/#limit-the-entities) for all its parameters.
+
+To keep those entries current, subscribe with `config/entity_registry/subscribe_entries` instead of calling `get_entries` again. The first event has the entries of all the entities, and later events only the ones that changed, so merge each event into what you have:
+
+```js
+this._entries = {};
+this._unsubscribe = await hass.connection.subscribeMessage(
+  (changes) => {
+    this._entries = { ...this._entries, ...changes };
+  },
+  {
+    type: "config/entity_registry/subscribe_entries",
+    entity_ids: entityIds,
+  }
+);
+```
+
+After a reconnect, the library subscribes again, and the first event then has the current entries. Call `this._unsubscribe()` when the card is removed. See [Subscribe to entity registry entries](/core/internals/websocket-api/#subscribe-to-entity-registry-entries) for what the events hold.
 
 ## Card helpers
 

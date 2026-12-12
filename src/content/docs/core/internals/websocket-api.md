@@ -459,14 +459,54 @@ An empty list or an empty map limits nothing, so a command without any of these 
 
 `list_for_display` accepts these fields since Home Assistant 2026.12. Older versions reject the command with `invalid_format` when they are present.
 
-`config/entity_registry/list` takes these fields too, plus two of its own. It keeps disabled entries, as it does without fields.
+`config/entity_registry/list` takes `include` and `exclude` too, and one field of its own. It doesn't take `entity_ids`. To get the entries of a few entities, use `config/entity_registry/get_entries`, or [subscribe to them](#subscribe-to-entity-registry-entries). It keeps disabled entries, as it does without fields.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `device_ids` | list of strings | Optional. Only the entries of these devices. |
-| `config_entry_ids` | list of strings | Optional. Only the entries of these config entries, with or without a device. |
+| `config_entry_ids` | list of strings | Optional. Only the entries of these config entries, with or without a device. IDs that don't exist are ignored. Entries that belong to no config entry are left out. |
 
 An entry has to match every field you pass, and an empty list limits nothing. Versions without these fields reject the command with `invalid_format` when they are present.
+
+### Subscribe to entity registry entries
+
+`config/entity_registry/subscribe_entries` comes from the `config` integration too. It sends the registry entries of the entities you name, then only the ones that change. Like `get_entries`, any authenticated user can call it. `entity_ids` is required.
+
+```json
+{
+  "id": 45,
+  "type": "config/entity_registry/subscribe_entries",
+  "entity_ids": ["light.living_room", "sensor.not_registered"]
+}
+```
+
+The server answers with a `result` that is `null`, then sends `event` messages with the `id` of the command. Each event is a map of entity ID to its entry, or to `null` when the entity isn't in the registry. This is the first event, with the entry shortened:
+
+```json
+{
+  "id": 45,
+  "type": "event",
+  "event": {
+    "light.living_room": {
+      "entity_id": "light.living_room",
+      "platform": "hue",
+      "name": "Ceiling",
+      "area_id": "living_room",
+      "device_id": "a1b2c3d4e5f6",
+      "disabled_by": null
+    },
+    "sensor.not_registered": null
+  }
+}
+```
+
+An entry has the fields of `config/entity_registry/get_entries`: the ones `list` sends, plus `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`. Disabled entries are sent too.
+
+- The first event holds the entries of the IDs in `entity_ids`, each once, even when you repeat an ID. An ID that isn't in the registry, or isn't a valid entity ID, reads as `null` and doesn't fail the command.
+- Later events only hold the IDs from `entity_ids` that were created, updated, or removed. A removed entry is `null`. A change to any other entity sends nothing.
+- When an entity gets a new ID, the old ID reads as `null` and the new ID has its entry. You only get the IDs you named, so when you named just one of them, you get just that one.
+- Each entry is sent in full, so replace what you have for that ID.
+
+To stop, send [`unsubscribe_events`](#unsubscribe) with the `id` of this command as the `subscription`. Versions without this command answer with `unknown_command`.
 
 ### Expose entities to voice assistants
 
