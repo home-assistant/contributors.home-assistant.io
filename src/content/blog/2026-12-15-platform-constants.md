@@ -108,21 +108,6 @@ The platform enums also replace the generic constants in `homeassistant.const`, 
 
 Each table lists the deprecated constants of one integration, and the enum member to use instead. The enums can be imported from the integration, like `from homeassistant.components.light import LightServiceArgument`. The only exception is `EntityStateAttribute`, the enum of the state attributes shared by all entities: import it from `homeassistant.const`.
 
-### ai_task
-
-| Old constant | Replacement |
-| --- | --- |
-| `ATTR_ATTACHMENTS` | `AITaskServiceArgument.ATTACHMENTS` |
-| `ATTR_DAYS` | `AITaskServiceArgument.DAYS` |
-| `ATTR_INSTRUCTIONS` | `AITaskServiceArgument.INSTRUCTIONS` |
-| `ATTR_QUESTIONS` | `AITaskServiceArgument.QUESTIONS` |
-| `ATTR_STRUCTURE` | `AITaskServiceArgument.STRUCTURE` |
-| `ATTR_TASK_NAME` | `AITaskServiceArgument.TASK_NAME` |
-| `SERVICE_CLEAR_IMAGES` | `AITaskService.CLEAR_IMAGES` |
-| `SERVICE_EVALUATE` | `AITaskService.EVALUATE` |
-| `SERVICE_GENERATE_DATA` | `AITaskService.GENERATE_DATA` |
-| `SERVICE_GENERATE_IMAGE` | `AITaskService.GENERATE_IMAGE` |
-
 ### air_quality
 
 | Old constant | Replacement |
@@ -239,16 +224,6 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `SERVICE_TOGGLE` | `ClimateService.TOGGLE` |
 | `SERVICE_TURN_OFF` | `ClimateService.TURN_OFF` |
 | `SERVICE_TURN_ON` | `ClimateService.TURN_ON` |
-
-### conversation
-
-| Old constant | Replacement |
-| --- | --- |
-| `ATTR_AGENT_ID` | `ConversationServiceArgument.AGENT_ID` |
-| `ATTR_CONVERSATION_ID` | `ConversationServiceArgument.CONVERSATION_ID` |
-| `ATTR_LANGUAGE` | `ConversationServiceArgument.LANGUAGE` |
-| `ATTR_TEXT` | `ConversationServiceArgument.TEXT` |
-| `SERVICE_PROCESS` | `ConversationService.PROCESS` |
 
 ### counter
 
