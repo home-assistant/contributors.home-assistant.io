@@ -28,7 +28,7 @@ This change is implemented in [core PR #198252](https://github.com/home-assistan
 Energy preferences now use three top-level keys:
 
 - `sources` replaces `energy_sources`.
-- `devices` replaces `device_consumption`, `device_consumption_water`, `device_consumption_gas`, and `device_consumption_heat`. Each device entry carries a `resource` key (`"electricity"`, `"gas"`, `"water"`, `"heat"`, or any future resource).
+- `devices` replaces `device_consumption`, `device_consumption_water`, `device_consumption_gas`, and `device_consumption_heat`. Each device entry carries a `resource` key (`"electricity"`, `"gas"`, `"water"`, or `"heat"` in 2027.1, with additional resource keys possible in later releases).
 - `fixed_costs` entries use `resource` instead of `type`, with `"electricity"` replacing `"grid"`.
 
 New format:
