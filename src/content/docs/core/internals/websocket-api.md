@@ -459,17 +459,16 @@ An empty list or an empty map limits nothing, so a command without any of these 
 
 `list_for_display` accepts these fields since Home Assistant 2026.12. Older versions reject the command with `invalid_format` when they are present.
 
-`config/entity_registry/list` takes `include` and `exclude` too, and one field of its own. It doesn't take `entity_ids`. To get the entries of a few entities, use `config/entity_registry/get_entries`, or [subscribe to them](#subscribe-to-entity-registry-entries). It keeps disabled entries, as it does without fields.
+### Subscribe to entity registry entries
+
+`config/entity_registry/subscribe_entries` comes from the `config` integration too. It sends the registry entries of the entities you name, or of every entity in the domains you name, then only the ones that change. Like `get_entries`, any authenticated user can call it.
+
+Send exactly one of these two fields. With neither, or with both, the command fails with `invalid_format`.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `config_entry_ids` | list of strings | Optional. Only the entries of these config entries, with or without a device. IDs that don't exist are ignored. Entries that belong to no config entry are left out. |
-
-An entry has to match every field you pass, and an empty list limits nothing. Versions without these fields reject the command with `invalid_format` when they are present.
-
-### Subscribe to entity registry entries
-
-`config/entity_registry/subscribe_entries` comes from the `config` integration too. It sends the registry entries of the entities you name, then only the ones that change. Like `get_entries`, any authenticated user can call it. `entity_ids` is required.
+| `entity_ids` | list of strings | The entities to follow. |
+| `domains` | list of strings | The domains to follow, like `light`. The domain of an entity is the part of its ID before the first dot. |
 
 ```json
 {
@@ -499,12 +498,52 @@ The server answers with a `result` that is `null`, then sends `event` messages w
 }
 ```
 
-An entry has the fields of `config/entity_registry/get_entries`: the ones `list` sends, plus `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`. Disabled entries are sent too.
+An entry has the fields of `config/entity_registry/get_entries`: the ones `list` sends, plus `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`. Disabled entries are sent too. Each entry is sent in full, so replace what you have for that ID.
+
+With `entity_ids`:
 
 - The first event holds the entries of the IDs in `entity_ids`, each once, even when you repeat an ID. An ID that isn't in the registry, or isn't a valid entity ID, reads as `null` and doesn't fail the command.
 - Later events only hold the IDs from `entity_ids` that were created, updated, or removed. A removed entry is `null`. A change to any other entity sends nothing.
 - When an entity gets a new ID, the old ID reads as `null` and the new ID has its entry. You only get the IDs you named, so when you named just one of them, you get just that one.
-- Each entry is sent in full, so replace what you have for that ID.
+
+With `domains`:
+
+- The first event holds every entry in those domains, disabled ones included. A domain without entities matches nothing and doesn't fail the command, and an empty list gives a first event of `{}`.
+- Later events only hold the entities in those domains that were created, updated, or removed. A removed entry is `null`. A change to an entity in any other domain sends nothing.
+- When an entity gets a new ID, the old ID reads as `null` and the new ID has its entry. An entity keeps its domain when it gets a new ID, so you get both.
+
+This subscribes to two domains:
+
+```json
+{
+  "id": 46,
+  "type": "config/entity_registry/subscribe_entries",
+  "domains": ["light", "switch"]
+}
+```
+
+The first event has every entry of the two domains. Here the entries are shortened, and `switch.fan` is disabled:
+
+```json
+{
+  "id": 46,
+  "type": "event",
+  "event": {
+    "light.living_room": {
+      "entity_id": "light.living_room",
+      "platform": "hue",
+      "disabled_by": null
+    },
+    "switch.fan": {
+      "entity_id": "switch.fan",
+      "platform": "shelly",
+      "disabled_by": "user"
+    }
+  }
+}
+```
+
+Core ends the subscriptions of a connection when it closes, so after a reconnect you subscribe again and get a first event again. By default, `subscribeMessage` of [home-assistant-js-websocket](https://github.com/home-assistant/home-assistant-js-websocket) does that for you. With `entity_ids`, the new first event has every ID you named, and `null` for the ones that are gone, so merging it into what you have gives the current entries. With `domains`, it only has the entities that exist now, so an entity removed while the connection was down isn't mentioned. A client that merges events into a map should start again from an empty map when the connection comes back. The library fires its `ready` event right after it subscribes again and before Core answers, so you can empty the map in a `ready` listener.
 
 To stop, send [`unsubscribe_events`](#unsubscribe) with the `id` of this command as the `subscription`. Versions without this command answer with `unknown_command`.
 

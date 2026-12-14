@@ -166,7 +166,7 @@ const entries = await hass.callWS({
 
 The result is keyed by entity ID, with `null` for an ID that is not in the registry.
 
-Avoid `config/entity_registry/list` without parameters in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included, with more fields for each than `hass.entities` has, and the dashboard has to download and parse all of it on top of what it already loaded.
+Avoid `config/entity_registry/list` in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included, with more fields for each than `hass.entities` has, and the dashboard has to download and parse all of it on top of what it already loaded.
 
 On one Home Assistant 2026.12 installation with 4,523 registry entries, 2,800 of them disabled, the list was 2.8 MB of JSON, compared with 261 KB for `config/entity_registry/list_for_display`, which `hass.entities` is built from. On a 1 GB Android tablet, fetching and parsing the full list took 1.4 to 1.7 seconds over 3 runs.
 
@@ -180,9 +180,7 @@ const ms = performance.now() - start;
 console.log(list.length, JSON.stringify(list).length, ms);
 ```
 
-`config/entity_registry/list` can also send only the entries of some config entries, when you pass `config_entry_ids`, or the ones that match an `include` or `exclude` filter. Use `config_entry_ids` to find the entities of a config entry, since `hass.entities` doesn't have their `config_entry_id`. See [Limit the entities](/core/internals/websocket-api/#limit-the-entities) for all its parameters.
-
-To keep those entries current, subscribe with `config/entity_registry/subscribe_entries` instead of calling `get_entries` again. The first event has the entries of all the entities, and later events only the ones that changed, so merge each event into what you have:
+To keep the entries from `get_entries` current, subscribe with `config/entity_registry/subscribe_entries` instead of calling it again. The first event has the entries of all the IDs you named, and later events only the ones that changed, so merge each event into what you have. A `null` entry is an entity that is not in the registry:
 
 ```js
 this._entries = {};
@@ -197,7 +195,18 @@ this._unsubscribe = await hass.connection.subscribeMessage(
 );
 ```
 
-After a reconnect, the library subscribes again, and the first event then has the current entries. Call `this._unsubscribe()` when the card is removed. See [Subscribe to entity registry entries](/core/internals/websocket-api/#subscribe-to-entity-registry-entries) for what the events hold.
+To follow every entity in some domains instead, disabled ones included, pass `domains: ["light", "switch"]` in place of `entity_ids`.
+
+After a reconnect, the library subscribes again and Core sends a first event with the current entries again. With `entity_ids`, that event has every ID you named, so merging it works. With `domains`, an entity that was removed while the connection was down is not in it, so empty your entries when the connection comes back. The library fires `ready` right after it subscribes again, before Core answers:
+
+```js
+this._onReady = () => {
+  this._entries = {};
+};
+hass.connection.addEventListener("ready", this._onReady);
+```
+
+When the card is removed, call `this._unsubscribe()`, and `hass.connection.removeEventListener("ready", this._onReady)` if you added the listener. See [Subscribe to entity registry entries](/core/internals/websocket-api/#subscribe-to-entity-registry-entries) for what the events hold.
 
 ## Card helpers
 
