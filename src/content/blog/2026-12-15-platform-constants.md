@@ -1,6 +1,6 @@
 ---
 title: "Deprecated platform constants"
-description: "The old ATTR_* and SERVICE_* constants of the entity platforms, and of the core and helper integrations, are deprecated, and will be removed in Home Assistant Core 2028.2. Use the enums instead."
+description: "The old constants of the entity platforms, and of the core and helper integrations, are deprecated, and will be removed in Home Assistant Core 2028.2. Use the enums instead."
 date: 2026-12-15
 authors:
   - epenet
@@ -8,7 +8,7 @@ areas:
   - core
 ---
 
-The old `ATTR_*` and `SERVICE_*` constants of the entity platforms, and of the core and helper integrations, are deprecated, because their enums replace them. They will be removed in Home Assistant Core 2028.2. Until then, using one of them logs a warning. If your custom integration doesn't use anything listed [by integration](#deprecated-constants-by-integration) below, you don't need to do anything.
+The old constants of the entity platforms, and of the core and helper integrations, are deprecated, because their enums replace them. Most of them are `ATTR_*` and `SERVICE_*` constants. They will be removed in Home Assistant Core 2028.2. Until then, using one of them logs a warning. If your custom integration doesn't use anything listed [by integration](#deprecated-constants-by-integration) below, you don't need to do anything.
 
 The entity platforms have enums for their state attributes, capability attributes, action names, and action fields, like `LightEntityStateAttribute`, `LightEntityCapabilityAttribute`, `LightService`, and `LightServiceArgument`. The first ones came with Home Assistant Core 2026.7, and most platforms followed up to 2026.11. A generic constant like `ATTR_BRIGHTNESS` says what a string is, but not what it belongs to: the same key can be a state attribute, an action field, or a key of your own data. An enum member shows that role wherever you use it. The reasons are in the architecture discussion [Recommendations for the use of constants](https://github.com/home-assistant/architecture/discussions/1406).
 
@@ -294,12 +294,38 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `ATTR_DATETIME` | `DateTimeServiceArgument.DATETIME` |
 | `SERVICE_SET_VALUE` | `DateTimeService.SET_VALUE` |
 
+### device_tracker
+
+| Old constant | Replacement |
+| --- | --- |
+| `ATTR_ATTRIBUTES` | No replacement |
+| `ATTR_BATTERY` | No replacement |
+| `ATTR_CONSIDER_HOME` | No replacement |
+| `ATTR_DEV_ID` | No replacement |
+| `ATTR_GPS` | No replacement |
+| `ATTR_HOST_NAME` | `ScannerEntityStateAttribute.HOST_NAME` |
+| `ATTR_IN_ZONES` | `DeviceTrackerEntityStateAttribute.IN_ZONES` |
+| `ATTR_IP` | `ScannerEntityStateAttribute.IP` |
+| `ATTR_LOCATION_NAME` | No replacement |
+| `ATTR_MAC` | `ScannerEntityStateAttribute.MAC` |
+| `ATTR_SOURCE_TYPE` | `DeviceTrackerEntityStateAttribute.SOURCE_TYPE` |
+| `ATTR_TRACKING_TYPE` | `DeviceTrackerEntityCapabilityAttribute.TRACKING_TYPE` |
+| `CONF_NEW_DEVICE_DEFAULTS` | No replacement |
+| `CONF_SCAN_INTERVAL` | No replacement |
+| `CONF_TRACK_NEW` | No replacement |
+| `DEFAULT_TRACK_NEW` | No replacement |
+| `PLATFORM_TYPE_ENTITY` | No replacement |
+| `PLATFORM_TYPE_LEGACY` | No replacement |
+
+The constants without a replacement belong to the legacy `device_tracker` platform. They will be removed together with it in Home Assistant Core 2027.5, not in 2028.2. If your integration uses one of these keys outside the legacy platform, define your own constant.
+
 ### event
 
 | Old constant | Replacement |
 | --- | --- |
 | `ATTR_EVENT_TYPE` | `EventEntityStateAttribute.EVENT_TYPE` |
 | `ATTR_EVENT_TYPES` | `EventEntityCapabilityAttribute.EVENT_TYPES` |
+| `ATTR_PRESS_COUNT` | `EventEntityStateAttribute.PRESS_COUNT` |
 
 ### fan
 
@@ -325,12 +351,32 @@ Each table lists the deprecated constants of one integration, and the enum membe
 
 | Old constant | Replacement |
 | --- | --- |
-| `ATTR_DISTANCE` | No replacement |
+| `ATTR_DISTANCE` | No replacement: use `"distance"` or a local constant |
 | `ATTR_LATITUDE` | `EntityStateAttribute.LATITUDE` |
 | `ATTR_LONGITUDE` | `EntityStateAttribute.LONGITUDE` |
 | `ATTR_SOURCE` | `GeolocationEntityStateAttribute.SOURCE` |
 
-`ATTR_DISTANCE` has no replacement: use `"distance"` or a local constant.
+### group
+
+| Old constant | Replacement |
+| --- | --- |
+| `SERVICE_RELOAD` | `GroupService.RELOAD` |
+| `SERVICE_REMOVE` | `GroupService.REMOVE` |
+| `SERVICE_SET` | `GroupService.SET` |
+
+### homeassistant
+
+| Old constant | Replacement |
+| --- | --- |
+| `SERVICE_CHECK_CONFIG` | `HomeAssistantService.CHECK_CONFIG` |
+| `SERVICE_HOMEASSISTANT_RESTART` | `HomeAssistantService.RESTART` |
+| `SERVICE_HOMEASSISTANT_STOP` | `HomeAssistantService.STOP` |
+| `SERVICE_RELOAD_ALL` | `HomeAssistantService.RELOAD_ALL` |
+| `SERVICE_RELOAD_CONFIG_ENTRY` | `HomeAssistantService.RELOAD_CONFIG_ENTRY` |
+| `SERVICE_RELOAD_CORE_CONFIG` | `HomeAssistantService.RELOAD_CORE_CONFIG` |
+| `SERVICE_RELOAD_CUSTOM_TEMPLATES` | `HomeAssistantService.RELOAD_CUSTOM_TEMPLATES` |
+| `SERVICE_SET_LOCATION` | `HomeAssistantService.SET_LOCATION` |
+| `SERVICE_UPDATE_ENTITY` | `HomeAssistantService.UPDATE_ENTITY` |
 
 ### humidifier
 
@@ -342,9 +388,13 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `ATTR_HUMIDITY` | `HumidifierEntityStateAttribute.HUMIDITY`, or `HumidifierServiceArgument.HUMIDITY` in action data |
 | `ATTR_MAX_HUMIDITY` | `HumidifierEntityCapabilityAttribute.MAX_HUMIDITY` |
 | `ATTR_MIN_HUMIDITY` | `HumidifierEntityCapabilityAttribute.MIN_HUMIDITY` |
+| `ATTR_MODE` | `HumidifierEntityStateAttribute.MODE`, or `HumidifierServiceArgument.MODE` in action data |
 | `ATTR_TARGET_HUMIDITY_STEP` | `HumidifierEntityCapabilityAttribute.TARGET_HUMIDITY_STEP` |
 | `SERVICE_SET_HUMIDITY` | `HumidifierService.SET_HUMIDITY` |
 | `SERVICE_SET_MODE` | `HumidifierService.SET_MODE` |
+| `SERVICE_TOGGLE` | `HumidifierService.TOGGLE` |
+| `SERVICE_TURN_OFF` | `HumidifierService.TURN_OFF` |
+| `SERVICE_TURN_ON` | `HumidifierService.TURN_ON` |
 
 ### image
 
@@ -353,11 +403,51 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `ATTR_FILENAME` | `ImageServiceArgument.FILENAME` |
 | `SERVICE_SNAPSHOT` | `ImageService.SNAPSHOT` |
 
+### image_processing
+
+| Old constant | Replacement |
+| --- | --- |
+| `ATTR_FACES` | `ImageProcessingEntityStateAttribute.FACES` |
+| `ATTR_TOTAL_FACES` | `ImageProcessingEntityStateAttribute.TOTAL_FACES` |
+| `SERVICE_SCAN` | `ImageProcessingService.SCAN` |
+
 ### input_button
 
 | Old constant | Replacement |
 | --- | --- |
 | `SERVICE_PRESS` | `InputButtonService.PRESS` |
+
+### input_number
+
+| Old constant | Replacement |
+| --- | --- |
+| `ATTR_VALUE` | `InputNumberServiceArgument.VALUE` |
+| `SERVICE_DECREMENT` | `InputNumberService.DECREMENT` |
+| `SERVICE_INCREMENT` | `InputNumberService.INCREMENT` |
+| `SERVICE_RELOAD` | `InputNumberService.RELOAD` |
+| `SERVICE_SET_VALUE` | `InputNumberService.SET_VALUE` |
+
+### input_select
+
+| Old constant | Replacement |
+| --- | --- |
+| `ATTR_OPTION` | `InputSelectServiceArgument.OPTION` |
+| `ATTR_OPTIONS` | `SelectEntityCapabilityAttribute.OPTIONS` of `select`, or `InputSelectServiceArgument.OPTIONS` in action data |
+| `SERVICE_RELOAD` | `InputSelectService.RELOAD` |
+| `SERVICE_SELECT_FIRST` | `InputSelectService.SELECT_FIRST` |
+| `SERVICE_SELECT_LAST` | `InputSelectService.SELECT_LAST` |
+| `SERVICE_SELECT_NEXT` | `InputSelectService.SELECT_NEXT` |
+| `SERVICE_SELECT_OPTION` | `InputSelectService.SELECT_OPTION` |
+| `SERVICE_SELECT_PREVIOUS` | `InputSelectService.SELECT_PREVIOUS` |
+| `SERVICE_SET_OPTIONS` | `InputSelectService.SET_OPTIONS` |
+
+### input_text
+
+| Old constant | Replacement |
+| --- | --- |
+| `ATTR_VALUE` | `InputTextServiceArgument.VALUE` |
+| `SERVICE_RELOAD` | `InputTextService.RELOAD` |
+| `SERVICE_SET_VALUE` | `InputTextService.SET_VALUE` |
 
 ### lawn_mower
 
@@ -393,12 +483,33 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `ATTR_TRANSITION` | `LightServiceArgument.TRANSITION` |
 | `ATTR_WHITE` | `LightServiceArgument.WHITE` |
 | `ATTR_XY_COLOR` | `LightEntityStateAttribute.XY_COLOR`, or `LightServiceArgument.XY_COLOR` in action data |
+| `SERVICE_TOGGLE` | `LightService.TOGGLE` |
+| `SERVICE_TURN_OFF` | `LightService.TURN_OFF` |
+| `SERVICE_TURN_ON` | `LightService.TURN_ON` |
 
 ### lock
 
 | Old constant | Replacement |
 | --- | --- |
 | `ATTR_CHANGED_BY` | `LockEntityStateAttribute.CHANGED_BY` |
+| `ATTR_CODE` | `LockServiceArgument.CODE` |
+| `ATTR_CODE_FORMAT` | `LockEntityStateAttribute.CODE_FORMAT` |
+| `SERVICE_LOCK` | `LockService.LOCK` |
+| `SERVICE_OPEN` | `LockService.OPEN` |
+| `SERVICE_UNLOCK` | `LockService.UNLOCK` |
+
+### logger
+
+| Old constant | Replacement |
+| --- | --- |
+| `SERVICE_SET_LEVEL` | `LoggerService.SET_LEVEL` |
+
+### lovelace
+
+| Old constant | Replacement |
+| --- | --- |
+| `EVENT_LOVELACE_UPDATED` | `EVENT_LOVELACE_UPDATED` of `homeassistant.const` |
+| `SERVICE_RELOAD_RESOURCES` | `LovelaceService.RELOAD_RESOURCES` |
 
 ### media_player
 
@@ -442,11 +553,27 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `SERVICE_BROWSE_MEDIA` | `MediaPlayerService.BROWSE_MEDIA` |
 | `SERVICE_CLEAR_PLAYLIST` | `MediaPlayerService.CLEAR_PLAYLIST` |
 | `SERVICE_JOIN` | `MediaPlayerService.JOIN` |
+| `SERVICE_MEDIA_NEXT_TRACK` | `MediaPlayerService.MEDIA_NEXT_TRACK` |
+| `SERVICE_MEDIA_PAUSE` | `MediaPlayerService.MEDIA_PAUSE` |
+| `SERVICE_MEDIA_PLAY` | `MediaPlayerService.MEDIA_PLAY` |
+| `SERVICE_MEDIA_PLAY_PAUSE` | `MediaPlayerService.MEDIA_PLAY_PAUSE` |
+| `SERVICE_MEDIA_PREVIOUS_TRACK` | `MediaPlayerService.MEDIA_PREVIOUS_TRACK` |
+| `SERVICE_MEDIA_SEEK` | `MediaPlayerService.MEDIA_SEEK` |
+| `SERVICE_MEDIA_STOP` | `MediaPlayerService.MEDIA_STOP` |
 | `SERVICE_PLAY_MEDIA` | `MediaPlayerService.PLAY_MEDIA` |
+| `SERVICE_REPEAT_SET` | `MediaPlayerService.REPEAT_SET` |
 | `SERVICE_SEARCH_MEDIA` | `MediaPlayerService.SEARCH_MEDIA` |
 | `SERVICE_SELECT_SOUND_MODE` | `MediaPlayerService.SELECT_SOUND_MODE` |
 | `SERVICE_SELECT_SOURCE` | `MediaPlayerService.SELECT_SOURCE` |
+| `SERVICE_SHUFFLE_SET` | `MediaPlayerService.SHUFFLE_SET` |
+| `SERVICE_TOGGLE` | `MediaPlayerService.TOGGLE` |
+| `SERVICE_TURN_OFF` | `MediaPlayerService.TURN_OFF` |
+| `SERVICE_TURN_ON` | `MediaPlayerService.TURN_ON` |
 | `SERVICE_UNJOIN` | `MediaPlayerService.UNJOIN` |
+| `SERVICE_VOLUME_DOWN` | `MediaPlayerService.VOLUME_DOWN` |
+| `SERVICE_VOLUME_MUTE` | `MediaPlayerService.VOLUME_MUTE` |
+| `SERVICE_VOLUME_SET` | `MediaPlayerService.VOLUME_SET` |
+| `SERVICE_VOLUME_UP` | `MediaPlayerService.VOLUME_UP` |
 
 ### notify
 
@@ -466,9 +593,17 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | --- | --- |
 | `ATTR_MAX` | `NumberEntityCapabilityAttribute.MAX` |
 | `ATTR_MIN` | `NumberEntityCapabilityAttribute.MIN` |
+| `ATTR_MODE` | `NumberEntityCapabilityAttribute.MODE` |
 | `ATTR_STEP` | `NumberEntityCapabilityAttribute.STEP` |
 | `ATTR_VALUE` | `NumberServiceArgument.VALUE` |
 | `SERVICE_SET_VALUE` | `NumberService.SET_VALUE` |
+
+### person
+
+| Old constant | Replacement |
+| --- | --- |
+| `ATTR_USER_ID` | `PersonEntityStateAttribute.USER_ID` |
+| `SERVICE_RELOAD` | `PersonService.RELOAD` |
 
 ### remote
 
@@ -477,6 +612,7 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `ATTR_ACTIVITY` | `RemoteServiceArgument.ACTIVITY` |
 | `ATTR_ACTIVITY_LIST` | `RemoteEntityStateAttribute.ACTIVITY_LIST` |
 | `ATTR_ALTERNATIVE` | `RemoteServiceArgument.ALTERNATIVE` |
+| `ATTR_COMMAND` | `RemoteServiceArgument.COMMAND` |
 | `ATTR_COMMAND_TYPE` | `RemoteServiceArgument.COMMAND_TYPE` |
 | `ATTR_CURRENT_ACTIVITY` | `RemoteEntityStateAttribute.CURRENT_ACTIVITY` |
 | `ATTR_DELAY_SECS` | `RemoteServiceArgument.DELAY_SECS` |
@@ -487,6 +623,9 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `SERVICE_DELETE_COMMAND` | `RemoteService.DELETE_COMMAND` |
 | `SERVICE_LEARN_COMMAND` | `RemoteService.LEARN_COMMAND` |
 | `SERVICE_SEND_COMMAND` | `RemoteService.SEND_COMMAND` |
+| `SERVICE_TOGGLE` | `RemoteService.TOGGLE` |
+| `SERVICE_TURN_OFF` | `RemoteService.TURN_OFF` |
+| `SERVICE_TURN_ON` | `RemoteService.TURN_ON` |
 
 ### scene
 
@@ -495,18 +634,30 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `ATTR_TRANSITION` | `SceneServiceArgument.TRANSITION` |
 | `SERVICE_TURN_ON` | `SceneService.TURN_ON` |
 
+### schedule
+
+| Old constant | Replacement |
+| --- | --- |
+| `ATTR_NEXT_EVENT` | `ScheduleEntityStateAttribute.NEXT_EVENT` |
+
+### script
+
+| Old constant | Replacement |
+| --- | --- |
+| `ATTR_LAST_TRIGGERED` | `ScriptEntityStateAttribute.LAST_TRIGGERED` |
+
 ### select
 
 | Old constant | Replacement |
 | --- | --- |
 | `ATTR_CYCLE` | `SelectServiceArgument.CYCLE` |
+| `ATTR_OPTION` | `SelectServiceArgument.OPTION` |
 | `ATTR_OPTIONS` | `SelectEntityCapabilityAttribute.OPTIONS` |
 | `SERVICE_SELECT_FIRST` | `SelectService.SELECT_FIRST` |
 | `SERVICE_SELECT_LAST` | `SelectService.SELECT_LAST` |
 | `SERVICE_SELECT_NEXT` | `SelectService.SELECT_NEXT` |
+| `SERVICE_SELECT_OPTION` | `SelectService.SELECT_OPTION` |
 | `SERVICE_SELECT_PREVIOUS` | `SelectService.SELECT_PREVIOUS` |
-
-`homeassistant.components.input_select` also re-exports `ATTR_OPTIONS`. That re-export is deprecated too: use `CONF_OPTIONS` for the options of an `input_select` configuration.
 
 ### sensor
 
@@ -524,6 +675,9 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `ATTR_DURATION` | `SirenServiceArgument.DURATION` |
 | `ATTR_TONE` | `SirenServiceArgument.TONE` |
 | `ATTR_VOLUME_LEVEL` | `SirenServiceArgument.VOLUME_LEVEL` |
+| `SERVICE_TOGGLE` | `SirenService.TOGGLE` |
+| `SERVICE_TURN_OFF` | `SirenService.TURN_OFF` |
+| `SERVICE_TURN_ON` | `SirenService.TURN_ON` |
 
 ### switch
 
@@ -539,6 +693,7 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | --- | --- |
 | `ATTR_MAX` | `TextEntityCapabilityAttribute.MAX` |
 | `ATTR_MIN` | `TextEntityCapabilityAttribute.MIN` |
+| `ATTR_MODE` | `TextEntityCapabilityAttribute.MODE` |
 | `ATTR_PATTERN` | `TextEntityCapabilityAttribute.PATTERN` |
 | `ATTR_VALUE` | `TextServiceArgument.VALUE` |
 | `SERVICE_SET_VALUE` | `TextService.SET_VALUE` |
@@ -547,21 +702,31 @@ Each table lists the deprecated constants of one integration, and the enum membe
 
 | Old constant | Replacement |
 | --- | --- |
+| `ATTR_TIME` | `TimeServiceArgument.TIME` |
 | `SERVICE_SET_VALUE` | `TimeService.SET_VALUE` |
+
+### timer
+
+| Old constant | Replacement |
+| --- | --- |
+| `SERVICE_CANCEL` | `TimerService.CANCEL` |
+| `SERVICE_CHANGE` | `TimerService.CHANGE` |
+| `SERVICE_FINISH` | `TimerService.FINISH` |
+| `SERVICE_PAUSE` | `TimerService.PAUSE` |
+| `SERVICE_RELOAD` | `TimerService.RELOAD` |
+| `SERVICE_START` | `TimerService.START` |
 
 ### todo
 
 | Old constant | Replacement |
 | --- | --- |
 | `ATTR_DESCRIPTION` | `TodoServiceArgument.DESCRIPTION` |
-| `ATTR_DUE` | No replacement |
 | `ATTR_DUE_DATE` | `TodoServiceArgument.DUE_DATE` |
 | `ATTR_DUE_DATETIME` | `TodoServiceArgument.DUE_DATETIME` |
 | `ATTR_ITEM` | `TodoServiceArgument.ITEM` |
 | `ATTR_RENAME` | `TodoServiceArgument.RENAME` |
 | `ATTR_STATUS` | `TodoServiceArgument.STATUS` |
-
-`ATTR_DUE` has no replacement: it is the name of the `due` field of `TodoItem`, not an action field. Use `"due"`. The `TodoServices` enum is renamed to `TodoService`, like the action enums of the other platforms, and `TodoServices` is deprecated.
+| `TodoServices` | `TodoService` |
 
 ### tts
 
@@ -597,6 +762,7 @@ Each table lists the deprecated constants of one integration, and the enum membe
 
 | Old constant | Replacement |
 | --- | --- |
+| `ATTR_COMMAND` | `VacuumServiceArgument.COMMAND` |
 | `ATTR_FAN_SPEED` | `VacuumEntityStateAttribute.FAN_SPEED`, or `VacuumServiceArgument.FAN_SPEED` in action data |
 | `ATTR_FAN_SPEED_LIST` | `VacuumEntityCapabilityAttribute.FAN_SPEED_LIST` |
 | `ATTR_PARAMS` | `VacuumServiceArgument.PARAMS` |
@@ -617,6 +783,11 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `ATTR_CURRENT_POSITION` | `ValveEntityStateAttribute.CURRENT_POSITION` |
 | `ATTR_IS_CLOSED` | `ValveEntityStateAttribute.IS_CLOSED` |
 | `ATTR_POSITION` | `ValveServiceArgument.POSITION` |
+| `SERVICE_CLOSE_VALVE` | `ValveService.CLOSE` |
+| `SERVICE_OPEN_VALVE` | `ValveService.OPEN` |
+| `SERVICE_SET_VALVE_POSITION` | `ValveService.SET_POSITION` |
+| `SERVICE_STOP_VALVE` | `ValveService.STOP` |
+| `SERVICE_TOGGLE` | `ValveService.TOGGLE` |
 
 ### water_heater
 
@@ -631,9 +802,12 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `ATTR_TARGET_TEMP_HIGH` | `WaterHeaterStateAttribute.TARGET_TEMP_HIGH` |
 | `ATTR_TARGET_TEMP_LOW` | `WaterHeaterStateAttribute.TARGET_TEMP_LOW` |
 | `ATTR_TARGET_TEMP_STEP` | `WaterHeaterCapabilityAttribute.TARGET_TEMP_STEP` |
+| `ATTR_TEMPERATURE` | `WaterHeaterStateAttribute.TARGET_TEMPERATURE`, or `WaterHeaterServiceArgument.TEMPERATURE` in action data |
 | `SERVICE_SET_AWAY_MODE` | `WaterHeaterService.SET_AWAY_MODE` |
 | `SERVICE_SET_OPERATION_MODE` | `WaterHeaterService.SET_OPERATION_MODE` |
 | `SERVICE_SET_TEMPERATURE` | `WaterHeaterService.SET_TEMPERATURE` |
+| `SERVICE_TURN_OFF` | `WaterHeaterService.TURN_OFF` |
+| `SERVICE_TURN_ON` | `WaterHeaterService.TURN_ON` |
 
 ### weather
 
@@ -657,5 +831,14 @@ Each table lists the deprecated constants of one integration, and the enum membe
 | `ATTR_WEATHER_WIND_SPEED` | `WeatherEntityStateAttribute.WIND_SPEED` |
 | `ATTR_WEATHER_WIND_SPEED_UNIT` | `WeatherEntityCapabilityAttribute.WIND_SPEED_UNIT` |
 | `SERVICE_GET_FORECASTS` | `WeatherService.GET_FORECASTS` |
+| `UNIT_CONVERSIONS` | The converters in `homeassistant.util.unit_conversion`, like `TemperatureConverter.convert` |
 
-`UNIT_CONVERSIONS` is deprecated too: call the converters in `homeassistant.util.unit_conversion` directly, like `TemperatureConverter.convert`. The `ATTR_FORECAST_*` constants are keys of the `Forecast` dictionary, and stay as they are.
+The `ATTR_FORECAST_*` constants are keys of the `Forecast` dictionary, and stay as they are.
+
+### zone
+
+| Old constant | Replacement |
+| --- | --- |
+| `ATTR_PASSIVE` | `ZoneEntityStateAttribute.PASSIVE` |
+| `ATTR_RADIUS` | `ZoneEntityStateAttribute.RADIUS` |
+| `SERVICE_RELOAD` | `ZoneService.RELOAD` |
