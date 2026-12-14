@@ -1,7 +1,7 @@
 ---
 title: "Deprecated platform constants"
 description: "The old ATTR_* and SERVICE_* constants of the entity platforms, and of the core and helper integrations, are deprecated, and will be removed in Home Assistant Core 2028.2. Use the enums instead."
-date: 2026-12-08
+date: 2026-12-15
 authors:
   - epenet
 areas:
