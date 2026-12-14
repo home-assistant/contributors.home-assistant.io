@@ -433,12 +433,6 @@
       "type": "folder"
     },
     {
-      "path": "packages/pylint-home-assistant/",
-      "repository": "home-assistant/core",
-      "branch": "dev",
-      "type": "folder"
-    },
-    {
       "path": "script/",
       "repository": "home-assistant/core",
       "branch": "dev",
@@ -2053,5 +2047,16 @@
       "type": "file"
     }
   ],
-  "missing": []
+  "missing": [
+    {
+      "path": "packages/pylint-home-assistant/",
+      "repositories": [
+        "home-assistant/core"
+      ],
+      "pages": [
+        "src/content/docs/core/development/checks.md:70",
+        "src/content/docs/core/quality-scale/quality-scale-file.md:70"
+      ]
+    }
+  ]
 }
