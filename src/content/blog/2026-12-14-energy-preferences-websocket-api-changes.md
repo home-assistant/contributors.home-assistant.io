@@ -91,6 +91,9 @@ const waterDevices = prefs.devices
   ? prefs.devices.filter((d) => d.resource === "water")
   : (prefs.device_consumption_water ?? []);
 
+const fixedCostResource = (cost) =>
+  cost.resource ?? (cost.type === "grid" ? "electricity" : cost.type);
+
 const waterUnit = energyData.units?.water ?? energyData.waterUnit;
 ```
 
