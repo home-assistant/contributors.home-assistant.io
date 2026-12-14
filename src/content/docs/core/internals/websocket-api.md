@@ -161,7 +161,7 @@ Each `event` message holds a map with up to three keys: `a` for added entities w
 
 ### Subscribe to a trigger
 
-**Admin.** Creates and subscribes to one or more [triggers](/glossary/trigger/), using the same format as in [automations](https://www.home-assistant.io/triggers/). Each time a trigger fires an `event` message containing the trigger variables is sent to the subscriber.
+**Admin.** Creates and subscribes to one or more [triggers](/glossary/trigger/), using the same format as in [automations](https://www.home-assistant.io/triggers/). Each time a trigger fires, an `event` message containing the trigger variables is sent to the subscriber.
 
 ```json
 {
