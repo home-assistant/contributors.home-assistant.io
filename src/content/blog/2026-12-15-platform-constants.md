@@ -102,7 +102,7 @@ payload = {LATEST_VERSION: "1.2.3"}
 
 ## Generic constants of homeassistant.const
 
-The platform enums also replace the generic constants in `homeassistant.const`, like `SERVICE_TURN_ON`, `ATTR_TEMPERATURE`, or `ATTR_CODE`. Their replacement depends on the domain you call. For example, use `LightService.TURN_ON` to call `light.turn_on`, and `ClimateServiceArgument.TEMPERATURE` for the temperature of `climate.set_temperature`.
+The constants in `homeassistant.const`, like `SERVICE_TURN_ON`, `ATTR_TEMPERATURE`, or `ATTR_CODE`, are not deprecated by this change. Their re-exports from the integrations listed below are deprecated. Where the domain and role are known, prefer the matching platform enum: for example, use `LightService.TURN_ON` to call `light.turn_on`, and `ClimateServiceArgument.TEMPERATURE` for the temperature field of `climate.set_temperature`.
 
 ## Deprecated constants by integration
 
