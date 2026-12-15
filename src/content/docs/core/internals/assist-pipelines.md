@@ -104,7 +104,7 @@ While it runs, the pipeline sends `event` messages over the connection, with the
 | `stt-vad-end` | Audio only | `timestamp` when the voice command ended. |
 | `stt-end` | Audio only | `stt_output` with the recognized `text`. |
 | `intent-start` | Always | The `engine` (the agent), the `language`, and `intent_input`, the text. |
-| `intent-progress` | Some agents | `chat_log_delta` with a piece of the response as the agent streams it, or `tts_start_streaming` when text to speech starts before the answer is complete. |
+| `intent-progress` | Some runs | `chat_log_delta` with a piece of the response as the agent streams it, or `tts_start_streaming` when text to speech starts before the answer is complete: for a long streamed answer, or when the pipeline speaks a waiting phrase while a slow agent works. |
 | `intent-end` | Always | `intent_output`, a [conversation response](/core/internals/conversation-api/#the-response), and `processed_locally`. |
 | `tts-start` | Audio only | The `engine`, `language`, `voice`, and `tts_input`, the text to speak. |
 | `tts-end` | Audio only | `tts_output` with the `url`, `token`, `mime_type`, and `media_id` of the audio. |
@@ -131,8 +131,8 @@ Not every run sends all of them:
 
 - A run only sends the events of the stages between its `start_stage` and `end_stage`. A run that starts at `intent` with text goes from `run-start` straight to `intent-start`.
 - `stt-vad-start` and `stt-vad-end` only come when Home Assistant detects the end of the voice command itself, for a speech-to-text provider that needs it.
-- `intent-progress` only comes from agents that stream their response, and can come many times.
-- When the response has no text to speak, the run skips text to speech and goes from `intent-end` to `run-end`, unless it plays the acknowledgement sound instead.
+- `intent-progress` with `chat_log_delta` only comes from agents that stream their response, and can come many times. `intent-progress` with `tts_start_streaming` comes at most once. It also comes when the pipeline has waiting phrases and the agent, streaming or not, has produced no text within a second. The response audio then starts with the phrase, and the answer follows in the same stream.
+- When the response has no text to speak, the run skips text to speech and goes from `intent-end` to `run-end`, unless it plays the acknowledgement sound instead. If text to speech already started with a waiting phrase, the run still sends `tts-start` and `tts-end`.
 - When no wake word is heard before the audio ends, `wake_word-end` comes without a wake word, followed by `run-end`.
 - When a stage fails, the run sends `error`, then `run-end`. No other events follow.
 - When the whole run takes longer than its `timeout`, the order flips: Home Assistant cancels the run, which sends `run-end`, and then sends `error` with the code `timeout`. So don't stop listening at `run-end`, or you miss that error.
