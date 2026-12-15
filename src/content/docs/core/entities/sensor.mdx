@@ -132,6 +132,7 @@ Numeric device classes and their units:
 | `DURATION` | `duration` | μs, ms, s, min, h, d | A length of time. It should only change when the device reports a new value, not because time passes. |
 | `ENERGY` | `energy` | J, kJ, MJ, GJ, mWh, Wh, kWh, MWh, GWh, TWh, cal, kcal, Mcal, Gcal, thm | Energy used or produced, like an electricity meter. Not to be confused with power. |
 | `ENERGY_DISTANCE` | `energy_distance` | kWh/100km, Wh/km, mi/kWh, km/kWh | Energy used per distance, like the consumption of an electric car |
+| `ENERGY_PRICE` | `energy_price` | An ISO 4217 currency code over one of the `ENERGY` units, like EUR/kWh | Price of one unit of energy, like an electricity tariff. Only the energy unit is checked; a minor unit like c/kWh is not accepted, and the unit is not converted. |
 | `ENERGY_STORAGE` | `energy_storage` | Same as `ENERGY` | Energy stored, like the charge in a home battery |
 | `FREQUENCY` | `frequency` | mHz, Hz, kHz, MHz, GHz | Frequency |
 | `GAS` | `gas` | L, m³, ft³, CCF, MCF | Gas volume. Gas measured in kWh is `ENERGY`. |
