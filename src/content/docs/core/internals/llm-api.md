@@ -209,6 +209,31 @@ async def async_setup_entry(
 
 `APIInstance` can also take a `custom_serializer`: a function that turns the schemas of your tools, like selectors, into the JSON schema a model expects.
 
+### A fixed prompt and fixed tools
+
+When the prompt and the tools are the same for every request, you do not need a class of your own. `llm.StaticAPI` takes them as arguments:
+
+```python
+async def async_setup_entry(
+    hass: HomeAssistant, entry: MyConfigEntry
+) -> None:
+    """Set up my integration."""
+    entry.async_on_unload(
+        llm.async_register_api(
+            hass,
+            llm.StaticAPI(
+                hass=hass,
+                id=f"my_integration-{entry.entry_id}",
+                name=entry.title,
+                api_prompt="Use the tools to look up data in my service.",
+                tools=[TimeTool()],
+            ),
+        )
+    )
+```
+
+Every request gets the same prompt and the same tool objects. Write your own subclass of `llm.API` when the prompt or the tools depend on the request, for example on the device the user talks to.
+
 ## Served over MCP
 
 Every registered API is available over the [Model Context Protocol](https://modelcontextprotocol.io) once the user sets up the [MCP Server integration](https://www.home-assistant.io/integrations/mcp_server/). You do not need to do anything for it.
