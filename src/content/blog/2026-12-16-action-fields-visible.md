@@ -1,14 +1,14 @@
 ---
 title: "Show action fields based on other fields"
-description: As of Home Assistant Core 2026.12, fields and sections in services.yaml can show only while other fields of the action have certain values.
-date: 2026-11-05
+description: As of Home Assistant Core 2027.1, fields and sections in services.yaml can show only while other fields of the action have certain values.
+date: 2026-12-16
 authors:
   - Paul Bottein
 areas:
   - core
 ---
 
-As of Home Assistant Core 2026.12, fields and sections in `services.yaml` take the same `visible` condition as [config flows, options flows, and blueprints](/blog/2026/10/21/form-fields-visible). A field then only shows in the action editor while other fields of the action have certain values.
+As of Home Assistant Core 2027.1, fields and sections in `services.yaml` take the same `visible` condition as [config flows, options flows, and blueprints](/blog/2026/10/21/form-fields-visible). A field then only shows in the action editor while other fields of the action have certain values.
 
 ```yaml
 record:

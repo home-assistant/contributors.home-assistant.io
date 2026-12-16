@@ -221,6 +221,7 @@ Here, **Duration** only shows while **Mode** is set to `clip`.
 
 - `visible` takes one condition, a list of conditions that all have to match, or a plain `true` or `false`.
 - A field without a value is evaluated with its default.
+- A condition on a field that holds a template is skipped, because the value is only known when the action runs.
 - On a section, `visible` hides the whole section.
 - Hassfest checks that a condition refers to another field of the same action. It also refuses a section that depends on its own fields, and fields that depend on each other in a loop.
 
