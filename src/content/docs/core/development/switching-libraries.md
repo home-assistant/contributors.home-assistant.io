@@ -137,6 +137,8 @@ These pull requests show how it goes in practice:
 - [Migrate iAlarm to the async pyasyncialarm library](https://github.com/home-assistant/core/pull/185953): the maintainer of the old library agreed to the switch and reviewed it. A release with trusted publishing was required before it could go in.
 - [Migrate ProxmoxVE to aioproxmox](https://github.com/home-assistant/core/pull/185994): the integration owners asked the current library to move to async, followed up with an alternative library, and only then built a new library, with a co-maintainer. The description lists every contact, and the pull request targeted the start of a beta cycle.
 
+The asuswrt and iAlarm pull requests added the new integration owner in the switch itself. Today, do that first, in a pull request of its own.
+
 ## Related
 
 - [Submitting a pull request: dependency updates](/core/development/submitting/#dependency-updates)
