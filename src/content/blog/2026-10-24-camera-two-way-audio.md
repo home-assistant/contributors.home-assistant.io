@@ -47,7 +47,7 @@ Set `_attr_camera_entity_capabilities` again when the device reports a change, l
 
 ## How the audio reaches the camera
 
-If your camera has a `stream_source` and a WebRTC provider like go2rtc handles the stream, the provider sends the audio to the camera, and you have nothing else to build.
+If your camera has a `stream_source`, which supports sending back audio (for example, backchannel) and the user uses a WebRTC provider (for example,. go2rtc, enabled by default), the provider sends the audio to the camera, and you have nothing else to build.
 
 If your camera implements native WebRTC, follow the WebRTC specification for the direction of the audio track in your answer: answer `sendrecv` with `sendrecv`, `recvonly` with `sendonly`, and `sendonly` with `recvonly`.
 Make sure the camera plays the audio it receives.
