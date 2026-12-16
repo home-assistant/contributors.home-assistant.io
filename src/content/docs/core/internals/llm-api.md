@@ -52,7 +52,7 @@ schema = probatio.Schema(
 )
 ```
 
-When the user picks several APIs, Home Assistant merges them into one for the model.
+When the user picks several APIs, Home Assistant merges them into one for the model. If two of those APIs have a tool with the same name, the model sees each of them as `<api_id>__<tool_name>`, so it can tell them apart. All other tools keep their name.
 
 ## Contribute tools
 
@@ -99,7 +99,7 @@ from .const import DOMAIN
 class TimeTool(llm.Tool):
     """Tell the time."""
 
-    name = "GetTime"
+    name = "get_time"
     title = "Get the time"
     description = "Returns the current time."
     integration = DOMAIN
@@ -223,14 +223,18 @@ async def async_setup_entry(
             hass,
             llm.StaticAPI(
                 hass=hass,
-                id=f"my_integration-{entry.entry_id}",
-                name=entry.title,
-                api_prompt="Use the tools to look up data in my service.",
+                id="my_integration",
+                name="My integration",
+                api_prompt="Use my_integration__get_time to tell the time.",
                 tools=[TimeTool()],
             ),
         )
     )
 ```
+
+`StaticAPI` puts the ID of the API in front of the name of every tool, with two underscores in between. The model sees the `get_time` tool from above as `my_integration__get_time`. Your tool is still called with its own name. A tool whose name already starts with that prefix keeps its name. The prefix uses the slugified ID, so a dash in the ID becomes an underscore.
+
+The model only knows the prefixed names, so use those when the prompt or the description of a tool mentions a tool, like the prompt above does.
 
 Every request gets the same prompt and the same tool objects. Write your own subclass of `llm.API` when the prompt or the tools depend on the request, for example on the device the user talks to.
 
