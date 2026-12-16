@@ -415,7 +415,7 @@ Without parameters, it returns every entity that isn't disabled. To get only som
 
 `entity_categories` maps a number to an [entity category](/core/entities/registry/). Entities refer to their category with that number, in `ec`, instead of repeating the string. JSON keys are always strings, so the numbers arrive as `"0"` and `"1"`.
 
-`entities` holds every entity in the registry that is not disabled. Disabled entities are left out, whoever disabled them. Entities without a registry entry, like entities without a unique ID, are not in the list either. Each entity has these keys. Only `ei`, `pl`, and `lb` are always there. The others are left out when they have no value.
+Without a filter, `entities` holds every entity in the registry that is not disabled. Disabled entities are left out, whoever disabled them. Entities without a registry entry, like entities without a unique ID, are not in the list either. Each entity has these keys. Only `ei`, `pl`, and `lb` are always there. The others are left out when they have no value.
 
 | Key | Type | Meaning |
 | --- | --- | --- |
@@ -546,6 +546,31 @@ The first event has every entry of the two domains. Here the entries are shorten
 Core ends the subscriptions of a connection when it closes, so after a reconnect you subscribe again and get a first event again. By default, `subscribeMessage` of [home-assistant-js-websocket](https://github.com/home-assistant/home-assistant-js-websocket) does that for you. With `entity_ids`, the new first event has every ID you named, and `null` for the ones that are gone, so merging it into what you have gives the current entries. With `domains`, it only has the entities that exist now, so an entity removed while the connection was down isn't mentioned. A client that merges events into a map should start again from an empty map when the connection comes back. The library fires its `ready` event right after it subscribes again and before Core answers, so you can empty the map in a `ready` listener.
 
 To stop, send [`unsubscribe_events`](#unsubscribe) with the `id` of this command as the `subscription`. Versions without this command answer with `unknown_command`.
+
+#### Limit the entities
+
+`config/entity_registry/list_for_display` and `subscribe_entities` take the same optional fields to limit the entities they return. A client that follows a few entities can send the same fields to both commands, to get their states and their registry entries. The two results can differ: an entity without a registry entry has a state, but is not in the display list.
+
+```json
+{
+  "id": 42,
+  "type": "config/entity_registry/list_for_display",
+  "include": {
+    "domains": ["light"],
+    "entities": ["switch.fan"]
+  }
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `entity_ids` | list of strings | Optional. Only these entities. IDs that don't exist are ignored. |
+| `include` | map | Optional. The entities to keep, with any of `domains`, `entities`, and `entity_globs`, each a list of strings. An entity is kept when it matches one of them. |
+| `exclude` | map | Optional. The entities to leave out, with the same three keys as `include`. |
+
+An empty list or an empty map limits nothing, so a command without any of these fields, or with only empty ones, returns every entity. When both `entity_ids` and a filter are given, an entity has to match both. When `include` and `exclude` both match an entity, the rules are the ones of the [`EntityFilter` helper](https://github.com/home-assistant/core/blob/dev/homeassistant/helpers/entityfilter.py): for example, an entity listed under `include` `entities` is kept even when its domain is excluded. When `include` only has `entities`, and `exclude` has `domains` or `entity_globs`, every entity that isn't excluded is kept, not only the ones you include.
+
+`list_for_display` accepts these fields since Home Assistant 2026.12. Older versions reject the command with `invalid_format` when they are present.
 
 ### Expose entities to voice assistants
 
