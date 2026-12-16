@@ -41,14 +41,14 @@ Every new library is one more package the project has to trust, and one more pla
 
 If you do fork a library, keep its license and the credit to the original author, and say clearly in the README where the code comes from.
 
-## What the new library must meet
+## What the new library needs
 
-The new library meets the same requirements as any other library in core, including a source distribution on PyPI that is published from a public CI pipeline. See [build a Python library](/core/integrations/api-library/#requirements) and [dependencies and supply chain](/security/guides/dependencies/). Publish with trusted publishing on PyPI: switches have been held until the new library had a release published that way.
+The new library meets the same requirements as any other library in core, including a source distribution on PyPI that is published from a public CI pipeline. See [build a Python library](/core/integrations/api-library/#requirements) and [dependencies and supply chain](/security/guides/dependencies/). Publish with trusted publishing on PyPI, so every release can be traced back to its source.
 
-A switch is also the moment to get the library right:
+A switch is also the moment to get the library right. Aim for:
 
-- An async library. See the [async dependency](/core/quality-scale/async-dependency/) rule.
-- A library that takes the `aiohttp` session from Home Assistant, if it uses HTTP. See [inject websession](/core/quality-scale/inject-websession/).
+- An async library. Sync libraries work through the executor, but cost a thread for every call. Async is required for the Platinum tier: see the [async dependency](/core/quality-scale/async-dependency/) rule.
+- A library that takes the HTTP session from Home Assistant, aiohttp or HTTPX, if it talks HTTP. See [inject websession](/core/quality-scale/inject-websession/).
 - Type hints. See [strict typing](/core/quality-scale/strict-typing/).
 - More than one person who can release it, on PyPI and in the repository. A library with a single maintainer stalls when that person has no time for it.
 - A history that backs up how mature it is. If the library was split out of another project, say so, and say where its earlier history lives.
@@ -107,8 +107,11 @@ Add this to the **Proposed change** section of the pull request template, below 
 
 #### The new library
 
-- Published on PyPI with trusted publishing: <link to the release>
-- Async, and takes the aiohttp session from Home Assistant: <yes/no>
+- Published on PyPI from a public CI pipeline: <link to the release>
+- Trusted publishing: <yes/no>
+- Async: <yes/no>
+- Takes the HTTP session from Home Assistant: <yes/no, or "not
+  applicable" if it does not talk HTTP>
 - Typed: <yes/no>
 - Maintainers on PyPI and in the repository: <who>
 - For a fork, license kept and original author credited: <link>
