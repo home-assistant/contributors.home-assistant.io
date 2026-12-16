@@ -65,7 +65,8 @@ using one of the following examples.
 {% include docs/paste_yaml_tip.md %}
 ```
 
-Each example starts with an `### Automation:` heading and a sentence on what it solves. Then describe the automation the way the reader builds it in the UI, with the fields they fill in as nested bullets. Use the names the UI shows (see [Name items the way the UI does](#name-items-the-way-the-ui-does)), and make the steps match the YAML: the same entities and values. Put the YAML version in a collapsible section:
+Each example starts with an `### Automation:` heading and a sentence on what it solves. Then describe the automation the way the reader builds it in the UI, with the fields they fill in as nested bullets. Use the names the UI shows (see [Name items the way the UI does](#name-items-the-way-the-ui-does)), and make the steps match the YAML: the same entities and values.
+Put the YAML version in a collapsible section:
 
 ```liquid
 ### Automation: Turn off the status LEDs at night
