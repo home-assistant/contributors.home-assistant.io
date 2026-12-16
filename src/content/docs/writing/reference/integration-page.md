@@ -54,7 +54,7 @@ For a select entity, add an **Options** item that lists the choices.
 
 Put the automation examples in their own section, named after the integration: `## <Integration name> automation examples`, like `## AccuWeather automation examples`. Do not use a plain `## Examples` heading. The section goes after the lists of triggers, conditions, and actions, and before **Data updates**.
 
-Start the section with one sentence on what the examples let the reader do, where to create them, and the tip about pasting YAML into the visual editor:
+Start the section with a short introduction on what the examples let the reader do, where to create them, and the tip about pasting YAML into the visual editor:
 
 ```liquid
 Use the status LEDs of your device to show what happens at home, or turn
