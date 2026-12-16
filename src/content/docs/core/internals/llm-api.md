@@ -52,7 +52,7 @@ schema = probatio.Schema(
 )
 ```
 
-When the user picks several APIs, Home Assistant merges them into one for the model. If two of those APIs have a tool with the same name, Home Assistant puts the slugified ID of its API in front of each of them, like `my-integration__get_time`, so the model can tell them apart. All other tools keep their name.
+When the user picks several APIs, Home Assistant merges them into one for the model. If two of those APIs have a tool with the same name, Home Assistant puts the slugified ID of its API in front of each of them, with two underscores in between, so the model can tell them apart. All other tools keep their name.
 
 ## Contribute tools
 
@@ -223,18 +223,16 @@ async def async_setup_entry(
             hass,
             llm.StaticAPI(
                 hass=hass,
-                id="my_integration",
-                name="My integration",
-                api_prompt="Use my-integration__get_time to tell the time.",
+                id=f"my_integration-{entry.entry_id}",
+                name=entry.title,
+                api_prompt="Use my_integration__get_time to tell the time.",
                 tools=[TimeTool()],
             ),
         )
     )
 ```
 
-An API ID has to be unique, so a fixed ID like this one only works for an integration with a single config entry.
-
-`StaticAPI` puts the slugified ID of the API in front of the name of every tool, with two underscores in between. In the slugified ID, letters are lowercase, and everything that is not a letter or a digit becomes a dash, underscores included. The model sees the `get_time` tool from above as `my-integration__get_time`. Your tool is still called with its own name. A tool whose name already starts with that prefix keeps its name.
+`StaticAPI` puts the domain of your integration in front of the name of every tool, with two underscores in between. It takes the domain from the `integration` attribute of the tool. The model sees the `get_time` tool from above as `my_integration__get_time`, whatever the ID of the API is. Your tool is still called with its own name. A tool whose name already starts with that prefix keeps its name.
 
 The model only knows the prefixed names, so use those when the prompt or the description of a tool mentions a tool, like the prompt above does.
 
