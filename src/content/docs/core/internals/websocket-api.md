@@ -417,7 +417,7 @@ Without parameters, it returns every entity that isn't disabled. To get only som
 
 `entity_categories` maps a number to an [entity category](/core/entities/registry/). Entities refer to their category with that number, in `ec`, instead of repeating the string. JSON keys are always strings, so the numbers arrive as `"0"` and `"1"`.
 
-`entities` holds every entity in the registry that is not disabled. Disabled entities are left out, whoever disabled them. Entities without a registry entry, like entities without a unique ID, are not in the list either. Each entity has these keys. Only `ei`, `pl`, and `lb` are always there. The others are left out when they have no value.
+Without a filter, `entities` holds every entity in the registry that is not disabled. Disabled entities are left out, whoever disabled them. Entities without a registry entry, like entities without a unique ID, are not in the list either. Each entity has these keys. Only `ei`, `pl`, and `lb` are always there. The others are left out when they have no value.
 
 | Key | Type | Meaning |
 | --- | --- | --- |
@@ -439,7 +439,7 @@ For the full registry entries, with all fields, use `config/entity_registry/list
 
 #### Limit the entities
 
-`config/entity_registry/list_for_display` and `subscribe_entities` take the same optional fields to limit the entities they return. A client that follows a few entities can send the same fields to both commands, and gets the states and the registry entries of the same entities.
+`config/entity_registry/list_for_display` and `subscribe_entities` take the same optional fields to limit the entities they return. A client that follows a few entities can send the same fields to both commands, to get their states and their registry entries. The two results can differ: an entity without a registry entry has a state, but is not in the display list.
 
 ```json
 {
@@ -458,7 +458,7 @@ For the full registry entries, with all fields, use `config/entity_registry/list
 | `include` | map | Optional. The entities to keep, with any of `domains`, `entities`, and `entity_globs`, each a list of strings. An entity is kept when it matches one of them. |
 | `exclude` | map | Optional. The entities to leave out, with the same three keys as `include`. |
 
-An empty list or an empty map limits nothing, so a command without any of these fields, or with only empty ones, returns every entity. When both `entity_ids` and a filter are given, an entity has to match both. When `include` and `exclude` both match an entity, the rules are the ones of the [`EntityFilter` helper](https://github.com/home-assistant/core/blob/dev/homeassistant/helpers/entityfilter.py): for example, an entity listed under `include` `entities` is kept even when its domain is excluded.
+An empty list or an empty map limits nothing, so a command without any of these fields, or with only empty ones, returns every entity. When both `entity_ids` and a filter are given, an entity has to match both. When `include` and `exclude` both match an entity, the rules are the ones of the [`EntityFilter` helper](https://github.com/home-assistant/core/blob/dev/homeassistant/helpers/entityfilter.py): for example, an entity listed under `include` `entities` is kept even when its domain is excluded. When `include` only has `entities`, and `exclude` has `domains` or `entity_globs`, every entity that isn't excluded is kept, not only the ones you include.
 
 `list_for_display` accepts these fields since Home Assistant 2026.12. Older versions reject the command with `invalid_format` when they are present.
 
