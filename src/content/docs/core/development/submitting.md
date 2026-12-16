@@ -83,6 +83,8 @@ Update a dependency in a pull request of its own. Only include the code changes 
 
 In the description, link to what changed upstream: the release notes or changelog, or a diff between the old and the new version. Reviewers read the upstream changes before they merge, both to see if the update is safe for a patch release, and to spot anything suspicious. Run `python3 -m script.gen_requirements_all` to update the requirement files, and include them.
 
+Switching to a different library, or to a fork of the current one, takes more than a version bump. See [switch an integration to another library](/core/development/switching-libraries/).
+
 ## Using AI
 
 You can use AI tools to help you write code, as long as you stay the human in the loop. Core follows the [AI policy](/start/ai-policy/): you review and understand everything you submit, you can explain every change, and you answer questions from reviewers yourself. Autonomous agents may not contribute. The pull request template asks you to confirm that you understand the code you submit.
