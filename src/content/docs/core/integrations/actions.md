@@ -222,7 +222,7 @@ Here, **Duration** only shows while **Mode** is set to `clip`.
 - `visible` takes one condition, a list of conditions that all have to match, or a plain `true` or `false`.
 - A field without a value is evaluated with its default.
 - On a section, `visible` hides the whole section.
-- Hassfest checks that a condition refers to another field of the same action, and that a section does not depend on its own fields.
+- Hassfest checks that a condition refers to another field of the same action. It also refuses a section that depends on its own fields, and fields that depend on each other in a loop.
 
 A hidden field is not shown and not required. When a field gets hidden while the action is edited, the UI removes its value from the action data. Opening an existing action keeps its values. This only happens in the UI: actions written in YAML can still pass any field. Your schema in Python still validates every call, so make it accept the data without the hidden field, and reject combinations that make no sense.
 
