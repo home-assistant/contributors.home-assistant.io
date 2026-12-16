@@ -75,4 +75,4 @@ Other fields of an issue, like its `issue_id`, are never redacted, so don't put 
 
 ## Test diagnostics
 
-Test the output with a snapshot, so changes to it show up in review. The test helpers `get_diagnostics_for_config_entry` and `get_diagnostics_for_device` in `tests/components/diagnostics` return what users would download. See [snapshot tests](/core/development/tests/#snapshot-tests).
+Test the output with a snapshot, so changes to it show up in review. The test helpers `get_diagnostics_for_config_entry` and `get_diagnostics_for_device` in `pytest_homeassistant.components.diagnostics` return what users would download. See [snapshot tests](/core/development/tests/#snapshot-tests).
