@@ -46,10 +46,12 @@ The frontend has no public component library for custom cards. Nothing in the fr
 
 ## Design
 
-A custom card looks best when it fits in with the built-in ones. Use the [theme variables](/frontend/architecture/theming/), like `--card-background-color` and `--primary-text-color`, so your card follows the theme and dark mode of the user. The [dashboard](/design/dashboards/) pages of the Design area explain how the built-in cards are designed, and why.
+A custom card looks best when it fits in with the built-in ones. Use the [theme variables](/frontend/architecture/theming/), like `--card-background-color` and `--primary-text-color`, so your card follows the theme and dark mode of the user. The [dashboard](/design/dashboards/) pages of the Design area explain how the built-in cards are designed, and why. Make it work with a keyboard and a screen reader too: see [make it accessible](/frontend/custom-ui/card/#make-it-accessible).
 
 ## Share it
 
-To publish what you built, so others can install it from the Marketplace, see [dashboard cards and plugins](/marketplace/guides/dashboard/). To let people try your card on a web page first, see [live demos](/frontend/custom-ui/demo/).
+Cards, card features, badges, strategies, and view layouts are all published in the Marketplace as a dashboard plugin, and one file can hold several of them. See [dashboard cards and plugins](/marketplace/guides/dashboard/). To let people try your card on a web page first, see [live demos](/frontend/custom-ui/demo/).
+
+Panels are different: the Marketplace has no type for them. See [share a panel](/frontend/custom-ui/panel/#share-a-panel).
 
 Think your card belongs in the frontend itself? The project recommends that you publish a new card in the [Marketplace](/marketplace/) first. You gain experience, and you can iterate faster. Once it has matured and has a user base, reach out to the maintainers, for example in the **#frontend** channel on [Discord](https://www.home-assistant.io/join-chat/), to see whether it should ship built in.

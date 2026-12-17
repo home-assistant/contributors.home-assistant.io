@@ -69,7 +69,7 @@ TO_REDACT = {CONF_API_KEY, CONF_PASSWORD, "serial_number"}
 return {"entry_data": async_redact_data(entry.data, TO_REDACT)}
 ```
 
-Think beyond passwords: tokens, coordinates, addresses, names, email addresses, and serial numbers. See [diagnostics](/core/integrations/diagnostics/) for the full picture, including tests.
+Think beyond passwords: tokens, coordinates, addresses, names, email addresses, and serial numbers. The repair issues of your integration end up in diagnostics too: [redact them](/core/integrations/diagnostics/#redact-repair-issues) with `ISSUE_KEYS_TO_REDACT`. See [diagnostics](/core/integrations/diagnostics/) for the full picture, including tests.
 
 ### Keep secrets out of logs
 

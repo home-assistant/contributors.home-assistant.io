@@ -16,7 +16,7 @@ The Marketplace is also where a new integration or dashboard card starts. Publis
 | What | What it does | Shared through |
 | --- | --- | --- |
 | [Custom integration](/marketplace/guides/integrations/) | Adds support for a device or service, like a built-in integration | The Marketplace |
-| [Dashboard card or plugin](/marketplace/guides/dashboard/) | Adds a card, a card feature, a badge, or another building block to dashboards | The Marketplace |
+| [Dashboard card or plugin](/marketplace/guides/dashboard/) | Adds a card, a card feature, a badge, a dashboard strategy, a view layout, or another building block to dashboards | The Marketplace |
 | [Theme](/marketplace/guides/themes/) | Changes the colors and some sizes of the interface | The Marketplace |
 | [Template macros](/marketplace/guides/templates/) | Reusable Jinja macros that others import into their templates | The Marketplace |
 | [Blueprint](/marketplace/guides/blueprints/) | An automation, script, or template entity with blanks for others to fill in | An import link, and the [Blueprint Exchange](https://community.home-assistant.io/c/blueprints-exchange/53) on the forum |
