@@ -38,3 +38,5 @@ record:
 Unlike config flows and blueprints, this only changes the action editor: actions written in YAML can still pass a hidden field. Keep validating every call in the schema of your action, and reject combinations that make no sense.
 
 Read [show fields only when they apply](/core/integrations/actions/#show-fields-only-when-they-apply) for the available conditions and what hassfest checks.
+
+Fields in `triggers.yaml` and `conditions.yaml` take the same `visible` condition, see [show a field based on another field](/core/integrations/triggers-and-conditions/#show-a-field-based-on-another-field).

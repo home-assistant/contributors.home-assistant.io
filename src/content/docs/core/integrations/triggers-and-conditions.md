@@ -146,6 +146,36 @@ button_pressed:
 
 Top-level keys that start with a `.` are ignored, so you can use them for YAML anchors that several triggers share. A trigger without fields is written as `button_pressed: {}`.
 
+#### Show a field based on another field
+
+A field can have a `visible` condition, so it only shows in the automation editor while other fields of the same trigger have certain values. It takes the same conditions as [action fields](/core/integrations/actions/#based-on-another-field):
+
+```yaml
+button_pressed:
+  fields:
+    press_type:
+      required: true
+      default: short
+      selector:
+        select:
+          options:
+            - short
+            - long
+    duration:
+      required: true
+      visible:
+        field: press_type
+        value: long
+      selector:
+        duration:
+```
+
+Here, **Duration** only shows while **Press type** is set to `long`.
+
+A hidden field is not shown and not required, and the editor removes its value when it gets hidden. This only happens in the editor: automations written in YAML can still pass any field, so the schema of your trigger has to accept the options without the hidden field, and reject combinations that make no sense.
+
+Hassfest checks that a condition refers to another field of the same trigger, and refuses fields that depend on each other in a loop.
+
 ### Text and icons
 
 The name and description of every trigger, and the name of every field, go in `strings.json` under `triggers`. See [translations](/core/integrations/translations/#triggers-and-conditions).
