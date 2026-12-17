@@ -1,6 +1,6 @@
 ---
-title: "Show action fields based on other fields"
-description: As of Home Assistant Core 2027.1, fields and sections in services.yaml can show only while other fields of the action have certain values.
+title: "Show action, trigger, and condition fields based on other fields"
+description: As of Home Assistant Core 2027.1, fields in services.yaml, triggers.yaml, and conditions.yaml can show only while other fields have certain values.
 date: 2026-12-16
 authors:
   - Paul Bottein
