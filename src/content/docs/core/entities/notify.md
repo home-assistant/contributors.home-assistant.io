@@ -31,14 +31,18 @@ Called when an automation or script calls the `notify.send_message` action. Impl
 class MyNotifier(NotifyEntity):
     # Implement one of these methods.
 
-    def send_message(self, message: str, title: str | None = None) -> None:
+    def send_message(
+        self, message: str, title: str | None = None, **kwargs: Any
+    ) -> None:
         """Send a message."""
 
     async def async_send_message(
-        self, message: str, title: str | None = None
+        self, message: str, title: str | None = None, **kwargs: Any
     ) -> None:
         """Send a message."""
 ```
+
+Always accept `**kwargs: Any`. New optional arguments can be added to the platform later, and they are only passed to entities that support the matching feature.
 
 ### Record a notification
 
@@ -53,6 +57,8 @@ The state of a notify entity is the timestamp of the last message sent from Home
 ## Example
 
 ```python
+from typing import Any
+
 from homeassistant.components.notify import (
     NotifyEntity,
     NotifyEntityFeature,
@@ -73,7 +79,7 @@ class ExampleChatNotifier(NotifyEntity):
         self._attr_unique_id = f"{client.account_id}_{channel}"
 
     async def async_send_message(
-        self, message: str, title: str | None = None
+        self, message: str, title: str | None = None, **kwargs: Any
     ) -> None:
         """Send a message to the channel."""
         await self._client.post(self._channel, message, title=title)
