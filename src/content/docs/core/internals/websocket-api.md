@@ -147,7 +147,7 @@ Ends any subscription. `subscription` is the `id` of the command that started it
 
 ### Subscribe to entities
 
-`subscribe_entities` is how the frontend follows states. It sends all states the user may read first, then only the changes, in a compact format. Pass `entity_ids` to limit it.
+`subscribe_entities` is how the frontend follows states. It sends all states the user may read first, then only the changes, in a compact format. Pass `entity_ids` to limit it, or an `include` and `exclude` filter, described under [limit the entities](#limit-the-entities).
 
 ```json
 {
@@ -370,7 +370,7 @@ These commands don't come from `websocket_api` itself, but from integrations tha
 
 ### List entities for display
 
-`config/entity_registry/list_for_display` comes from the `config` integration. It returns the entity registry in a compact format: just what a client needs to show entities, with short keys to keep the message small. Any authenticated user can call it. It takes no parameters.
+`config/entity_registry/list_for_display` comes from the `config` integration. It returns the entity registry in a compact format: just what a client needs to show entities, with short keys to keep the message small. Any authenticated user can call it.
 
 ```json
 {
@@ -378,6 +378,8 @@ These commands don't come from `websocket_api` itself, but from integrations tha
   "type": "config/entity_registry/list_for_display"
 }
 ```
+
+Without parameters, it returns every entity that isn't disabled. To get only some of them, [limit the entities](#limit-the-entities) with the same fields as `subscribe_entities`.
 
 ```json
 {
@@ -394,7 +396,6 @@ These commands don't come from `websocket_api` itself, but from integrations tha
         "lb": [],
         "di": "a1b2c3d4e5f6",
         "np": "area",
-        "hn": true,
         "en": "Ceiling"
       },
       {
@@ -405,7 +406,6 @@ These commands don't come from `websocket_api` itself, but from integrations tha
         "np": "device",
         "tk": "signal",
         "ec": 1,
-        "hn": true,
         "dp": 0
       }
     ]
@@ -415,7 +415,7 @@ These commands don't come from `websocket_api` itself, but from integrations tha
 
 `entity_categories` maps a number to an [entity category](/core/entities/registry/). Entities refer to their category with that number, in `ec`, instead of repeating the string. JSON keys are always strings, so the numbers arrive as `"0"` and `"1"`.
 
-`entities` holds every entity in the registry that is not disabled. Disabled entities are left out, whoever disabled them. Entities without a registry entry, like entities without a unique ID, are not in the list either. Each entity has these keys. Only `ei`, `pl`, and `lb` are always there. The others are left out when they have no value.
+Without a filter, `entities` holds every entity in the registry that is not disabled. Disabled entities are left out, whoever disabled them. Entities without a registry entry, like entities without a unique ID, are not in the list either. Each entity has these keys. Only `ei`, `pl`, and `lb` are always there. The others are left out when they have no value.
 
 | Key | Type | Meaning |
 | --- | --- | --- |
@@ -429,11 +429,123 @@ These commands don't come from `websocket_api` itself, but from integrations tha
 | `tk` | string | The translation key of the entity, used to translate its name and state. |
 | `ec` | number | The entity category, as a key of `entity_categories`. |
 | `hb` | boolean | `true` when the entity is hidden, by the user or by the integration. |
-| `hn` | boolean | `true` when the entity [uses `has_entity_name`](/core/entities/naming/), so its name doesn't include the device name. |
-| `en` | string | The entity name. The name the user set, otherwise the name from the integration. For an integration that doesn't use `has_entity_name`, the name from the integration has the device name stripped from its start, when it starts with it. |
+| `en` | string | The entity name. The name the user set, otherwise the name from the integration. For an integration that doesn't [use `has_entity_name`](/core/entities/naming/), the name from the integration has the device name stripped from its start, when it starts with it. |
 | `dp` | number | Sensors only: the number of decimals to show. The precision the user set, otherwise the precision the integration suggests. |
 
-For the full registry entries, with all fields, use `config/entity_registry/list` (all entries) or `config/entity_registry/get_entries` (the entries for a list of `entity_ids`).
+For more fields, use `config/entity_registry/list` (all entries, disabled ones included) or `config/entity_registry/get_entries` (the entries for a list of `entity_ids`). `get_entries` also sends fields that `list` leaves out: `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`.
+
+#### Limit the entities
+
+`config/entity_registry/list_for_display` and `subscribe_entities` take the same optional fields to limit the entities they return. A client that follows a few entities can send the same fields to both commands, to get their states and their registry entries. The two results can differ: an entity without a registry entry has a state, but is not in the display list.
+
+```json
+{
+  "id": 42,
+  "type": "config/entity_registry/list_for_display",
+  "include": {
+    "domains": ["light"],
+    "entities": ["switch.fan"]
+  }
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `entity_ids` | list of strings | Optional. Only these entities. IDs that don't exist are ignored. |
+| `include` | map | Optional. The entities to keep, with any of `domains`, `entities`, and `entity_globs`, each a list of strings. An entity is kept when it matches one of them. |
+| `exclude` | map | Optional. The entities to leave out, with the same three keys as `include`. |
+
+An empty list or an empty map limits nothing, so a command without any of these fields, or with only empty ones, returns every entity. When both `entity_ids` and a filter are given, an entity has to match both. When `include` and `exclude` both match an entity, the rules are the ones of the [`EntityFilter` helper](https://github.com/home-assistant/core/blob/dev/homeassistant/helpers/entityfilter.py): for example, an entity listed under `include` `entities` is kept even when its domain is excluded. When `include` only has `entities`, and `exclude` has `domains` or `entity_globs`, every entity that isn't excluded is kept, not only the ones you include.
+
+`list_for_display` accepts these fields since Home Assistant 2026.12. Older versions reject the command with `invalid_format` when they are present.
+
+### Subscribe to entity registry entries
+
+`config/entity_registry/subscribe_entries` comes from the `config` integration too. It sends the registry entries of the entities you name, or of every entity in the domains you name, then only the ones that change. Like `get_entries`, any authenticated user can call it.
+
+Send exactly one of these two fields. With neither, or with both, the command fails with `invalid_format`.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `entity_ids` | list of strings | The entities to follow. |
+| `domains` | list of strings | The domains to follow, like `light`. The domain of an entity is the part of its ID before the first dot. |
+
+```json
+{
+  "id": 45,
+  "type": "config/entity_registry/subscribe_entries",
+  "entity_ids": ["light.living_room", "sensor.not_registered"]
+}
+```
+
+The server answers with a `result` that is `null`, then sends `event` messages with the `id` of the command. Each event is a map of entity ID to its entry, or to `null` when the entity isn't in the registry. This is the first event, with the entry shortened:
+
+```json
+{
+  "id": 45,
+  "type": "event",
+  "event": {
+    "light.living_room": {
+      "entity_id": "light.living_room",
+      "platform": "hue",
+      "name": "Ceiling",
+      "area_id": "living_room",
+      "device_id": "a1b2c3d4e5f6",
+      "disabled_by": null
+    },
+    "sensor.not_registered": null
+  }
+}
+```
+
+An entry has the fields of `config/entity_registry/get_entries`: the ones `list` sends, plus `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`. Disabled entries are sent too. Each entry is sent in full, so replace what you have for that ID.
+
+With `entity_ids`:
+
+- The first event holds the entries of the IDs in `entity_ids`, each once, even when you repeat an ID. An ID that isn't in the registry, or isn't a valid entity ID, reads as `null` and doesn't fail the command.
+- Later events only hold the IDs from `entity_ids` that were created, updated, or removed. A removed entry is `null`. A change to any other entity sends nothing.
+- When an entity gets a new ID, the old ID reads as `null` and the new ID has its entry. You only get the IDs you named, so when you named just one of them, you get just that one.
+
+With `domains`:
+
+- The first event holds every entry in those domains, disabled ones included. A domain without entities matches nothing and doesn't fail the command, and an empty list gives a first event of `{}`.
+- Later events only hold the entities in those domains that were created, updated, or removed. A removed entry is `null`. A change to an entity in any other domain sends nothing.
+- When an entity gets a new ID, the old ID reads as `null` and the new ID has its entry. An entity keeps its domain when it gets a new ID, so you get both.
+
+This subscribes to two domains:
+
+```json
+{
+  "id": 46,
+  "type": "config/entity_registry/subscribe_entries",
+  "domains": ["light", "switch"]
+}
+```
+
+The first event has every entry of the two domains. Here the entries are shortened, and `switch.fan` is disabled:
+
+```json
+{
+  "id": 46,
+  "type": "event",
+  "event": {
+    "light.living_room": {
+      "entity_id": "light.living_room",
+      "platform": "hue",
+      "disabled_by": null
+    },
+    "switch.fan": {
+      "entity_id": "switch.fan",
+      "platform": "shelly",
+      "disabled_by": "user"
+    }
+  }
+}
+```
+
+Core ends the subscriptions of a connection when it closes, so after a reconnect you subscribe again and get a first event again. By default, `subscribeMessage` of [home-assistant-js-websocket](https://github.com/home-assistant/home-assistant-js-websocket) does that for you. With `entity_ids`, the new first event has every ID you named, and `null` for the ones that are gone, so merging it into what you have gives the current entries. With `domains`, it only has the entities that exist now, so an entity removed while the connection was down isn't mentioned. A client that merges events into a map should start again from an empty map when the connection comes back. The library fires its `ready` event right after it subscribes again and before Core answers, so you can empty the map in a `ready` listener.
+
+To stop, send [`unsubscribe_events`](#unsubscribe) with the `id` of this command as the `subscription`. Versions without this command answer with `unknown_command`.
 
 ### Expose entities to voice assistants
 
