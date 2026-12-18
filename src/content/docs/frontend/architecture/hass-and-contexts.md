@@ -46,7 +46,7 @@ The contexts are defined in `src/data/context/index.ts`.
 | `narrowViewportContext` | Whether the main view uses the narrow layout | |
 | `reducedMotionContext` | Whether the user prefers reduced motion | |
 
-Some contexts are lazy: they subscribe to Core only when the first component consumes them, and unsubscribe after the last one goes away. These are `statesContext`, `labelsContext`, `fullEntitiesContext`, `configEntriesContext`, `manifestsContext`, `triggerDescriptionsContext`, and `conditionDescriptionsContext`.
+Some contexts are lazy: they subscribe only when the first component consumes them, and unsubscribe after the last one goes away. These are `statesContext`, `labelsContext`, `fullEntitiesContext`, `configEntriesContext`, `manifestsContext`, `triggerDescriptionsContext`, and `conditionDescriptionsContext`.
 
 Older single-value contexts, like `localizeContext`, `themesContext`, and `userContext`, are deprecated. Use the grouped ones.
 
@@ -104,7 +104,7 @@ A reactive controller extends `ContextController` and declares its fields with `
 
 ## Entity states
 
-The states of all entities live in an `EntityStatesHub`, defined in `src/state/entity-states-hub.ts`. It wraps a store from `home-assistant-js-websocket` that holds one `Map` of entity ID to state. The store changes in place when a state changes, and it notifies only the components that follow a changed entity. Nothing copies the states of all entities on a change, so the cost of a state change depends on how many entities changed, not on how many entities your home has.
+The states of all entities live in an `EntityStatesHub`, defined in `src/state/entity-states-hub.ts`. It wraps a store from `home-assistant-js-websocket` that holds one `Map` of entity ID to state. The store changes in place when a state changes, and it notifies only the components that follow a changed entity. Targeted subscriptions do not copy the full states record, so while no `statesContext` consumer or legacy custom element is active, the cost of a state change depends on how many entities changed, not on how many entities your home has.
 
 The hub is provided as `entityStatesHubContext`. It offers `get(entityId)`, the read-only `states` map, `ready`, `subscribe()` for every change, and `subscribeEntities()` for the changes of a list of entities. Components don't consume it directly. They use the decorators from `src/common/decorators/consume-context-entry.ts`:
 
@@ -114,7 +114,7 @@ The hub is provided as `entityStatesHubContext`. It offers `get(entityId)`, the 
 | `@consumeEntityStates` | The states of a list of entity IDs, in one record. Missing entities are left out. |
 | `@consumeStates` | The states of every entity that passes a `filter`, like all entities of one domain. |
 
-A state change runs `filter` only for the entities that changed. While `when` returns `false`, the component does not subscribe at all, for example while a dialog is closed. List the host properties that `filter` or `when` read in `watch`: when one of them changes, all entities are checked again.
+On incremental state changes, `filter` runs only for the entities that changed (initial subscriptions and full store replacements scan all entities). While `when` returns `false`, the component does not subscribe at all, for example while a dialog is closed. List the host properties that `filter` or `when` read in `watch`: when one of them changes, all entities are checked again.
 
 ```ts
 @state()
@@ -135,7 +135,7 @@ A component whose entity IDs depend on other states may take the hub with `Conte
 
 ### The statesContext
 
-`statesContext` gives the states of all entities as one plain record, like `hass.states` did. It is lazy: it subscribes to the hub when the first component consumes it, and stops after the last one goes away. While nobody consumes it, a state change costs nothing for it.
+`statesContext` gives the states of all entities as one plain record, like `hass.states` did. It is lazy: its provider subscribes to the shared `entityStatesColl` when the first component consumes it, and tears down that subscription after an idle grace period once the last consumer leaves. Once torn down, state changes no longer build the record.
 
 A component that consumes it as a state rerenders on every state change in the home. Prefer the decorators above, or the hub itself, in dashboard cards and in any component that is always on the page. Keep `statesContext` for code that needs every state as a record.
 
