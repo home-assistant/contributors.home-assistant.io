@@ -4,19 +4,23 @@ description: How components get their data. The hass object that holds everythin
 order: 2
 ---
 
-The frontend keeps the state of Home Assistant in one object, `hass`. It holds the states of all entities, the registries, the configuration, the user, the translations, and the functions to call Core. Whenever something changes, the frontend makes a new `hass` object with new versions of only the parts that changed.
+The frontend keeps the state of Home Assistant in one object, `hass`. It holds the registries, the configuration, the user, the translations, and the functions to call Core, and it gives access to the states of all entities. Whenever one of those changes, the frontend makes a new `hass` object with new versions of only the parts that changed.
 
 That makes it cheap to check for a change: compare by reference.
 
 ```ts
-const changed = newHass.states !== oldHass.states;
+const changed = newHass.areas !== oldHass.areas;
 ```
 
-## Two ways to get the data
+Entity states are the exception. They change many times a minute, so a state change does not make a new `hass`. The frontend keeps them in one store that changes in place, and a component follows only the entities it shows. See [Entity states](#entity-states).
 
-**The `hass` property.** Panels, cards, and many components get `hass` set as a property, and pass it down to their children. It is simple, and it is the public API for [custom cards and panels](/frontend/custom-ui/). The downside: a new `hass` arrives on every change in the home, so a component that takes `hass` checks or rerenders far more often than it needs to, and it hides what data the component actually depends on.
+## Three ways to get the data
+
+**The `hass` property.** Panels, cards, and many components get `hass` set as a property, and pass it down to their children. It is simple, and it is the public API for [custom cards and panels](/frontend/custom-ui/). The downside: a new `hass` arrives on every change of the registries, the configuration, and the rest of its data, so a component that takes `hass` checks or rerenders more often than it needs to, and it hides what data the component actually depends on.
 
 **Contexts.** The root element provides the same data as a set of [Lit contexts](https://lit.dev/docs/data/context/), split by topic. A component consumes only the contexts it reads, and updates only when those change.
+
+**Entity states.** A component that shows entities follows them through the entity state store, with `@consumeEntityState`, `@consumeEntityStates`, or `@consumeStates`. It updates only when one of its entities changes. This is the main way to read entity states in the frontend.
 
 For new code in the frontend: leaf components consume the narrowest context that covers what they read. Containers that own `hass` and pass it on may keep the property.
 
@@ -26,7 +30,7 @@ The contexts are defined in `src/data/context/index.ts`.
 
 | Context | Contains | Replaces |
 | --- | --- | --- |
-| `statesContext` | The states of all entities | `hass.states` |
+| `statesContext` | The states of all entities, as one record. Lazy, and kept for compatibility: see [Entity states](#entity-states) | `hass.states` |
 | `entitiesContext` | The entity registry, for display | `hass.entities` |
 | `devicesContext` | The device registry | `hass.devices` |
 | `areasContext` | The area registry | `hass.areas` |
@@ -42,7 +46,7 @@ The contexts are defined in `src/data/context/index.ts`.
 | `narrowViewportContext` | Whether the main view uses the narrow layout | |
 | `reducedMotionContext` | Whether the user prefers reduced motion | |
 
-Some contexts are lazy: they subscribe to Core only when the first component consumes them, and unsubscribe after the last one goes away. These are `labelsContext`, `fullEntitiesContext`, `configEntriesContext`, `manifestsContext`, `triggerDescriptionsContext`, and `conditionDescriptionsContext`.
+Some contexts are lazy: they subscribe to Core only when the first component consumes them, and unsubscribe after the last one goes away. These are `statesContext`, `labelsContext`, `fullEntitiesContext`, `configEntriesContext`, `manifestsContext`, `triggerDescriptionsContext`, and `conditionDescriptionsContext`.
 
 Older single-value contexts, like `localizeContext`, `themesContext`, and `userContext`, are deprecated. Use the grouped ones.
 
@@ -90,13 +94,64 @@ private _entity?: EntityRegistryDisplayEntry;
 private _localize!: LocalizeFunc;
 ```
 
-`consumeEntityStates` does the same for a list of entity IDs, and keeps the previous record when none of those entities changed.
+`consumeEntityStates` does the same for a list of entity IDs, and keeps the previous record when none of those entities changed. More on both in [Entity states](#entity-states).
 
 The button card in `src/panels/lovelace/cards/hui-button-card.ts` is the reference example of a component that uses contexts instead of `hass`.
 
 ### In a reactive controller
 
 A reactive controller extends `ContextController` and declares its fields with `consumeContext()`, both from `src/common/decorators/consume.ts`. `@state()` and `@transform` don't work on controllers: call `host.requestUpdate()` when the host needs to render. `src/data/service-info-controller.ts` is an example.
+
+## Entity states
+
+The states of all entities live in an `EntityStatesHub`, defined in `src/state/entity-states-hub.ts`. It wraps a store from `home-assistant-js-websocket` that holds one `Map` of entity ID to state. The store changes in place when a state changes, and it notifies only the components that follow a changed entity. Nothing copies the states of all entities on a change, so the cost of a state change depends on how many entities changed, not on how many entities your home has.
+
+The hub is provided as `entityStatesHubContext`. It offers `get(entityId)`, the read-only `states` map, `ready`, `subscribe()` for every change, and `subscribeEntities()` for the changes of a list of entities. Components don't consume it directly. They use the decorators from `src/common/decorators/consume-context-entry.ts`:
+
+| Decorator | Gives the component |
+| --- | --- |
+| `@consumeEntityState` | The state of one entity ID held on the component. |
+| `@consumeEntityStates` | The states of a list of entity IDs, in one record. Missing entities are left out. |
+| `@consumeStates` | The states of every entity that passes a `filter`, like all entities of one domain. |
+
+A state change runs `filter` only for the entities that changed. While `when` returns `false`, the component does not subscribe at all, for example while a dialog is closed. List the host properties that `filter` or `when` read in `watch`: when one of them changes, all entities are checked again.
+
+```ts
+@state()
+@consumeStates({
+  filter: (entityId) => computeDomain(entityId) === "configurator",
+  when: (host: MyDialog) => host._open,
+  watch: ["_open"],
+})
+private _configurators: HassEntityStates = {};
+```
+
+Two things to keep in mind:
+
+- The map of the hub changes in place, so never memoize on its identity. Memoize on the states you read from it.
+- A custom `shouldUpdate` must let changes of the entity ID properties through. Otherwise the component stays subscribed to the previous entity.
+
+A component whose entity IDs depend on other states may take the hub with `ContextSubscriptionController` and call `subscribeEntities()` itself. `ha-map` does this to follow the zones its people are in.
+
+### The statesContext
+
+`statesContext` gives the states of all entities as one plain record, like `hass.states` did. It is lazy: it subscribes to the hub when the first component consumes it, and stops after the last one goes away. While nobody consumes it, a state change costs nothing for it.
+
+A component that consumes it as a state rerenders on every state change in the home. Prefer the decorators above, or the hub itself, in dashboard cards and in any component that is always on the page. Keep `statesContext` for code that needs every state as a record.
+
+### hass.states
+
+The `hass` object of the frontend itself does not change when a state changes. Its `states` property is a getter that builds the record when you read it:
+
+- Use it for a single read at a moment you choose: a [strategy](/glossary/strategy/), `getStubConfig`, an action handler, or the console of your browser.
+- It never triggers a render. `newHass.states !== oldHass.states` is no longer a way to detect a change on this object. Follow entities with the decorators instead.
+- Don't copy `hass` with a spread, like `{ ...hass }`. That reads the getter and builds the record. Copy the property descriptors instead, or use `withHassStates(hass, states)` from `src/state/legacy-hass-states.ts`, which sets `states` without reading the getter of the source.
+
+### Custom elements
+
+Custom cards, badges, rows, features, panels, card editors, and legacy custom strategies still expect a new `hass` on every state change. Their host keeps that working: while it holds a custom element, it activates a `LegacyHassStatesController` from `src/state/legacy-hass-states.ts`. The controller subscribes to `statesContext`, and hands the element a new `hass` with a fixed `states` snapshot on every state change. In custom UI, `newHass.states[entityId] !== oldHass.states[entityId]` keeps working, as [the hass object reference](/frontend/reference/hass-object/) shows.
+
+The host passes every `hass` it sets on the element through `apply()` of the controller, so the `states` of each `hass` stay fixed and the element can tell one `hass` from the next.
 
 ## Outside the frontend
 
