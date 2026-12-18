@@ -7,13 +7,18 @@ sidebarLabel: The hass object
 
 The `hass` object holds the state of Home Assistant in the frontend, and the functions to talk to Core. Custom cards, badges, features, views, strategies, and panels all get it. The full type is `HomeAssistant` in [`src/types.ts`](https://github.com/home-assistant/frontend/blob/dev/src/types.ts).
 
-A new `hass` object is made on every change, but parts that did not change keep their identity. Compare with `!==` to see whether something changed:
+In custom cards, badges, rows, features, panels, card editors, and legacy custom strategies, a new `hass` object arrives on every change, including every state change. Parts that did not change keep their identity. Compare with `!==` to see whether something changed:
 
 ```js
 if (newHass.states[entityId] !== oldHass.states[entityId]) {
   // This entity changed
 }
 ```
+
+The `states` of each `hass` you get is a fixed snapshot, so you can compare it with the one from before.
+
+> [!NOTE]
+> This is how the frontend treats custom elements. Inside the frontend, `hass` does not change when a state changes, and `hass.states` is a getter that builds the record when you read it. See [Entity states](/frontend/architecture/hass-and-contexts/#entity-states).
 
 To see what is in a live `hass` object, open it in the developer tools of your browser, as [Run the frontend](/frontend/development/run/#look-at-the-hass-object) shows.
 

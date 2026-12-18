@@ -123,4 +123,6 @@ Every part of the frontend gets its data from one object, `hass`. To see what is
 $0.hass
 ```
 
+`hass.states` is a getter, so `$0.hass.states` builds and shows the current states when you read it. The `hass` object does not change when a state does, so run the command again to see new values.
+
 That is for exploring only. In code, use the data your component gets passed. [The hass object and contexts](/frontend/architecture/hass-and-contexts/) explains how.
