@@ -204,6 +204,111 @@ Give `ConfigEntryNotReady` and `ConfigEntryError` a translated message, so you c
 
 `MIGRATION_ERROR` does not recover by itself. If the user can fix the cause, create a [repair](/core/integrations/repairs/), and call `hass.config_entries.async_retry_migration(entry_id)` from the repair flow once it is fixed.
 
+### Migrations that contact a device or service
+
+Most migrations only reshape data that is already in the entry. Sometimes that is not enough, and the new data has to come from the device or the cloud service, like a serial number that becomes the unique ID. Such a migration can also fail because the device or service cannot be reached, or because it rejects the credentials. Raise `ConfigEntryNotReady` for the first. For the second, create a repair and raise `ConfigEntryError`:
+
+```python
+from homeassistant.exceptions import ConfigEntryError, ConfigEntryNotReady
+from homeassistant.helpers import issue_registry as ir
+
+
+async def async_migrate_entry(
+    hass: HomeAssistant, entry: ExampleConfigEntry
+) -> None:
+    """Migrate an old config entry."""
+    if entry.version == 1:
+        client = ExampleClient(entry.data[CONF_HOST], entry.data[CONF_TOKEN])
+        try:
+            device = await client.get_device()
+        except ExampleConnectionError as err:
+            raise ConfigEntryNotReady(
+                translation_domain=DOMAIN,
+                translation_key="cannot_connect",
+            ) from err
+        except ExampleAuthError as err:
+            ir.async_create_issue(
+                hass,
+                DOMAIN,
+                f"migration_invalid_auth_{entry.entry_id}",
+                config_entry_id=entry.entry_id,
+                data={"entry_id": entry.entry_id},
+                is_fixable=True,
+                severity=ir.IssueSeverity.ERROR,
+                translation_key="migration_invalid_auth",
+            )
+            raise ConfigEntryError(
+                translation_domain=DOMAIN,
+                translation_key="migration_invalid_auth",
+            ) from err
+
+        hass.config_entries.async_update_entry(
+            entry, unique_id=device.serial_number, version=2
+        )
+```
+
+You cannot use [reauthentication](/core/integrations/reauth-reconfigure/#reauthentication) for the rejected credentials. A reauthentication flow expects the migrated data of the entry, so Home Assistant does not start one while a migration is running, or after it failed. Instead, the repair issue needs its own [repair flow](/core/integrations/repairs/#fix-an-issue-with-a-repair-flow) in `repairs.py`, which asks for the new credentials, stores them in the entry, and retries the migration:
+
+```python
+import probatio
+
+from homeassistant.components.repairs import RepairsFlow, RepairsFlowResult
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.const import CONF_TOKEN
+from homeassistant.core import HomeAssistant
+
+
+class MigrationInvalidAuthFlow(RepairsFlow):
+    """Ask for new credentials for a version 1 entry and retry the migration."""
+
+    async def async_step_init(
+        self, user_input: dict[str, str] | None = None
+    ) -> RepairsFlowResult:
+        """Start the fix."""
+        return await self.async_step_credentials()
+
+    async def async_step_credentials(
+        self, user_input: dict[str, str] | None = None
+    ) -> RepairsFlowResult:
+        """Ask for a new token, then retry the migration."""
+        errors: dict[str, str] = {}
+
+        if user_input is not None:
+            entry = self.hass.config_entries.async_get_known_entry(
+                self.data["entry_id"]
+            )
+            self.hass.config_entries.async_update_entry(
+                entry, data={**entry.data, **user_input}
+            )
+            await self.hass.config_entries.async_retry_migration(entry.entry_id)
+
+            if entry.state is not ConfigEntryState.MIGRATION_ERROR:
+                return self.async_create_entry(data={})
+            errors["base"] = "invalid_auth"
+
+        return self.async_show_form(
+            step_id="credentials",
+            data_schema=probatio.Schema({probatio.Required(CONF_TOKEN): str}),
+            errors=errors,
+        )
+
+
+async def async_create_fix_flow(
+    hass: HomeAssistant,
+    issue_id: str,
+    data: dict[str, str | int | float | None] | None,
+) -> RepairsFlow:
+    """Create the flow that fixes an issue."""
+    return MigrationInvalidAuthFlow()
+```
+
+Two things matter here:
+
+- The flow works on the entry before its migration, so it stores the credentials the way version 1 does. A later migration that stores them differently needs its own flow.
+- Check the state of the entry after the retry. `async_retry_migration` does not raise when the migration fails again, and a flow that finishes removes the issue. Finishing anyway would leave the entry in `MIGRATION_ERROR` without a repair.
+
+This repair does not work for [OAuth2](/core/integrations/oauth2/) credentials. The user can only log in at the provider from a config flow, not from a repair flow. If your integration uses OAuth2, avoid a migration that needs a valid token. Where you can, finish the migration without calling the service, and raise `ConfigEntryAuthFailed` from `async_setup_entry`, so reauthentication starts after the migration.
+
 ## Return values in custom integrations
 
 Custom integrations may still return a boolean from `async_setup_entry`, `async_unload_entry`, and `async_migrate_entry`, as they did before, and that is not deprecated. This is what it does:
