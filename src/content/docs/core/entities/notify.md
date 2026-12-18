@@ -42,7 +42,7 @@ class MyNotifier(NotifyEntity):
         """Send a message."""
 ```
 
-Always accept `**kwargs: Any`. New optional arguments can be added to the platform later, and they are only passed to entities that support the matching feature.
+Always accept `**kwargs: Any`, so new optional arguments can be added to the platform later without breaking your entity.
 
 ### Record a notification
 

@@ -19,8 +19,6 @@ async def async_send_message(
 
 This lets us add new optional arguments to the notify entity platform, like media attachments from [architecture discussion #1201](https://github.com/home-assistant/architecture/discussions/1201), without breaking the signature of every integration that implements the platform.
 
-Nothing changes at runtime. The `notify.send_message` action still only passes `message` and `title`, and new arguments will only be passed to entities that opt in to the matching feature.
-
 ## What to do
 
 If your custom integration implements `send_message` or `async_send_message`, add `**kwargs: Any` to the method signature. Without it, mypy reports that the override is incompatible with the base class.
