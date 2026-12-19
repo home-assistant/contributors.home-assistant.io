@@ -65,7 +65,7 @@ The card adapts to its width. As it gets narrower, the current weather gets a sm
 ### Content
 
 - The name defaults to the name of the weather entity, which is often the name of the home. Change it only when you show more than one location.
-- `secondary_info_attribute` sets the value under the temperature, like `humidity` or `wind_speed`. By default, it's the highest and lowest temperature of the day, or the precipitation, or the humidity, whichever the entity has first.
+- `secondary_info_attribute` sets the value under the temperature, like `humidity` or `wind_speed`. By default, it's the highest and lowest temperature of the day, or the precipitation, or the humidity, whichever the entity has first. With a daily forecast that starts with today, the line stays empty by default, because that day already shows the high and low.
 - `round_temperature: true` drops the decimals. Most forecasts aren't precise enough for them anyway.
 
 ## Configuration
