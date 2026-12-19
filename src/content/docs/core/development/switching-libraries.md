@@ -39,7 +39,7 @@ From most to least preferred:
 
 Every new library is one more package the project has to trust, and one more place where fixes for the same device get split. Go further down the list only when the options above it did not work, and explain why in your pull request.
 
-If you do fork a library, keep its license and the credit to the original author, and say clearly in the README where the code comes from.
+If you do fork a library, keep its license and the credit to the original author, and say clearly in the README where the code comes from. Give the fork a name of its own, on PyPI and in the repository, so nobody mixes it up with the original. If you do not plan to contribute your changes back to the original library, detach the fork from it on GitHub, so it stands on its own: see [detaching a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/detaching-a-fork).
 
 ## What the new library needs
 
@@ -115,6 +115,8 @@ Add this to the **Proposed change** section of the pull request template, below 
 - Typed: <yes/no>
 - Maintainers on PyPI and in the repository: <who>
 - For a fork, license kept and original author credited: <link>
+- For a fork, new name, and detached from the original on GitHub:
+  <yes/no, or "contributing back to the original">
 
 #### The change
 
