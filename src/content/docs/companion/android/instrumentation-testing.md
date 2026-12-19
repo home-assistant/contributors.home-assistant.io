@@ -23,9 +23,24 @@ Most of these tests should not depend on a Home Assistant server. Replace the se
 
 ## Where they run
 
-On every pull request, the instrumentation tests of `:app` run on [Emulator.wtf](https://emulator.wtf), against every API level from `androidSdk-min` to `androidSdk-target`. The whole run takes seconds. See [continuous integration](/companion/android/ci/#instrumentation-tests) for how that works with forks.
+On every pull request, the instrumentation tests of `:app` run on [Emulator.wtf](https://emulator.wtf), against every API level from `androidSdk-min` to `androidSdk-target`, on the debug build and on the release build. The whole run takes seconds. See [continuous integration](/companion/android/ci/#instrumentation-tests) for how that works with forks.
 
 The tests of `:wear`, `:automotive`, `:common`, and `:microwakeword` run on the regular Android emulator on GitHub Actions, because Emulator.wtf doesn't offer those targets. That is slower, so they cover fewer API levels.
+
+## On the release build
+
+The release build is shrunk and optimized by R8. Code that is only reached through reflection, serialization, or native code can be removed by mistake, and that only fails at runtime. Running the tests on the release build catches some of it before a release.
+
+The Gradle property `testBuildType` picks the build the tests run against. It is `debug` when you don't set it:
+
+```bash
+./gradlew :app:connectedFullReleaseAndroidTest -PtestBuildType=release
+```
+
+A release build must be signed, so set the signing variables first. See [build a signed release yourself](/companion/android/releases/#build-a-signed-release-yourself).
+
+> [!NOTE]
+> The tested app is close to the one that ships, not identical. The tests call code in the app that the app doesn't use itself, and R8 would remove it. The build therefore generates keep rules for what the tests reference, so you don't write any for a new test. Those rules keep a few hundred classes more than the shipped app has. Only the [end-to-end tests](/companion/android/e2e-testing/) run the exact build that ships.
 
 ## Emulators with an outdated WebView
 
