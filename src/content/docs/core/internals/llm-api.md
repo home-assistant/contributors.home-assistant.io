@@ -99,7 +99,7 @@ from .const import DOMAIN
 class TimeTool(llm.Tool):
     """Tell the time."""
 
-    name = "get_time"
+    name = "my_integration__get_time"
     title = "Get the time"
     description = "Returns the current time."
     integration = DOMAIN
@@ -232,9 +232,7 @@ async def async_setup_entry(
     )
 ```
 
-`StaticAPI` puts the domain of your integration in front of the name of every tool, with two underscores in between. It takes the domain from the `integration` attribute of the tool. The model sees the `get_time` tool from above as `my_integration__get_time`, whatever the ID of the API is. Your tool is still called with its own name. A tool whose name already starts with that prefix keeps its name.
-
-The model only knows the prefixed names, so use those when the prompt or the description of a tool mentions a tool, like the prompt above does.
+The name of every tool you give to `StaticAPI` has to start with the domain of your integration and two underscores, like `my_integration__get_time` above. `StaticAPI` takes the domain from the `integration` attribute of the tool. If a tool has another name, creating the `StaticAPI` raises a `ValueError`.
 
 Every request gets the same prompt and the same tool objects. Write your own subclass of `llm.API` when the prompt or the tools depend on the request, for example on the device the user talks to.
 
