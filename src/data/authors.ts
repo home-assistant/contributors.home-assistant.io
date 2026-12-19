@@ -38,6 +38,7 @@ export const AUTHORS: Record<string, string> = {
   "Pascal Vizeli": "pvizeli",
   "Paul Bottein": "piitaya",
   "Paulus Schoutsen": "balloob",
+  "Petar Petrov": "MindFreeze",
   "Robert Resch": "edenhaus",
   "Sergey Dudanov": "dudanov",
   "Shay Levy": "thecode",
