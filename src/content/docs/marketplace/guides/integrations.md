@@ -30,7 +30,7 @@ The Marketplace installs the first folder it finds under `custom_components/`, t
 A custom integration needs two keys that integrations in core leave out:
 
 - `version`: required. Without a version the loader accepts, the Marketplace refuses the install. Use the same version as the tag of your release.
-- `issue_tracker`: where users report bugs. HACS requires it for the catalog.
+- `issue_tracker`: where users report bugs. The catalog requires it.
 
 `documentation` points to your own documentation, like your README. The [manifest reference](/core/integrations/manifest/#custom-integrations-only) has the details.
 
@@ -46,7 +46,7 @@ Add `categories` to your manifest: one to three [integration categories](/glossa
 }
 ```
 
-Pick them the same way as an integration in core does. [Integration categories](/core/integrations/categories/) has every category, and how to choose. The HACS action checks them: a missing key is a warning, an unknown category fails the check.
+Pick them the same way as an integration in core does. [Integration categories](/core/integrations/categories/) has every category, and how to choose. The Marketplace validation action checks them: a missing key is a warning, an unknown category fails the check.
 
 ## Connectivity
 
@@ -110,7 +110,7 @@ To link to your repository in the Marketplace, so users can install it first, se
 Run two GitHub Actions on every push and pull request:
 
 - [hassfest](https://github.com/home-assistant/actions#hassfest) checks your manifest, translations, and other files of your integration.
-- The [HACS action](https://github.com/hacs/action) with `category: "integration"` checks what the catalog needs. See [validation checks](/marketplace/reference/validation/).
+- The Marketplace validation action, [hacs/action](https://github.com/hacs/action), with `category: "integration"` checks what the catalog needs. See [validation checks](/marketplace/reference/validation/).
 
 Both have to pass to [get into the catalog](/marketplace/guides/catalog/).
 

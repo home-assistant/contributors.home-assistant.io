@@ -18,4 +18,4 @@ term:
 
 For years, users installed HACS as a [custom integration](/glossary/custom-integration/) to find and update community work. Starting with Home Assistant 2026.11, it is built in as the [Marketplace](/glossary/marketplace/), and Home Assistant blocks the old custom integration.
 
-The name lives on in what publishers use: the catalog in the [hacs/default](https://github.com/hacs/default) repository, the `hacs.json` file in every repository, and the [HACS action](https://github.com/hacs/action) that validates a repository. The Marketplace uses all three.
+The name lives on in what publishers use: the catalog in the [hacs/default](https://github.com/hacs/default) repository, the `hacs.json` file in every repository, and the validation action, [hacs/action](https://github.com/hacs/action). They are part of the Marketplace now, and only their names still say HACS. Call them the catalog of the Marketplace and the Marketplace validation action, not HACS.

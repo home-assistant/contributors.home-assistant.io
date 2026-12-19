@@ -9,7 +9,7 @@ The quickest way to share something is a [blueprint](/glossary/blueprint/). You 
 
 This takes about half an hour. You need a GitHub account for step 4. No programming.
 
-Already have a card, a theme, or an integration on GitHub? Skip ahead to the [publishing requirements](/marketplace/reference/repository-structure/) and the [HACS action](/marketplace/reference/validation/). Getting that check green is a fine first step too.
+Already have a card, a theme, or an integration on GitHub? Skip ahead to the [publishing requirements](/marketplace/reference/repository-structure/) and the [Marketplace validation action](/marketplace/reference/validation/). Getting that check green is a fine first step too.
 
 ## 1. Pick an automation
 

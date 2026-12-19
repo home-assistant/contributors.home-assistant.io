@@ -7,7 +7,7 @@ order: 4
 
 A [template](/glossary/template/) file holds Jinja macros: reusable pieces of template that others import into their own templates, in automations, scripts, and template entities. How macros work, and how users import them, is in [custom templates and macros](https://www.home-assistant.io/docs/templating/custom-templates/) on home-assistant.io.
 
-This is the smallest type in the Marketplace: one file. The catalog and the HACS action call it `template`.
+This is the smallest type in the Marketplace: one file. The catalog and the Marketplace validation action call it `template`.
 
 ## The file
 
@@ -55,8 +55,8 @@ A few more rules, because Home Assistant reads every file in `custom_templates` 
 - `zip_release` is not supported for templates: an archive would unpack into the folder all templates share.
 - Two repositories can not install a file with the same name. The Marketplace refuses the second.
 
-HACS requires GitHub releases for templates. Publish a release for every version. See [releases and updates](/marketplace/guides/releases/).
+The catalog asks for GitHub releases for templates. Publish a release for every version. See [releases and updates](/marketplace/guides/releases/).
 
 ## Check it in your repository
 
-Run the [HACS action](https://github.com/hacs/action) with `category: "template"` on every push and pull request. Add a few examples of the macros in use to your README: that is what users read to decide whether they want it.
+Run the [Marketplace validation action](/marketplace/reference/validation/) with `category: "template"` on every push and pull request. Add a few examples of the macros in use to your README: that is what users read to decide whether they want it.
