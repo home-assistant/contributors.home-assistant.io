@@ -114,9 +114,12 @@ Add this to the **Proposed change** section of the pull request template, below 
   applicable" if it does not talk HTTP>
 - Typed: <yes/no>
 - Maintainers on PyPI and in the repository: <who>
-- For a fork, license kept and original author credited: <link>
-- For a fork, new name, and detached from the original on GitHub:
-  <yes/no, or "contributing back to the original">
+- Fork of another library: <no, or link to the original>
+- For a fork: (leave out if not a fork)
+  - License kept and original author credited: <link>
+  - Relation to the original: <"contributing back to the
+    original", or "detached, with its own name on PyPI and in the
+    repository: <name>">
 
 #### The change
 
