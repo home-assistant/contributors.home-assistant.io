@@ -52,7 +52,7 @@ schema = probatio.Schema(
 )
 ```
 
-When the user picks several APIs, Home Assistant merges them into one for the model. If two of those APIs have a tool with the same name, Home Assistant puts the slugified ID of its API in front of each of them, with two underscores in between, so the model can tell them apart. All other tools keep their name.
+When the user picks several APIs, Home Assistant merges them into one for the model. If two of those APIs have different tools with the same name, Home Assistant puts the slugified ID of its API in front of each of them, with two underscores in between, so the model can tell them apart. All other tools keep their name.
 
 ## Contribute tools
 
