@@ -40,6 +40,8 @@ ha network update wlan0 --ipv4-method auto \
   --wifi-auth wpa-psk --wifi-psk "My password"
 ```
 
+For a WPA3-Personal network, use `--wifi-auth sae`.
+
 Run `ha network update --help` for every option.
 
 ## With connection files
