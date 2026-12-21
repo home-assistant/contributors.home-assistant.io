@@ -1,11 +1,11 @@
 {
   "commits": {
-    "core": "ec30cb4124b9dd5a46cc17eb9759059a4cbebb85",
-    "frontend": "d430139ed430f5606a5fd84c161ff9bcae452a76"
+    "core": "3d93b1c98a72cdb264694b88bda7f2dc0d1b9f1f",
+    "frontend": "b789f0c637499fcdf4b32a351b9fd67a78b4d395"
   },
   "totals": {
-    "symbols": 1816,
-    "resolved": 1691
+    "symbols": 1839,
+    "resolved": 1708
   },
   "areas": {
     "apps": {
@@ -25,8 +25,8 @@
     },
     "core": {
       "index": "core",
-      "symbols": 1549,
-      "resolved": 1491
+      "symbols": 1553,
+      "resolved": 1495
     },
     "data": {
       "index": null,
@@ -35,22 +35,22 @@
     },
     "design": {
       "index": "frontend",
-      "symbols": 56,
-      "resolved": 44
+      "symbols": 59,
+      "resolved": 46
     },
     "frontend": {
       "index": "frontend",
-      "symbols": 148,
-      "resolved": 103
+      "symbols": 163,
+      "resolved": 113
     },
     "glossary": {
       "index": "core",
-      "symbols": 11,
-      "resolved": 11
+      "symbols": 12,
+      "resolved": 12
     },
     "marketplace": {
       "index": null,
-      "symbols": 6,
+      "symbols": 8,
       "resolved": 0
     },
     "os": {
@@ -173,6 +173,16 @@
       ]
     },
     {
+      "text": "SubscribeMixin",
+      "index": "frontend",
+      "count": 3,
+      "pages": [
+        "src/content/docs/frontend/architecture/components.md",
+        "src/content/docs/frontend/architecture/data.md",
+        "src/content/docs/frontend/extending/websocket-api.md"
+      ]
+    },
+    {
       "text": "async_register_panel()",
       "index": "frontend",
       "count": 2,
@@ -279,6 +289,14 @@
       "count": 1,
       "pages": [
         "src/content/docs/frontend/custom-ui/card-feature.md"
+      ]
+    },
+    {
+      "text": "apply()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/frontend/architecture/hass-and-contexts.md"
       ]
     },
     {
@@ -682,6 +700,14 @@
       ]
     },
     {
+      "text": "skeletonKey()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/design/patterns/loading.mdx"
+      ]
+    },
+    {
       "text": "start()",
       "index": "core",
       "count": 1,
@@ -695,6 +721,14 @@
       "count": 1,
       "pages": [
         "src/content/docs/core/entities/lawn-mower.mdx"
+      ]
+    },
+    {
+      "text": "subscribe()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/frontend/architecture/hass-and-contexts.md"
       ]
     },
     {

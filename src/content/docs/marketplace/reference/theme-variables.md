@@ -8,7 +8,7 @@ order: 4
 
 A [theme](/glossary/theme/) sets variables of the frontend. This page lists the ones a theme can set, with the default value of each. For how to write a theme, and which variables most themes set, start with [Publish a theme](/marketplace/guides/themes/).
 
-The tables on this page are generated from the frontend source, at [`d430139ed4`](https://github.com/home-assistant/frontend/commit/d430139ed430f5606a5fd84c161ff9bcae452a76) of the `dev` branch. Variables can be renamed or removed in any release, so test your theme with every beta.
+The tables on this page are generated from the frontend source, at [`b789f0c637`](https://github.com/home-assistant/frontend/commit/b789f0c637499fcdf4b32a351b9fd67a78b4d395) of the `dev` branch. Variables can be renamed or removed in any release, so test your theme with every beta.
 
 In a theme file, a variable has no `--` in front, the way this page shows them. In the frontend source, and in CSS, it does: `primary-color` in your theme is `--primary-color` in the code.
 
@@ -53,6 +53,8 @@ From [`src/resources/theme/main.globals.ts`](https://github.com/home-assistant/f
 | Variable | Default |
 | --- | --- |
 | `header-height` | `56px` |
+| `ha-small-viewport-height` | `100vh` |
+| `ha-dynamic-viewport-height` | `100vh` |
 | `ha-dialog-scrim-backdrop-filter` | `brightness(68%)` |
 
 ### Typography
