@@ -25,7 +25,7 @@ These are the conventions of the [frontend repository](https://github.com/home-a
 
 ## Data access
 
-Leaf components consume the narrowest [Lit context](/frontend/architecture/hass-and-contexts/) that covers what they read, instead of taking the whole `hass` object. A component that reads `hass` rerenders on every state change in the home, even when nothing it shows changed. Containers that own `hass` and pass it on may keep it.
+Leaf components consume the narrowest [Lit context](/frontend/architecture/hass-and-contexts/) that covers what they read, instead of taking the whole `hass` object. A component that reads `hass` rerenders when anything in it changes, even when nothing the component shows changed, and it hides what data the component depends on. Entity states are not part of that: `hass` does not change when they do, so follow them with `@consumeEntityState`, `@consumeEntityStates`, or `@consumeStates`. Containers that own `hass` and pass it on may keep it.
 
 Import `consume` from `src/common/decorators/consume`, not from `@lit/context`. ESLint enforces that too.
 

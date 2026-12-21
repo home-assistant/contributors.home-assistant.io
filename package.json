@@ -2,7 +2,7 @@
   "name": "contributors.home-assistant.io",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=22.23.4"
   },
@@ -27,7 +27,7 @@
     "avatars": "node scripts/fetch-author-avatars.ts"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.4.3",
+    "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/mdx": "^8.0.3",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
@@ -39,7 +39,7 @@
     "astro": "^7.3.8",
     "ical.js": "^2.2.1",
     "mermaid": "^12.1.0",
-    "satori": "^0.64.0",
+    "satori": "^0.66.0",
     "satteri": "^0.11.7",
     "satteri-callouts": "^1.0.2",
     "sharp": "^0.35.5",

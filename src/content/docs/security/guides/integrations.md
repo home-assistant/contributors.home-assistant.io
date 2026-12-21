@@ -53,7 +53,7 @@ Certificate checks matter. An advisory from 2025 was about [SSL validation of ou
 
 ### Store credentials in the config entry
 
-Credentials and connection details belong in the `data` of the [config entry](/glossary/config-entry/), not in its `options`. Options are for settings the user changes later, in the [options flow](/glossary/options-flow/).
+Credentials and connection details belong in the `data` of the [config entry](/glossary/config-entry/), not in its `options`. Options are for optional settings, which users change in the [options flow](/glossary/options-flow/).
 
 When credentials stop working, ask the user for new ones with a [reauthentication flow](/glossary/reauthentication/), without setting up the integration again.
 
@@ -69,7 +69,7 @@ TO_REDACT = {CONF_API_KEY, CONF_PASSWORD, "serial_number"}
 return {"entry_data": async_redact_data(entry.data, TO_REDACT)}
 ```
 
-Think beyond passwords: tokens, coordinates, addresses, names, email addresses, and serial numbers. See [diagnostics](/core/integrations/diagnostics/) for the full picture, including tests.
+Think beyond passwords: tokens, coordinates, addresses, names, email addresses, and serial numbers. The repair issues of your integration end up in diagnostics too: [redact them](/core/integrations/diagnostics/#redact-repair-issues) with `ISSUE_KEYS_TO_REDACT`. See [diagnostics](/core/integrations/diagnostics/) for the full picture, including tests.
 
 ### Keep secrets out of logs
 

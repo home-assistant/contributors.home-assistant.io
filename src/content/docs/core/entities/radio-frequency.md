@@ -47,7 +47,7 @@ The base classes set a few things for you:
 | --- | --- | --- |
 | `device_class` | `RadioFrequencyDeviceClass.TRANSMITTER` or `RadioFrequencyDeviceClass.RECEIVER` | Set by the base class. An entity with `_attr_has_entity_name = True` and no name is named after its device class, like **Radio frequency receiver**. |
 | `should_poll` | `False` | Radio frequency entities never poll. |
-| `state` | Final | The time of the last command sent or signal received. See [States](#states). |
+| `state` | Final | The time of the last command sent, or of the last signal a subscriber recognized. See [States](#states). |
 
 Both base classes extend `RestoreEntity`, so the last timestamp survives a restart.
 
@@ -67,7 +67,7 @@ Do not call `async_send_command` on the entity from other code. Consumers go thr
 
 ## Receiver
 
-A receiver implements only the frequency ranges. There is no method to implement for receiving: when your hardware picks up a signal, hand it to the base class with `_handle_received_signal`. The base class sets the state to the time the signal was received and calls every subscriber.
+A receiver implements only the frequency ranges. There is no method to implement for receiving: when your hardware picks up a signal, hand it to the base class with `_handle_received_signal`. The base class calls every subscriber, and only sets the state to the time the signal was received if at least one of them recognized it.
 
 ```python
 class MyRfReceiver(RadioFrequencyReceiverEntity):
@@ -95,12 +95,12 @@ Consumers never hold a reference to a radio frequency entity. They work with an 
 | `async_get_transmitters(hass, frequency, modulation)` | The entity IDs of all transmitters that support the frequency and modulation. An empty list means none of them fit. Raises `HomeAssistantError` when the domain is not loaded or there are no transmitters at all. |
 | `async_get_receivers(hass, frequency, modulation)` | The entity IDs of all receivers that support the frequency and modulation. An empty list means none of them fit. Raises `HomeAssistantError` when the domain is not loaded or there are no receivers at all. |
 | `async_send_command(hass, entity_id_or_uuid, command, context=None)` | Sends a command through a transmitter. Raises `HomeAssistantError` when the domain is not loaded, the transmitter does not exist, or it does not support the frequency or modulation of the command. |
-| `async_subscribe_receiver(hass, entity_id_or_uuid, signal_callback)` | Calls `signal_callback` with a `RadioFrequencyReceivedSignal` for every signal. Returns a callback to unsubscribe. Raises `HomeAssistantError` when the domain is not loaded or the receiver does not exist. |
+| `async_subscribe_receiver(hass, entity_id_or_uuid, signal_callback)` | Calls `signal_callback` with a `RadioFrequencyReceivedSignal` for every signal. The callback returns `True` if it recognized the signal, and `False` otherwise. Returns a callback to unsubscribe. Raises `HomeAssistantError` when the domain is not loaded or the receiver does not exist. |
 
 Most consumers do not need the helpers directly, because two base classes do the bookkeeping for them:
 
 - `RadioFrequencyTransmitterConsumerEntity`: set `_rf_transmitter_entity_id` to the entity ID of the transmitter and call `await self._send_command(command)`. The base class keeps your entity available only while the transmitter is available, and passes on the context of the action.
-- `RadioFrequencyReceiverConsumerEntity`: set `_rf_receiver_entity_id` to the entity ID of the receiver and implement the `_handle_signal(signal)` callback. The base class keeps your entity available only while the receiver is available, and subscribes to the receiver while your entity is available.
+- `RadioFrequencyReceiverConsumerEntity`: set `_rf_receiver_entity_id` to the entity ID of the receiver and implement the `_handle_signal(signal)` callback. Return `True` if the signal is a frame meant for your device, even if it doesn't change the state of your entity, and `False` otherwise, like for a frame from another device or protocol. The base class keeps your entity available only while the receiver is available, and subscribes to the receiver while your entity is available.
 - Both base classes, for an entity that sends and receives: set both entity IDs. The base classes keep your entity available only while the transmitter and the receiver are both available, so it also stops receiving while the transmitter is unavailable.
 
 Mix them in before the entity class of your platform, like `class MySocket(RadioFrequencyTransmitterConsumerEntity, SwitchEntity)`. When you override `_async_rf_availability_changed(available)` to react to availability, call `super()`, so the base classes still update the availability and the subscription.
@@ -118,7 +118,7 @@ For config flows and the frontend, there is also a `radio_frequency/list` WebSoc
 
 ## States
 
-The state of a transmitter is the time the last command was sent. The state of a receiver is the time the last signal was received. Both are ISO 8601 timestamps with milliseconds, like `2026-10-10T08:15:00.123+00:00`, or `unknown` before the first one. The state is final: the base classes manage it.
+The state of a transmitter is the time the last command was sent. The state of a receiver is the time of the last signal that a subscriber recognized. Signals that no subscriber recognizes don't change it. Both are ISO 8601 timestamps with milliseconds, like `2026-10-10T08:15:00.123+00:00`, or `unknown` before the first one. The state is final: the base classes manage it.
 
 ## Example
 

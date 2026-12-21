@@ -20,7 +20,7 @@ Use these sections, in this order. Leave out the ones that do not apply to your 
 6. **Configuration options**: the options the reader can change after setup, in a `configuration_basic` block.
 7. **Supported functionality**: the entities the integration provides, grouped by platform under a heading per platform, like **Sensors** or **Buttons**. For each entity, give a short description, and where it helps, which devices have it and any remarks.
 8. **List of triggers**, **List of conditions**, and **List of actions**: generated from separate files. See [Triggers, conditions, and actions](#triggers-conditions-and-actions).
-9. **Examples**: automation examples that show what the integration is good for. See [Examples](#examples).
+9. **Automation examples**: automations that show what the integration is good for, in a section named `## <Integration name> automation examples`. See [Automation examples](#automation-examples).
 10. **Data updates**: how the integration gets its data. Does it poll, and how often? Does the device push updates?
 11. **Known limitations**: what the integration cannot do, and things that work differently than the reader might expect.
 12. **Troubleshooting**: common problems, with the symptom, what causes it, and how to fix it.
@@ -50,9 +50,23 @@ List each entity with its details as nested bullets:
 
 For a select entity, add an **Options** item that lists the choices.
 
-### Examples
+### Automation examples
 
-Each example starts with a short heading and a sentence on what it solves. Then describe the automation the way the reader builds it in the UI, and put the YAML version in a collapsible section:
+Put the automation examples in their own section, named after the integration: `## <Integration name> automation examples`, like `## AccuWeather automation examples`. Do not use a plain `## Examples` heading. The section goes after the lists of triggers, conditions, and actions, and before **Data updates**.
+
+Start the section with a short introduction on what the examples let the reader do, where to create them, and the tip about pasting YAML into the visual editor:
+
+```liquid
+Use the status LEDs of your device to show what happens at home, or turn
+them off when they are not needed. Create an automation in
+{% my automations title="**Settings** > **Automations & scenes**" %}
+using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+```
+
+Each example starts with an `### Automation:` heading and a sentence on what it solves. Then describe the automation the way the reader builds it in the UI, with the fields they fill in as nested bullets. Use the names the UI shows (see [Name items the way the UI does](#name-items-the-way-the-ui-does)), and make the steps match the YAML: the same entities and values.
+Put the YAML version in a collapsible section:
 
 ```liquid
 ### Automation: Turn off the status LEDs at night
@@ -61,8 +75,11 @@ The status LEDs are bright. Turn them off when the sun goes down.
 
 - **Trigger**: Sun: after sunset
 - **Action**: Turn off light
+  - **Target**: Device LEDs (`light.device_leds`)
 
 {% details "YAML example for turning off the LEDs at night" %}
+
+Replace `light.device_leds` with the entity ID of the LEDs of your device.
 
 {% example %}
 automation: |
@@ -79,11 +96,7 @@ automation: |
 {% enddetails %}
 ```
 
-Add the tip about pasting YAML into the visual editor once, at the top of the examples section:
-
-```liquid
-{% include docs/paste_yaml_tip.md %}
-```
+Give each automation its own example. In the `automation` input, leave out the list dash, the `id`, and default values.
 
 The `example` block accepts one input: `automation`, `script`, `trigger`, `condition`, `action`, or `template`. Write the YAML in it following the [YAML style](/writing/reference/yaml/).
 
@@ -241,7 +254,7 @@ The differences per kind:
 - **Conditions** are added in the **And if** section, with **Add condition**.
 - **Actions** are added in the **Then do** section, with **Add action**. Scripts use actions too, and do not need a trigger.
 - Keep the `targets.md` include if the item supports targets. Keep `behavior.md` if it supports multiple targets with a behavior option. Actions have no `behavior.md`.
-- Under **More examples**, add one or more examples in the format of [Examples](#examples).
+- Under **More examples**, add one or more examples in the format of [Automation examples](#automation-examples).
 
 ### Name items the way the UI does
 
