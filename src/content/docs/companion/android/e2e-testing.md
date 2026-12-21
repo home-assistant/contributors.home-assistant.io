@@ -5,7 +5,7 @@ sidebarLabel: End-to-end tests
 sidebarGroup: Test
 order: 4
 source: https://github.com/home-assistant/android/blob/main/.github/workflows/e2e.yml
-lastVerified: 2026-12-18
+lastVerified: 2026-12-21
 ---
 
 All other tests fake the server. The end-to-end (E2E) tests don't: they run the real app against a real Home Assistant, the way a user does. That catches what nothing else can, like a change in Core or the frontend that breaks onboarding, or a web view problem on one specific Android version.
@@ -35,7 +35,7 @@ It is not part of the pull request checks. It starts an emulator for every suppo
 8. Opens the certificate installer on the emulators, and runs the mTLS flow. This only happens when the plain flow passed.
 9. Decodes the logcat of every emulator with the R8 mapping of the build, so stack traces show source files and lines again.
 10. Uploads the files you need to debug, whatever the result.
-11. Starts the [R8 check](#r8-check), whatever the result.
+11. Starts the [R8 check](#r8-check), whether the run passed or failed. A cancelled run doesn't start it.
 
 The device list starts at API 29, even though the app supports older versions. On older images, the web view renders the frontend, but its content never shows up in what Maestro can see, so every check on it fails. The [instrumentation tests](/companion/android/instrumentation-testing/) on pull requests still cover the full range, down to the minimum API level of the app.
 
@@ -171,6 +171,6 @@ A failing nightly run starts an `e2e-triage` workflow. An AI agent downloads the
 
 The flows only prove the screens they walk through. A missing R8 keep rule can fail somewhere else, in an error the app catches and logs, while the run stays green.
 
-So every run, passed or failed, starts an `e2e-r8-check` workflow. An AI agent searches the logcat files for the runtime errors R8 causes, following the `.agents/skills/ha-android-r8` skill. It only reports an error that comes from the app, and only when `usage.txt` or `resources.txt` shows that R8 removed exactly what the error names.
+So every run that finishes, passed or failed, starts an `e2e-r8-check` workflow. An AI agent searches the logcat files for the runtime errors R8 causes, following the `.agents/skills/ha-android-r8` skill. It only reports an error that comes from the app, and only when `usage.txt` or `resources.txt` shows that R8 removed exactly what the error names.
 
 A finding goes into an `e2e-r8` issue in the Android repository, with the keep rule to add. Without a finding the workflow stays silent, also when it fails itself. A passing run doesn't close that issue: a maintainer does, once the keep rule is in.

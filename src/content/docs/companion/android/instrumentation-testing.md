@@ -40,7 +40,7 @@ The Gradle property `testBuildType` picks the build the tests run against. It is
 A release build must be signed, so set the signing variables first. See [build a signed release yourself](/companion/android/releases/#build-a-signed-release-yourself).
 
 > [!NOTE]
-> The tested app is close to the one that ships, not identical. The tests call code in the app that the app doesn't use itself, and R8 would remove it. The build therefore generates keep rules for what the tests reference, so you don't write any for a new test. Those rules keep a few hundred classes more than the shipped app has. Only the [end-to-end tests](/companion/android/e2e-testing/) run the exact build that ships.
+> The tested app is close to the one that ships, not identical. The tests call code in the app that the app doesn't use itself, and R8 would remove it. The build therefore generates keep rules for what the tests reference, so you don't write any for a new test. Those rules keep a few hundred classes more than the shipped app has. Only the [end-to-end tests](/companion/android/e2e-testing/) run the R8 output that ships.
 
 ## Emulators with an outdated WebView
 

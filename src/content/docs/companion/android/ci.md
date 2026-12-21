@@ -5,7 +5,7 @@ sidebarLabel: Continuous integration
 sidebarGroup: Ship
 order: 2
 source: https://github.com/home-assistant/android/tree/main/.github/workflows
-lastVerified: 2026-10-27
+lastVerified: 2026-12-21
 ---
 
 The Android app uses GitHub Actions for everything: checking pull requests, building releases, and shipping them to the stores with [Fastlane](https://fastlane.tools/). Shared steps live as local actions in `.github/actions`.
@@ -21,7 +21,7 @@ The app uses [calendar versioning](https://calver.org/), like Home Assistant Cor
 | `zizmor.yml` | On every pull request, and Mondays at 05:30 UTC | Scan the workflows and local actions themselves with [zizmor](https://docs.zizmor.sh/) and upload the findings to Code Scanning |
 | `onPush.yml` | On every push to `main` | Build release versions and publish them to the internal track of the Play Store |
 | `weekly.yml` | Sundays at 04:00 UTC | Tag a new version and run `onPush.yml` with the `beta` flag, which creates a GitHub pre-release and promotes the build to the beta track |
-| `e2e.yml` | Daily at 05:00 UTC | Run the [end-to-end tests](/companion/android/e2e-testing/) against a real Home Assistant. When it fails, it starts `e2e-triage`, an agentic workflow that looks into the failure and reports it in an issue. Every run also starts `e2e-r8-check`, an agentic workflow that looks for R8 problems |
+| `e2e.yml` | Daily at 05:00 UTC | Run the [end-to-end tests](/companion/android/e2e-testing/) against a real Home Assistant. When it fails, it starts `e2e-triage`, an agentic workflow that looks into the failure and reports it in an issue. Every run that finishes, passed or failed, also starts `e2e-r8-check`, an agentic workflow that looks for R8 problems |
 | `monthly.yml` | The first day of each month | Create the first version tag of the month, `YYYY.MM.0` |
 | `release.yml` | When a pre-release becomes a release, or manually | Promote the beta to production on the Play Store |
 | `updateScreenshot.yml` | Manually, by a maintainer | Regenerate [screenshot](/companion/android/screenshot-testing/) references |
