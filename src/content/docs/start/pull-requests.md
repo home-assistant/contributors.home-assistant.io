@@ -13,19 +13,19 @@ New to GitHub? Words like fork, branch, commit, and push are explained in [Use G
 
 ### Check that it fits
 
-Most changes don't need permission first. A bug fix, a documentation improvement, or a change that applies an established pattern to a new place can go straight to a pull request. A new option or feature that goes beyond an established pattern is discussed first. So are bigger changes: a new type of entity, a change to how all integrations work, or a new dependency for everyone. That way you don't build something that has to change course. See [how decisions are made](/architecture/decisions/).
+A bug fix or a documentation improvement can go straight to a pull request. Anything else needs a conversation first, one that shows the change is wanted. Following an existing pattern may mean a change needs no design discussion, but someone still has to have asked for it. Opening a pull request doesn't decide that a change goes in: the maintainers do. Bigger changes are discussed first too: a new type of entity, a change to how all integrations work, or a new dependency for everyone. That way you don't build something that has to change course. See [how decisions are made](/architecture/decisions/).
 
 All architecture decisions are recorded in the [architecture repository](https://github.com/home-assistant/architecture). Your change has to follow them.
 
 ### Where your idea goes
 
-Pick the route that fits your change:
+Only bug fixes and documentation improvements skip the conversation. Pick the route that fits your change, and combine them when more than one applies:
 
-- **Straight to a pull request.** A bug fix, a documentation improvement, or an established pattern applied in a new place.
-- **A UX design discussion.** A new option, feature, or interaction in the interface, or a change to a shared component. Start in the [UX design discussions](https://github.com/OpenHomeFoundation/ux-design/discussions). [How we design](/design/how-we-design/) explains how that works.
-- **A feature request.** An idea nobody is building yet, or one that needs to show demand first. Open one in the [feature request discussions](https://github.com/orgs/home-assistant/discussions). [Where we talk](/start/where-we-talk/#feature-requests) has more on writing a good one.
-- **An architecture discussion.** A change to how Core behaves, to its data model, or to authentication. Start in the [architecture discussions](https://github.com/home-assistant/architecture/discussions), and wait for the approved answer before you build. [How architecture decisions are made](/architecture/decisions/) explains the steps.
-- **Wait.** The area is on the roadmap, or is being redesigned. Check [how the roadmap works](/roadmap/how-it-works/) first, and comment on the opportunity before you build something that may clash with the planned work.
+- **Straight to a pull request.** Bug fixes and documentation improvements only.
+- **Show it's wanted.** Anything else needs evidence that people have talked about it and want it. That can be a [feature request](https://github.com/orgs/home-assistant/discussions), which [Where we talk](/start/where-we-talk/#feature-requests) explains how to write well, or a conversation in one of the community channels that [Where we talk](/start/where-we-talk/#by-area) lists. Link it in your pull request.
+- **A UX design discussion.** A new option, feature, or interaction in the interface, or a shared component. This includes an architectural frontend change that is conceived as something visual. Start in the [UX design discussions](https://github.com/OpenHomeFoundation/ux-design/discussions). [How we design](/design/how-we-design/) explains how that works.
+- **An architecture discussion.** Required for a change to how Core behaves, to its data model, to authentication, or to anything else architectural, including a frontend change that needs one. Start in the [architecture discussions](https://github.com/home-assistant/architecture/discussions), and don't build until it's approved. [How architecture decisions are made](/architecture/decisions/) explains the steps.
+- **Wait for an approved task.** Planned work is written as [tasks](/roadmap/how-it-works/#tasks), issues in the repository where the work happens. No task usually means the work isn't ready. If a task isn't approved yet, check that the work is ready before you build, and ask on the task if it's unclear. Don't make the change until it's ready and approved by the people who need to approve it. [How the roadmap works](/roadmap/how-it-works/) explains the steps.
 
 ### Keep it small
 
