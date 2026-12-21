@@ -22,7 +22,7 @@ All architecture decisions are recorded in the [architecture repository](https:/
 Pick the route that fits your change:
 
 - **Straight to a pull request.** A bug fix, a documentation improvement, or an established pattern applied in a new place.
-- **A UX design discussion.** A new option, feature, or interaction, or a change to a shared component. Start in the [UX design discussions](https://github.com/OpenHomeFoundation/ux-design/discussions). [How we design](/design/how-we-design/) explains how that works.
+- **A UX design discussion.** A new option, feature, or interaction in the interface, or a change to a shared component. Start in the [UX design discussions](https://github.com/OpenHomeFoundation/ux-design/discussions). [How we design](/design/how-we-design/) explains how that works.
 - **A feature request.** An idea nobody is building yet, or one that needs to show demand first. Open one in the [feature request discussions](https://github.com/orgs/home-assistant/discussions). [Where we talk](/start/where-we-talk/#feature-requests) has more on writing a good one.
 - **An architecture discussion.** A change to how Core behaves, to its data model, or to authentication. Start in the [architecture discussions](https://github.com/home-assistant/architecture/discussions), and wait for the approved answer before you build. [How architecture decisions are made](/architecture/decisions/) explains the steps.
 - **Wait.** The area is on the roadmap, or is being redesigned. Check [how the roadmap works](/roadmap/how-it-works/) first, and comment on the opportunity before you build something that may clash with the planned work.
