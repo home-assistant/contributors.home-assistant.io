@@ -46,7 +46,7 @@ When your change depends on a pull request in Core, link it in the template. The
 
 ### Pull requests that go quiet
 
-A pull request without any activity for 90 days gets the `stale` label and a comment. If nothing happens in the 7 days after that, it is closed. Any update removes the label again. Maintainers can exempt a pull request with the `no-stale` label. Issues follow the same timing, except those labeled as a feature request or help wanted.
+A pull request without any activity for 60 days gets the `stale` label and a comment. If nothing happens in the 7 days after that, it is closed. Any update removes the label again. Maintainers can exempt a pull request with the `no-stale` label. Issues go stale after 90 days instead, and are closed after the same 7 days, except those labeled as a feature request or help wanted.
 
 ## AI tools
 

@@ -82,6 +82,7 @@ One line per skill. Select a name to read the skill itself.
 | [`ha-frontend-events`](https://github.com/home-assistant/frontend/blob/dev/.agents/skills/ha-frontend-events/SKILL.md) | Typing, dispatching, and declaring events |
 | [`ha-frontend-gallery`](https://github.com/home-assistant/frontend/blob/dev/.agents/skills/ha-frontend-gallery/SKILL.md) | Pages, demos, and content of the gallery |
 | [`ha-frontend-lit`](https://github.com/home-assistant/frontend/blob/dev/.agents/skills/ha-frontend-lit/SKILL.md) | Lit conventions: reactive properties, state, lifecycle, and DOM queries |
+| [`ha-frontend-pull-requests`](https://github.com/home-assistant/frontend/blob/dev/.agents/skills/ha-frontend-pull-requests/SKILL.md) | Where a change goes first: straight to a pull request, a UX design discussion, a feature request, or an architecture discussion |
 | [`ha-frontend-review`](https://github.com/home-assistant/frontend/blob/dev/.agents/skills/ha-frontend-review/SKILL.md) | Reviewing frontend changes, preparing a pull request, and filling in the template |
 | [`ha-frontend-styling`](https://github.com/home-assistant/frontend/blob/dev/.agents/skills/ha-frontend-styling/SKILL.md) | CSS, theming, spacing, responsive layout, RTL, and view transitions |
 | [`ha-frontend-testing`](https://github.com/home-assistant/frontend/blob/dev/.agents/skills/ha-frontend-testing/SKILL.md) | Lint, type checks, Vitest, Playwright, and dev servers |

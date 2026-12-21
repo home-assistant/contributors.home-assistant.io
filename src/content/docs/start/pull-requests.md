@@ -13,9 +13,19 @@ New to GitHub? Words like fork, branch, commit, and push are explained in [Use G
 
 ### Check that it fits
 
-Most changes don't need permission first. A bug fix, a documentation improvement, or a small feature can go straight to a pull request. Bigger changes are different: a new type of entity, a change to how all integrations work, or a new dependency for everyone. Those start as a discussion, so you don't build something that has to change course. See [how decisions are made](/architecture/decisions/).
+Most changes don't need permission first. A bug fix, a documentation improvement, or a change that applies an established pattern to a new place can go straight to a pull request. A new option or feature that goes beyond an established pattern is discussed first. So are bigger changes: a new type of entity, a change to how all integrations work, or a new dependency for everyone. That way you don't build something that has to change course. See [how decisions are made](/architecture/decisions/).
 
 All architecture decisions are recorded in the [architecture repository](https://github.com/home-assistant/architecture). Your change has to follow them.
+
+### Where your idea goes
+
+Pick the route that fits your change:
+
+- **Straight to a pull request.** A bug fix, a documentation improvement, or an established pattern applied in a new place.
+- **A UX design discussion.** A new option, feature, or interaction, or a change to a shared component. Start in the [UX design discussions](https://github.com/OpenHomeFoundation/ux-design/discussions). [How we design](/design/how-we-design/) explains how that works.
+- **A feature request.** An idea nobody is building yet, or one that needs to show demand first. Open one in the [feature request discussions](https://github.com/orgs/home-assistant/discussions). [Where we talk](/start/where-we-talk/#feature-requests) has more on writing a good one.
+- **An architecture discussion.** A change to how Core behaves, to its data model, or to authentication. Start in the [architecture discussions](https://github.com/home-assistant/architecture/discussions), and wait for the approved answer before you build. [How architecture decisions are made](/architecture/decisions/) explains the steps.
+- **Wait.** The area is on the roadmap, or is being redesigned. Check [how the roadmap works](/roadmap/how-it-works/) first, and comment on the opportunity before you build something that may clash with the planned work.
 
 ### Keep it small
 
@@ -85,7 +95,7 @@ The timings differ per repository:
 | Repository | Issue goes stale after | Pull request goes stale after | Closed after the label | Locked after closing |
 | --- | --- | --- | --- | --- |
 | [core](https://github.com/home-assistant/core/blob/dev/.github/workflows/stale.yml) | 90 days | 60 days | 7 days | Issues 30 days, pull requests 1 day |
-| [frontend](https://github.com/home-assistant/frontend/blob/dev/.github/workflows/stale.yaml) | 90 days | 90 days | 7 days | Issues 30 days, pull requests 1 day |
+| [frontend](https://github.com/home-assistant/frontend/blob/dev/.github/workflows/stale.yaml) | 90 days | 60 days | 7 days | Issues 30 days, pull requests 1 day |
 | [home-assistant.io](https://github.com/home-assistant/home-assistant.io/blob/current/.github/workflows/stale.yml) | 60 days | 60 days | 7 days | Issues 30 days, pull requests 1 day |
 | [supervisor](https://github.com/home-assistant/supervisor/blob/main/.github/workflows/stale.yml) | 30 days (bugs only) | 30 days | 7 days | Issues 30 days, pull requests 1 day |
 | [operating-system](https://github.com/home-assistant/operating-system/blob/dev/.github/workflows/stale.yml) | 90 days | 90 days | 7 days | Issues 30 days, pull requests 7 days |
