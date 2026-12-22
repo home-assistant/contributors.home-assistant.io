@@ -16,6 +16,7 @@ This area is for everyone who wants to join in. It explains how the project is o
 ## Guides
 
 - [Report a bug](/start/report-a-bug/): which repository to use, what the bug report forms ask, and what happens after you report.
+- [Show what you mean](/start/show-what-you-mean/): how to show an idea, a problem, or a change, with text, a picture, a video, or a demo.
 - [Pull requests and reviews](/start/pull-requests/): how to open a pull request that is easy to review, and what happens after you open it, in any repository.
 - [Grow as a contributor](/start/grow/): what comes after your first pull request, from reviewing and triaging to owning an integration or taking on a role.
 

@@ -25,6 +25,8 @@ The gallery lives in the `gallery/` folder:
 
 Gallery pages use the real components from `src/`, not copies. When your change alters how a documented component behaves, update its gallery page in the same pull request. Maintainers can add the `needs design preview` label to deploy a preview of the gallery for your pull request.
 
+A pull request from a fork gets no hosted preview, because the workflow has no access to the keys it needs there. Add screenshots or a short video instead, and mention that others can run your branch. When people need to try it in their browser, you can also [host a page yourself](/start/show-what-you-mean/#make-a-demo-or-a-page).
+
 > [!NOTE]
 > The published design guidance lives in the [Design](/design/) area of this site, not in the gallery. It replaces design.home-assistant.io. The [components](/design/components/), [dashboard cards](/design/dashboards/), and [more-info views](/design/more-info/) each have a page there, with usage, specs, accessibility, and live examples. When your change alters how a component looks or behaves, update its page there too, with a pull request to [this site](https://github.com/home-assistant/contributors.home-assistant.io).
 

@@ -69,7 +69,7 @@ What you are unsure about, and want feedback on.
 The board item, related discussions, and issues.
 ```
 
-Lead with the problem. A clear problem keeps the discussion focused, and often makes the solution obvious. Link your discussion to the board item it belongs to, if there is one.
+Lead with the problem. A clear problem keeps the discussion focused, and often makes the solution obvious. [Show what you mean](/start/show-what-you-mean/) helps you choose between a picture, a video, and a prototype. Link your discussion to the board item it belongs to, if there is one.
 
 ## Who decides
 
