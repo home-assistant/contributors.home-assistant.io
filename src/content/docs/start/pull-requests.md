@@ -3,7 +3,6 @@ title: Pull requests and reviews
 description: How to open a pull request that is easy to review, what happens after you open it, and how to help it get merged. For every repository.
 sidebarLabel: Pull requests and reviews
 order: 4
-source: https://github.com/home-assistant/core/tree/dev/.github/workflows
 lastVerified: 2026-12-22
 ---
 
