@@ -19,7 +19,7 @@ Where to start depends on what your change does, not on how much code it takes. 
 | New feature | Something people can see or use that isn't there yet, like an option, a card, or a screen. | [Custom UI](#custom-ui-first) if it can do it, otherwise [talk about it first](#talk-about-it-first) |
 | Backend change | Something behind the frontend has to change too. | [The backend](#when-it-changes-the-backend-too), then the row that fits the frontend part |
 
-Does more than one fit? Split your change up, so that each pull request does one thing. For example, send in the bug fix on its own, and [start a conversation](#talk-about-it-first) about the option you'd like to add.
+Does more than one fit? It's better to split your change up, so that each pull request does one thing. For example, send in the bug fix on its own, and [start a conversation](#talk-about-it-first) about the option you'd like to add.
 
 A reviewer may point you here when your change turns out to be a different kind than you thought. That isn't a no to your idea. It means the next step is somewhere else.
 
@@ -41,7 +41,7 @@ If the fix would break an established pattern, [start with a design discussion](
 
 A small technical change is often merged after a code review, without a conversation first. Think of a URL query parameter, a theme variable, or a hook for custom UI. A hook is a place where the frontend lets custom code join in, like an event that a custom card can send or listen to, or a function it can use. The [card helpers](/frontend/custom-ui/card/#card-helpers) are an example.
 
-Are you building custom UI or an integration, and missing something that only the frontend can give you? Propose just that part. It's also a good first step when a bigger feature isn't moving: the small part can go in now, and the rest can follow once it's settled. Leave the bigger feature out of the pull request, and [talk about it](#talk-about-it-first) in its own place.
+Are you building custom UI or an integration, and missing something that only the frontend can give you? Open a pull request for just that part. It's also a good first step when a bigger feature isn't moving: the small part can go in now, and the rest can follow once it's settled. Leave the bigger feature out of the pull request, and [talk about it](#talk-about-it-first) in its own place.
 
 It's a new feature after all when it does one of these:
 
@@ -64,17 +64,17 @@ Does your feature already have an [approved design](#start-with-a-design-discuss
 
 This goes for anything custom UI can be: a card, card feature, badge, strategy, view layout, or panel. A new option on a built-in card, or a change to a settings page or a more-info view, can't be custom UI, so [talk about it first](#talk-about-it-first).
 
-Maybe an update changed a card or view you use, or you'd like it to work in a very different way. You can build your own version, share it in the Marketplace, and find out if other people prefer it too. Keep in mind that it's yours to maintain, and that the parts of the frontend it relies on [can change in any release](/frontend/custom-ui/#which-tools-to-use).
-
 1. Build it as custom UI. [What you can build](/frontend/custom-ui/#what-you-can-build) links to the page for each kind.
 2. Publish it, so people can use it. [Share it](/frontend/custom-ui/#share-it) explains how.
 3. Once people use it, propose bringing it into the frontend. The next section lists the places for that.
 
+It isn't only for new ideas. Maybe an update changed a card or badge you use, or you'd like it to work in a very different way. You can build your own version, share it in the Marketplace, and find out if other people prefer it too. Keep in mind that it's yours to maintain. The frontend's own components aren't a public library, so they [can change in any release](/frontend/custom-ui/#which-tools-to-use).
+
 ## Talk about it first
 
-For a new feature, the conversation comes before the pull request. By the time you open one, people agree that they want it, and mostly how it should work. What's left is the review: maintainers look at the code, and sometimes a designer looks at how it turned out.
+For a new feature, the conversation comes before the pull request. By the time you open one, people agree that they want it, and they mostly agree on how it should work. What's left is the review: maintainers look at the code, and sometimes a designer looks at how it turned out.
 
-A pull request is for questions about the code, not for working out what to build. Mostly technical people follow pull requests, while [the people we design for](/design/users/) are a much wider group. Pick a place that's open to all of them, and give your idea its own thread:
+A pull request is for questions about the code, not for working out what to build. Mostly technical people follow pull requests, while [the people we design for](/design/users/) are a much wider group. Pick a place where all of them can join in, and give your idea its own thread:
 
 - **A [feature request](/start/where-we-talk/#feature-requests)** shows that people want it. Others can vote and tell you how they would use it, and it stays easy to find. The product team reviews popular requests, and may take your idea further.
 - **A [design discussion](#start-with-a-design-discussion)** is for how it should look and work.
@@ -102,7 +102,7 @@ Before you build it, check that the discussion has settled. That's when there is
 
 Sometimes people need to see your idea working before they can tell whether it's right. That's what a proof of concept is for: a working version that you share in the discussion, not as a pull request. Two kinds work well:
 
-- **A branch in your [fork](/glossary/fork/)** that others can run. Add screenshots or a short video from a real Home Assistant, and say what to try. If you can host a preview, like the [demo](https://demo.home-assistant.io/), link that too.
+- **A branch in your [fork](/glossary/fork/)** that others can run. Add screenshots or a short video from a real Home Assistant, and explain what it does and what to try. If you can host a preview, like the [demo](https://demo.home-assistant.io/), link that too.
 - **Custom UI or an integration in the Marketplace** that people can install and use. A [live demo](/frontend/custom-ui/demo/) lets people try a card on a web page first.
 
 A proof of concept helps the discussion along, but it isn't a go-ahead for a pull request. Expect to change it once the design has settled.
