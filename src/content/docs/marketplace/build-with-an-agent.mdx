@@ -1,6 +1,6 @@
 ---
 title: Build with an agent
-description: Copy a prompt for your coding agent to start building a card, an integration, a theme, or a blueprint for the Marketplace. The rest of this page is what your agent reads.
+description: Copy a prompt for your coding agent to start building a card, an integration, a theme, or a blueprint to share with other Home Assistant users. The rest of this page is what your agent reads.
 order: 3
 ---
 
@@ -11,8 +11,7 @@ Copy the prompt below into your coding agent, and describe your idea after `My i
 <AgentPrompt>
 
 ```text
-Help me build something for Home Assistant that I can share in the
-Home Assistant Marketplace.
+Help me build something for Home Assistant that I can share with others.
 
 Read
 https://contributors.home-assistant.io/marketplace/build-with-an-agent/index.md
@@ -25,11 +24,11 @@ My idea:
 
 ## For the agent
 
-You're helping someone build something for Home Assistant that they can share in the Marketplace. They told you what they want to build, and their idea, in their message. This page tells you where to find what you need. It doesn't tell you how to work: plan, ask questions, and check your work the way you normally do. Build what they asked for: if they want nothing to set up, add no options, and suggest any at the end instead.
+You're helping someone build something for Home Assistant that they can share with others. They told you what they want to build, and their idea, in their message. This page tells you where to find what you need. It doesn't tell you how to work: plan, ask questions, and check your work the way you normally do. Build what they asked for: if they want nothing to set up, add no options, and suggest any at the end instead.
 
 ### Read the docs, not your memory
 
-Home Assistant changes every month, so what you remember is probably out of date. Use these instead:
+Home Assistant changes with every release, so what you remember is probably out of date. Use these instead:
 
 - _These docs._ The index is at [`/llms.txt`](/llms.txt), and the Marketplace pages are listed at [`/marketplace/llms.txt`](/marketplace/llms.txt). Every page has a Markdown version: add `index.md` to its URL. Read each page in full: if your tool only gives you a summary, download the Markdown instead, for example with `curl`.
 - _The Home Assistant source._ It shows how things are done today: the [frontend](https://github.com/home-assistant/frontend) and [Core](https://github.com/home-assistant/core). Read the `dev` branch, which is the newest. Find the part of Home Assistant that is closest to the idea, and follow how it's built.
