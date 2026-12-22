@@ -4,6 +4,7 @@ description: Test the Android app on a real Android runtime, on emulators for ev
 sidebarLabel: Instrumentation tests
 sidebarGroup: Test
 order: 3
+lastVerified: 2026-12-22
 ---
 
 Unit tests run on your JVM. Users run the app on Android, which has [its own runtime](https://source.android.com/docs/core/runtime) and supports only part of the [Java language features and APIs](https://developer.android.com/studio/write/java8-support) on older versions. Instrumentation tests close that gap: they run on an emulator, on the same runtime users have.
@@ -40,7 +41,7 @@ The Gradle property `testBuildType` picks the build the tests run against. It is
 A release build must be signed, so set the signing variables first. See [build a signed release yourself](/companion/android/releases/#build-a-signed-release-yourself).
 
 > [!NOTE]
-> The tested app is close to the one that ships, not identical. The tests call code in the app that the app doesn't use itself, and R8 would remove it. The build therefore generates keep rules for what the tests reference, so you don't write any for a new test. Those rules keep a few hundred classes more than the shipped app has. Only the [end-to-end tests](/companion/android/e2e-testing/) run the R8 output that ships.
+> The tested app is close to the one that ships, not identical. The tests call code in the app that the app doesn't use itself, and R8 would remove it. The build therefore generates keep rules for what the tests reference, so you don't have to add keep rules when you add a test. Those rules keep a few hundred classes more than the shipped app has. Only the [end-to-end tests](/companion/android/e2e-testing/) run the R8 output that ships.
 
 ## Emulators with an outdated WebView
 

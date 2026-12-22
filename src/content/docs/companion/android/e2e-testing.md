@@ -5,12 +5,10 @@ sidebarLabel: End-to-end tests
 sidebarGroup: Test
 order: 4
 source: https://github.com/home-assistant/android/blob/main/.github/workflows/e2e.yml
-lastVerified: 2026-12-21
+lastVerified: 2026-12-22
 ---
 
-All other tests fake the server. The end-to-end (E2E) tests don't: they run the real app against a real Home Assistant, the way a user does. That catches what nothing else can, like a change in Core or the frontend that breaks onboarding, or a WebView problem on one specific Android version.
-
-They also run the release build, the one R8 shrinks and optimizes before it ships. A class or resource that R8 removed by mistake only fails at runtime, and only in that build.
+All other tests fake the server. The end-to-end (E2E) tests don't: they run the real app, the release build that R8 shrinks and optimizes, against a real Home Assistant, the way a user does. That catches what nothing else can, like a change in Core or the frontend that breaks onboarding, a WebView problem on one specific Android version, or a class or resource that R8 removed by mistake.
 
 There are two: one onboards over plain HTTP, the other through a proxy that requires a client certificate, known as mutual TLS (mTLS).
 
@@ -94,7 +92,7 @@ maestro test \
 
 The flow clears the app state first, so it always starts from a fresh onboarding. Use a throwaway instance: every run registers a new device on it.
 
-Android refuses to install a build over one signed with another key. If the release app from a store is on the device, remove it first.
+Android refuses to install a build over one signed with another key. If the app is already on the device from somewhere else, like a store or a build made on another machine, uninstall it first.
 
 ### Run the mTLS flow
 
@@ -163,14 +161,16 @@ Read them in that order, and stop at the first one that explains the failure. Th
 
 Only look upstream once the app and the flow are ruled out. The `dev` image changes every night, so compare with the last run that passed: the two `homeassistant-config.json` files give the Home Assistant versions on both sides of the break. Then look at what landed in [Core](https://github.com/home-assistant/core) or the [frontend](https://github.com/home-assistant/frontend) in between.
 
-## Automated triage
+## After the run
+
+Two more workflows pick up where the run ends. In both, an AI agent reads the artifacts and reports what it finds in an issue.
+
+### Automated triage
 
 A failing nightly run starts an `e2e-triage` workflow. An AI agent downloads the artifacts of the failed run and of the last good one, and follows the procedure in the `.agents/skills/ha-android-e2e-debugging` skill. It only diagnoses: it never changes files or opens pull requests. It reports in a single `e2e-failure` issue in the Android repository, including upstream findings for a maintainer to take to Core or the frontend. The next passing run closes the issue.
 
-## R8 check
+### R8 check
 
 The flows only prove the screens they walk through. A missing R8 keep rule can fail somewhere else, in an error the app catches and logs, while the run stays green.
 
-So every run that finishes, passed or failed, starts an `e2e-r8-check` workflow. An AI agent searches the logcat files for the runtime errors R8 causes, following the `.agents/skills/ha-android-r8` skill. It only reports an error that comes from the app, and only when `usage.txt` or `resources.txt` shows that R8 removed exactly what the error names.
-
-A finding goes into an `e2e-r8` issue in the Android repository, with the keep rule to add. Without a finding the workflow stays silent, also when it fails itself. A passing run doesn't close that issue: a maintainer does, once the keep rule is in.
+So every run that finishes, passed or failed, starts an `e2e-r8-check` workflow. An AI agent searches the logcat files for the runtime errors R8 causes, following the `.agents/skills/ha-android-r8` skill. It only reports an error that comes from the app, and only when `usage.txt` or `resources.txt` shows that R8 removed exactly what the error names. A finding goes into an `e2e-r8` issue in the Android repository, with the keep rule to add. Without a finding the workflow stays silent, also when it fails itself. A passing run doesn't close that issue: a maintainer does, once the keep rule is in.
