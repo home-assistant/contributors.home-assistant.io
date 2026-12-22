@@ -4,7 +4,19 @@ description: What makes a good frontend pull request, what kinds of change there
 order: 0
 ---
 
-You want to change something in the frontend. This page helps you plan it, so your pull request arrives wanted and ready to review. It's advice, not a set of rules. Short on time? Read [the short version](#the-short-version-and-where-to-ask) first. [Pull requests and reviews](/start/pull-requests/) covers what is the same in every repository.
+You want to change something in the frontend. This page helps you plan it, so your pull request arrives wanted and ready to review. It's advice, not a set of rules. [Pull requests and reviews](/start/pull-requests/) covers what is the same in every repository.
+
+## The short version, and where to ask
+
+Most changes need only a few of these steps:
+
+1. **Look around.** Older pull requests, issues, and discussions about the same part of the interface often explain why it works the way it does. That's worth knowing before a big change, and before a small one that could affect something else. An AI tool can do this research for you, and [AI tools](/start/ai-tools/) helps you use one well.
+2. **Find out [what kind of change](#kinds-of-change) it is.** Many kinds can go straight to a pull request.
+3. **See if a new feature is [already planned](#is-it-already-planned).** If it isn't, maybe it can [start as custom UI](#custom-ui-first).
+4. **For a new feature or changed behavior, [talk about it](#talk-about-it-first)** before you build it into the frontend, and [settle the design](#start-with-a-design-discussion). A [proof of concept](#show-it-with-a-proof-of-concept) can help. Include [the backend](#when-it-changes-the-backend-too) if that has to change too.
+5. **Open a [good pull request](#what-makes-a-good-pull-request)** that does one thing and says what it's for.
+
+You don't have to work all of this out by yourself. Questions are welcome, also when you only have half an idea. Someone who knows the background can often save you a lot of time with one answer. [Where we talk](/start/where-we-talk/) and [Where the community lives](/community/reference/channels/) show you where to find them.
 
 ## What makes a good pull request
 
@@ -37,14 +49,14 @@ Where to start depends on what your change does, not on how much code it takes. 
 | Maintenance | The code gets easier to work on, and nothing changes for users. Tests, dependencies, and tooling count too. | [Pull request](#straight-to-a-pull-request) |
 | Existing pattern in a new place | The interface already does this somewhere else, and you add it where it's missing. | [Pull request](#straight-to-a-pull-request) |
 | Small technical change | Something for people who build on the frontend or link to it. Nothing changes for everyone else. | [Small technical changes](#small-technical-changes) |
-| New feature | Something people can see or use that isn't there yet, like an option, a card, or a screen. | [Custom UI](#custom-ui-first) if it can do it, otherwise [talk about it first](#talk-about-it-first) |
+| New feature or changed behavior | Something people can see or use is new, works differently, or goes away, like an option, a card, or a screen. | [Custom UI](#custom-ui-first) if it can do it, otherwise [talk about it first](#talk-about-it-first) |
 | Backend change | Something behind the frontend has to change too. | Where the row for the frontend part says. [The backend part](#when-it-changes-the-backend-too) starts in the same place |
 
 Does more than one fit? It's better to split your change up. For example, send in the bug fix on its own, and [start a conversation](#talk-about-it-first) about the option you'd like to add. Not sure which one fits? [Ask](/start/where-we-talk/) before you build it.
 
 Did a reviewer point you here? That isn't a no to your idea. Your change may be a different kind than you thought, with its next step somewhere else.
 
-The **Type of change** boxes in the pull request template are a different list, and you can only check one of them. An existing pattern in a new place is a **New feature** there, and so is a small technical change. Maintenance is **Code quality improvements to existing code or addition of tests**, or **Dependency upgrade**.
+The **Type of change** boxes in the pull request template are a different list, and you can only check one of them. An existing pattern in a new place is a **New feature** there, and so are a small technical change and changed behavior. If your change breaks something that works today, it's a **Breaking change**. Maintenance is **Code quality improvements to existing code or addition of tests**, or **Dependency upgrade**.
 
 ### Straight to a pull request
 
@@ -73,7 +85,7 @@ It's a new feature after all when it does one of these:
 
 ### Custom UI first
 
-Does your feature already have an [approved design](#start-with-a-design-discussion) or a [task](#is-it-already-planned)? Then you can skip this step. Otherwise, a new feature often does best outside the frontend at first. You gain experience with it, and you can improve it faster.
+Does your feature already have an [approved design](#start-with-a-design-discussion), or a [task that's ready to build](#is-it-already-planned)? Then you can skip this step. Otherwise, a new feature often does best outside the frontend at first. You gain experience with it, and you can improve it faster.
 
 [Build it as custom UI](/frontend/custom-ui/#what-you-can-build), like a card, card feature, badge, strategy, view layout, or panel. Then [share it](/frontend/custom-ui/#share-it), and once people use it, [propose bringing it into the frontend](#talk-about-it-first). A new option on a built-in card, or a change to a settings page or a more-info view, can't be custom UI, so [talk about it first](#talk-about-it-first).
 
@@ -89,7 +101,7 @@ Someone may already be planning the feature you have in mind. Planned work is wr
 
 ## Talk about it first
 
-For a new feature, the conversation comes before the pull request. By the time you open one, people agree that they want it, and they mostly agree on how it should work. What's left is the review: maintainers look at the code, and sometimes a designer looks at how it turned out.
+For a [new feature or changed behavior](#kinds-of-change), the conversation comes before the pull request. By the time you open one, people agree that they want it, and they mostly agree on how it should work. What's left is the review: maintainers look at the code, and sometimes a designer looks at how it turned out.
 
 This saves work too. When several pull requests get stuck on the same open question, one conversation can answer it for all of them.
 
@@ -160,15 +172,3 @@ These were closed within a few days, and each reply says why, or what would help
 - **It worked well as custom UI.** [A card feature that shows the state](https://github.com/home-assistant/frontend/pull/54051) would have shown the state twice on a card. A maintainer liked the custom version that the author already had.
 - **It changed what an entity is.** [Playing recordings from a camera](https://github.com/home-assistant/frontend/pull/54927) needed an approved architecture discussion first.
 - **It was a bug, not an option.** [An option to stop a chart from catching your scroll](https://github.com/home-assistant/frontend/pull/53926) was closed because the scrolling itself should be fixed.
-
-## The short version, and where to ask
-
-Most changes need only a few of these steps:
-
-1. **Look around.** Older pull requests, issues, and discussions about the same part of the interface often explain why it works the way it does. That's worth knowing before a big change, and before a small one that could affect something else. An AI tool can do this research for you, and [AI tools](/start/ai-tools/) helps you use one well.
-2. **Find out [what kind of change](#kinds-of-change) it is.** Many kinds can go straight to a pull request.
-3. **See if a new feature is [already planned](#is-it-already-planned).** If it isn't, maybe it can [start as custom UI](#custom-ui-first).
-4. **[Talk about it](#talk-about-it-first)** before you build it into the frontend, and [settle the design](#start-with-a-design-discussion). A [proof of concept](#show-it-with-a-proof-of-concept) can help. Include [the backend](#when-it-changes-the-backend-too) if that has to change too.
-5. **Open a [good pull request](#what-makes-a-good-pull-request)** that does one thing and says what it's for.
-
-You don't have to work all of this out by yourself. Questions are welcome, also when you only have half an idea. Someone who knows the background can often save you a lot of time with one answer. [Where we talk](/start/where-we-talk/) and [Where the community lives](/community/reference/channels/) show you where to find them.
