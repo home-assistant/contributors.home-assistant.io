@@ -11,7 +11,7 @@ The quickest way into the frontend is a small, visible fix: a misaligned icon, a
 
 Browse the [`good first issue` label](https://github.com/home-assistant/frontend/labels/good%20first%20issue) in the frontend repository, or the [open bugs](https://github.com/home-assistant/frontend/issues). A bug you ran into yourself is a great first topic, because you already know how to reproduce it.
 
-Leave a comment that you are working on it, so nobody else picks it up at the same time.
+Is the issue assigned to someone? Then pick another one. Otherwise, you can start right away, without a comment to claim it.
 
 > [!TIP]
 > Want to build a new card instead? That does not need any of the steps below. Start with [Custom cards and more](/frontend/custom-ui/), and publish it in the [Marketplace](/marketplace/): that is where the project recommends a new card starts.
