@@ -3,6 +3,8 @@ title: Pull requests and reviews
 description: How to open a pull request that is easy to review, what happens after you open it, and how to help it get merged. For every repository.
 sidebarLabel: Pull requests and reviews
 order: 4
+source: https://github.com/home-assistant/core/tree/dev/.github/workflows
+lastVerified: 2026-12-22
 ---
 
 A [pull request](/glossary/pull-request/) is how a change gets into Home Assistant, whether it's code, documentation, or a design token. This page explains the parts that are the same in every repository. Each area adds its own details, like the [Core development guides](/core/development/) or [reviews in the frontend](/frontend/development/review-and-release/).
@@ -17,7 +19,7 @@ Most changes don't need permission first. A bug fix, a documentation improvement
 
 Changes to the interface, in the frontend and elsewhere, work a little differently. A new option, feature, or interaction is something everyone who uses Home Assistant has to learn, so the conversation should come first. That way your pull request is ready to review and wanted, and doesn't have to change course after you built it.
 
-[How we design](/design/how-we-design/) explains how to propose an interface change. For a change to the frontend, [Plan your change](/frontend/development/plan-your-change/) explains where to take it before you build it.
+[How we design](/design/how-we-design/) explains how to propose an interface change. For a change to the frontend, [Plan your change](/frontend/development/plan-your-change/) explains where to take it before you build it. Some changes can go straight to a pull request, like adding something the interface already does to a new place.
 
 Opening a pull request doesn't decide that a change goes in: the maintainers do. All architecture decisions are recorded in the [architecture repository](https://github.com/home-assistant/architecture). Your change has to follow them.
 
@@ -95,7 +97,7 @@ The timings differ per repository:
 | [operating-system](https://github.com/home-assistant/operating-system/blob/dev/.github/workflows/stale.yml) | 90 days | 90 days | 7 days | Issues 30 days, pull requests 7 days |
 | [addons](https://github.com/home-assistant/addons/blob/master/.github/workflows/stale.yml) | 30 days | Not set | 7 days | Not set |
 | android | Not active | Not active | Not active | Not set |
-| iOS | Not set | Not set | Not set | Not set |
+| [iOS](https://github.com/home-assistant/iOS/blob/main/.github/workflows/lock.yml) | Not set | Not set | Not set | Issues 90 days, pull requests 90 days |
 
 The links go to the configuration of each repository, in its `.github` folder. The lock timings are in `lock.yml` (`lock.yaml` in the frontend), next to it. The android repository still has a [`stale.yml`](https://github.com/home-assistant/android/blob/main/.github/stale.yml) for an older bot (90 days for issues, 30 for pull requests), but that bot hasn't labeled anything there since 2021.
 

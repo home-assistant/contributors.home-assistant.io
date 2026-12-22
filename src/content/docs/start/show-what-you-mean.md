@@ -2,6 +2,8 @@
 title: Show what you mean
 description: How to show an idea, a problem, or a change on GitHub, from a few sentences to a picture, a video, or a demo. For every repository.
 order: 3.75
+source: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files
+lastVerified: 2026-12-22
 ---
 
 People understand you faster when they can see what you mean. This page helps you pick the best way to show it, in a feature request, a discussion, a bug report, or a pull request. Start simple, and only add more when it helps.

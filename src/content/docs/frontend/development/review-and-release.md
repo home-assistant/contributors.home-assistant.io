@@ -2,6 +2,8 @@
 title: Review and release
 description: What happens to a frontend pull request after you open it, and how a merged change reaches the people using Home Assistant.
 order: 8
+source: https://github.com/home-assistant/frontend/blob/dev/.github/workflows/stale.yaml
+lastVerified: 2026-12-22
 ---
 
 Opening a pull request isn't the end of your work. This page explains what reviewers look at, which checks run, and how your change ends up in a release.
