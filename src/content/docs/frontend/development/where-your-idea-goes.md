@@ -4,7 +4,7 @@ description: Where to take an idea for the frontend before you build it, from go
 order: 0
 ---
 
-This page is about changes to the frontend itself, and what to do before you build one. It's advice that helps your pull request arrive ready to review and wanted. The parts that are the same in every repository are in [Pull requests and reviews](/start/pull-requests/).
+This page is about ideas for the frontend, and where to take one before you build it. It's advice that helps your pull request arrive ready to review and wanted. The parts that are the same in every repository are in [Pull requests and reviews](/start/pull-requests/).
 
 ## Pick a route
 
