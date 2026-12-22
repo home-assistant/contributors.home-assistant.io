@@ -14,7 +14,7 @@ Every pull request takes time from the people who triage, label, and review them
 
 A proof of concept can help a discussion along, but it isn't a go-ahead for a pull request. Two kinds work well:
 
-- **A branch in your fork** that others can pull. Share it with screenshots, a clear explanation of how it works, and, where you can build one, a preview like the [demo](https://demo.home-assistant.io/).
+- **A branch in your fork** that others can pull. Share it with screenshots, a clear explanation of how it works, and a hosted preview like the [demo](https://demo.home-assistant.io/), if you can build one.
 - **A Marketplace contribution** that people can install and use, like a custom card, badge, strategy, or integration. [Share it](/frontend/custom-ui/#share-it) explains how to publish custom UI, and a [live demo](/frontend/custom-ui/demo/) lets people try a card on a web page first.
 
 If CI fails after you open it, fix it. The [general guide](/start/pull-requests/#the-bots-go-first) explains when to mark it as a draft in the meantime.
