@@ -34,7 +34,7 @@ The [coding guidelines](/frontend/development/guidelines/) cover these in more d
 
 For any visible change, add before and after screenshots or a short video to the pull request. Reviewers judge a lot from those.
 
-A change to a component that has a page in the gallery should update that page too. Maintainers can add the `needs design preview` label, which deploys a preview of the gallery for your pull request. The published design guidance lives in the [Design](/design/components/) area of this site: when the component has a page there, update it with a pull request to [this site](https://github.com/home-assistant/contributors.home-assistant.io).
+A change to a component that has a page in the gallery should update that page too. Maintainers can add the `needs design preview` label, which deploys a preview of the gallery for your pull request. That [doesn't work from a fork](/frontend/development/gallery-and-demo/#the-gallery). The published design guidance lives in the [Design](/design/components/) area of this site: when the component has a page there, update it with a pull request to [this site](https://github.com/home-assistant/contributors.home-assistant.io).
 
 ### Changes that need design input
 
@@ -42,7 +42,7 @@ New cards, badges, screens, and interaction patterns are design decisions as muc
 
 ### Changes that need the backend
 
-When your change depends on a pull request in the backend, like Core or the Supervisor, link it in the template. The frontend change waits until the backend change is merged. The labels `wait for backend` and `backend merged` track that.
+When your change depends on a pull request in the backend, like Core or the Supervisor, link the two to each other. The backend one is merged first, and the labels `wait for backend` and `backend merged` track that. This is only the order of merging: [When it changes the backend too](/frontend/development/plan-your-change/#when-it-changes-the-backend-too) explains what to agree on before you open them.
 
 ### Pull requests that go quiet
 

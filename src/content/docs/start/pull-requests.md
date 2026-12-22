@@ -17,7 +17,7 @@ Most changes don't need permission first. A bug fix, a documentation improvement
 
 Changes to the interface, in the frontend and elsewhere, work a little differently. A new option, feature, or interaction is something everyone who uses Home Assistant has to learn, so the conversation should come first. That way your pull request is ready to review and wanted, and doesn't have to change course after you built it.
 
-[How we design](/design/how-we-design/) explains how to propose an interface change. For a change to the frontend, [Where your idea goes](/frontend/development/where-your-idea-goes/) explains where to take it before you build it.
+[How we design](/design/how-we-design/) explains how to propose an interface change. For a change to the frontend, [Plan your change](/frontend/development/plan-your-change/) explains where to take it before you build it.
 
 Opening a pull request doesn't decide that a change goes in: the maintainers do. All architecture decisions are recorded in the [architecture repository](https://github.com/home-assistant/architecture). Your change has to follow them.
 
@@ -41,7 +41,7 @@ Your [fork](/glossary/fork/), your own copy of the repository, doesn't update by
 
 ### Fill out the template
 
-Every repository has a pull request template. Use it, and don't remove its sections. Write a clear title, and a description that explains *why* you make this change, not only what it does. Link the issue it fixes. If you used AI tools, follow the [AI policy](/start/ai-policy/): you must be able to explain every change in your own words. Several templates ask about it with a checkbox. [What the pull request templates ask](/start/ai-policy/#what-the-pull-request-templates-ask) lists them.
+Every repository has a pull request template. Use it, and don't remove its sections. Write a clear title, and a description that explains *why* you make this change, not only what it does. [Show what you mean](/start/show-what-you-mean/) helps you keep it short and clear. Link the issue it fixes. If you used AI tools, follow the [AI policy](/start/ai-policy/): you must be able to explain every change in your own words. Several templates ask about it with a checkbox. [What the pull request templates ask](/start/ai-policy/#what-the-pull-request-templates-ask) lists them.
 
 ## After you open it
 
@@ -102,7 +102,7 @@ The links go to the configuration of each repository, in its `.github` folder. T
 ## Being a good neighbor
 
 - Don't open more than five pull requests at a time. Wait until some are merged before you open more.
-- Don't open pull requests that depend on other pull requests that aren't merged yet.
+- Don't open pull requests that depend on other pull requests that aren't merged yet. A change that needs two repositories, like the backend and the frontend, is the exception: link the pull requests to each other.
 - Only open a pull request you plan to finish. If you can't continue, say so and close it. There's no shame in that. If you're stuck, ask for help on [Discord](/start/where-we-talk/).
 
 ## It's merged
