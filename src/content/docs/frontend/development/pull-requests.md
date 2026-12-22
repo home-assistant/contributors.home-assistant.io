@@ -8,7 +8,7 @@ Your change works and the [checks](/frontend/development/testing/) pass. Here is
 
 ## Open it when it's ready for review
 
-Open a pull request when your change is done and you want a review, not to try something out. If it isn't ready yet, or you don't know where to take it, start with [Plan your change](/frontend/development/plan-your-change/).
+Open a pull request when your change is done and you want a review, not to try something out. If it isn't ready yet, or has no clear place to go, start with [Plan your change](/frontend/development/plan-your-change/).
 
 Every pull request takes time from the people who triage, label, and review them, also when it's a draft. To experiment, push to a branch in your [fork](/glossary/fork/) instead. You can see the result there without opening anything. To show others what you have in mind, share it as a [proof of concept](/frontend/development/plan-your-change/#show-it-with-a-proof-of-concept).
 
