@@ -10,12 +10,7 @@ Your change works and the [checks](/frontend/development/testing/) pass. Here is
 
 Open a pull request when your change is done and you want a review, not to try something out. Still working out your idea? [Where your idea goes](/frontend/development/where-your-idea-goes/) helps you pick where to start.
 
-Every pull request takes time from the people who triage, label, and review them, also when it's a draft. To experiment, push to a branch in your [fork](/glossary/fork/) instead. You can see the result there without opening anything.
-
-A proof of concept can help a discussion along, but it isn't a go-ahead for a pull request. Two kinds work well:
-
-- **A branch in your fork** that others can pull. Share it with screenshots, a clear explanation of how it works, and a hosted preview like the [demo](https://demo.home-assistant.io/), if you can build one.
-- **A Marketplace contribution** that people can install and use, like a custom card, badge, strategy, or integration. [Share it](/frontend/custom-ui/#share-it) explains how to publish custom UI, and a [live demo](/frontend/custom-ui/demo/) lets people try a card on a web page first.
+Every pull request takes time from the people who triage, label, and review them, also when it's a draft. To experiment, push to a branch in your [fork](/glossary/fork/) instead. You can see the result there without opening anything. To show others what you have in mind, share it as a [proof of concept](/frontend/development/where-your-idea-goes/#show-it-with-a-proof-of-concept).
 
 If CI fails after you open it, fix it. The [general guide](/start/pull-requests/#the-bots-go-first) explains when to mark it as a draft in the meantime.
 

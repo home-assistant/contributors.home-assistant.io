@@ -4,7 +4,7 @@ description: What happens to a frontend pull request after you open it, and how 
 order: 8
 ---
 
-Opening a pull request is the start of a conversation, not the end of your work. This page explains what reviewers look at, which checks run, and how your change ends up in a release.
+Opening a pull request isn't the end of your work. This page explains what reviewers look at, which checks run, and how your change ends up in a release.
 
 ## Before review
 
