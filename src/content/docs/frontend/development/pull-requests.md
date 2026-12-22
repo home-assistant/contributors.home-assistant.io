@@ -21,7 +21,7 @@ If CI fails after you open it, fix it. The [general guide](/start/pull-requests/
 
 ## Write a short title
 
-The title tells maintainers what changes, in a few words. It also ends up in the release notes. Make it short and meaningful:
+The title tells maintainers what changes, in a few words. It also ends up in the release notes, so write it in sentence case, without a prefix like `feat:` or `fix:`. Make it short and meaningful:
 
 - Good: "Fix tile card icon color for unavailable entities"
 - Good: "Add search to the label picker"
@@ -41,7 +41,7 @@ Use the [pull request template](https://github.com/home-assistant/frontend/blob/
 - **Additional information**: link the issue it fixes, and any related backend or documentation pull request.
   - If something else led to your change, link that too, like the exact comment in a long issue, or a review comment after a merge that you follow up on. A small change that helps people doesn't need a conversation behind it.
   - If your change helps with an issue but doesn't resolve it, use the line "This PR is related to issue or discussion", not "Fixes" or "Closes". A [closing keyword](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword) closes the issue when your pull request is merged. A [plain reference](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls#issues-and-pull-requests) only links to it.
-- **Checklist**: check the boxes that are true. Only you can say that you understand the code and tested it.
+- **Checklist**: check the boxes that are true. Only you can say that you understand the code.
 
 ## Handle the Copilot review
 
