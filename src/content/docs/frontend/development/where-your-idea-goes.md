@@ -36,14 +36,14 @@ This route is for a new option, feature, or interaction in the interface, or a s
 
 ### An architecture discussion
 
-Some frontend changes need an architecture discussion, like one that also changes how Core behaves, its data model, or authentication. [How decisions are made](/architecture/decisions/#when-something-is-an-architecture-question) explains what counts, and the steps. Start in the [architecture discussions](https://github.com/home-assistant/architecture/discussions): the architecture meeting has to approve the change before it goes in.
+Some frontend changes need an architecture discussion, like one that also changes how Core behaves, its data model, or authentication, or one that affects how everyone builds on Home Assistant. [How decisions are made](/architecture/decisions/#when-something-is-an-architecture-question) explains what counts, and the steps. Start in the [architecture discussions](https://github.com/home-assistant/architecture/discussions): the architecture meeting has to approve the change before it goes in.
 
 ### Check planned work first
 
 Planned work is written as tasks. [From idea to release](/roadmap/how-it-works/#tasks) explains what they are, and how to take one. Read the conversation on the task and on its epic before you start:
 
 - **Is it ready?** A task has no approval marker, milestone, or usually a date, so the conversation is what tells you. Some epics work in stages, like [stages 1 to 3](https://github.com/home-assistant/epics/issues/149), and a task whose stage hasn't been reached isn't ready yet.
-- **Is someone on it?** An unassigned task is open to anyone. An assigned task belongs to someone else. A passing "I'll look at this" in a comment goes stale, from maintainers as well as contributors: treat it as good for about a week. After that, ask on the task before you start.
+- **Is someone on it?** An unassigned task is open to anyone, so say on the task that you want to take it before you start. An assigned task belongs to someone else. A passing "I'll look at this" in a comment goes stale, from maintainers as well as contributors: treat it as good for about a week. After that, ask on the task before you start.
 - **Is a redesign coming?** The design team, the product team, or a frontend maintainer may have written that the area is going to be redesigned, in a past pull request, a discussion, an epic, a task, or an issue. If so, wait, or ask there or in a [community channel](/start/where-we-talk/#by-area) whether your change is still wanted.
 
 ## Start with the easier path
