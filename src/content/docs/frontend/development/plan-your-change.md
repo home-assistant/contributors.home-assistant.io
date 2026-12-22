@@ -91,7 +91,7 @@ Someone may already be planning the feature you have in mind. Planned work is wr
 
 For a new feature, the conversation comes before the pull request. By the time you open one, people agree that they want it, and they mostly agree on how it should work. What's left is the review: maintainers look at the code, and sometimes a designer looks at how it turned out.
 
-This saves work too. Several pull requests for new kinds of favorites got stuck on one question: what is a favorite, and what does it look like? Now there is [one discussion](https://github.com/OpenHomeFoundation/ux-design/discussions/140) to answer it for all of them.
+This saves work too. When several pull requests get stuck on the same open question, one conversation can answer it for all of them.
 
 A pull request is for questions about the code, not for working out what to build. Mostly technical people follow pull requests, while [the people we design for](/design/users/) are a much wider group. Pick a place where all of them can join in, and give your idea its own thread:
 
@@ -111,7 +111,7 @@ The [UX design discussions](https://github.com/OpenHomeFoundation/ux-design/disc
 - **Design review** is for feedback on a mockup or a prototype.
 - **Design system** is for shared components.
 
-[How we design](/design/how-we-design/) explains the other categories, and the steps from idea to decision. For an example of a clear write-up, read [Favorites beyond light colors and cover positions](https://github.com/OpenHomeFoundation/ux-design/discussions/140), which is still open. It explains why it matters, what exists today, what is decided, which questions are open and what the options are, and what is needed to move on.
+In your post, explain why it matters, what exists today, what is already decided, and what you need to move on. For each open question, list the options you see. [How we design](/design/how-we-design/) explains the other categories, and the steps from idea to decision.
 
 Before you build it, check that the discussion has settled. That's when there is a decision, or when a designer or frontend maintainer agrees with the proposal and no big questions are left open. A quiet discussion isn't a yes. It usually means that it's not a priority right now. If you can't tell, ask in the discussion.
 
