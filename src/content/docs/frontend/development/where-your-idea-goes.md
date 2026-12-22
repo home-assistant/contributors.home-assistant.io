@@ -4,7 +4,7 @@ description: The kinds of change in the frontend, and where to take each one bef
 order: 0
 ---
 
-You have an idea for the frontend. This page helps you work out what kind of change it is, and where to take it before you build it, so your pull request arrives wanted and ready to review. It's advice, and the parts that are the same in every repository are in [Pull requests and reviews](/start/pull-requests/).
+You have an idea for the frontend. This page helps you work out what kind of change it is, and where to take it before you build it, so your pull request arrives wanted and ready to review. It's advice, not a set of rules. [Pull requests and reviews](/start/pull-requests/) covers what is the same in every repository.
 
 ## Kinds of change
 
@@ -12,24 +12,24 @@ Where to start depends on what your change does, not on how much code it takes. 
 
 | Kind of change | What it is | Where to start |
 | --- | --- | --- |
-| Bug fix | Something doesn't work the way it was meant to, and you make it work. Improving the documentation counts too. | [Straight to a pull request](#straight-to-a-pull-request) |
-| Standards fix | The interface doesn't follow a published web or accessibility standard, and you make it follow it. | [Straight to a pull request](#straight-to-a-pull-request) |
-| Existing pattern in a new place | The interface already does this somewhere else, and you add it where it's missing, in the same way. | [Straight to a pull request](#straight-to-a-pull-request) |
-| Small technical change | You add something for people who build on the frontend or link to it. For everyone else, the interface looks and works the same. | [Small technical changes](#small-technical-changes) |
-| New feature | You add something people can see or use that the interface doesn't have yet, like an option, a card, a screen, or a way to interact. | [Custom UI](#custom-ui-first), or [talk about it first](#talk-about-it-first) |
-| Backend change | The frontend can't do it alone, because something behind it has to change too. | [The backend](#when-it-changes-the-backend-too), next to the kind it is in the frontend |
+| Bug fix | Something doesn't work as it was meant to. Documentation fixes count too. | [Pull request](#straight-to-a-pull-request) |
+| Standards fix | The interface doesn't follow a published web or accessibility standard. | [Pull request](#straight-to-a-pull-request) |
+| Existing pattern in a new place | The interface already does this somewhere else, and you add it where it's missing. | [Pull request](#straight-to-a-pull-request) |
+| Small technical change | Something for people who build on the frontend or link to it. Nothing changes for everyone else. | [Small technical changes](#small-technical-changes) |
+| New feature | Something people can see or use that isn't there yet, like an option, a card, or a screen. | [Custom UI](#custom-ui-first) if it can do it, otherwise [talk about it first](#talk-about-it-first) |
+| Backend change | Something behind the frontend has to change too. | [The backend](#when-it-changes-the-backend-too), then the row that fits the frontend part |
 
-Does more than one fit? Go with the one that starts with a conversation. For example, a bug fix that also adds an option is a new feature.
+Does more than one fit? If one of them is a new feature, treat the whole change as a new feature. For example, a bug fix that also adds an option.
 
 A reviewer may point you here when your change turns out to be a different kind than you thought. That isn't a no to your idea. It means the next step is somewhere else.
 
-The **Type of change** in the pull request template is a separate, shorter list. An existing pattern in a new place is still a **New feature** there.
+The **Type of change** boxes in the pull request template are a different list. An existing pattern in a new place is a **New feature** there, and so is a small technical change.
 
 ## Straight to a pull request
 
 Bug fixes, standards fixes, and existing patterns in a new place don't need a conversation first. If there is an issue for it, link it. For an existing pattern, show where the interface already uses it. [Open a pull request](/frontend/development/pull-requests/) explains what else a reviewer needs from you.
 
-For a standards fix, the standard already makes the case, so cite the criterion or clause. These are the ones to use:
+For a standards fix, the standard already makes the case, so cite the criterion or clause. These standards count here:
 
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for accessibility, at the AA level that [Accessibility](/design/foundations/accessibility/) describes. For example, [Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) or [Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html).
 - [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/) and its [Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/) for how widgets behave.
@@ -39,9 +39,9 @@ If the fix would break an established pattern, [start with a design discussion](
 
 ## Small technical changes
 
-A small technical change often goes in on code review alone. Think of a URL query parameter, a theme variable, or a hook for custom UI. A hook is a place where the frontend lets custom code join in, like an event that a custom card can send or listen to, or a function it can use. The [card helpers](/frontend/custom-ui/card/#card-helpers) are an example.
+A small technical change is often merged after a code review, without a conversation first. Think of a URL query parameter, a theme variable, or a hook for custom UI. A hook is a place where the frontend lets custom code join in, like an event that a custom card can send or listen to, or a function it can use. The [card helpers](/frontend/custom-ui/card/#card-helpers) are an example.
 
-If that is all you need, and custom UI or a Marketplace integration can't do it on its own, it's fair to ask for it directly. It can also be the easier path when a bigger feature is stuck or not settled yet, because it makes the bigger feature possible later. Leave the bigger feature out of the pull request, and [talk about it](#talk-about-it-first) in its own place.
+If a small technical change is all you need, and custom UI or a Marketplace integration can't do the job without it, it's fair to ask for it directly. It can also be the easier path when a bigger feature is stuck or not settled yet, as a step that makes the bigger feature possible later. Leave the bigger feature out of the pull request, and [talk about it](#talk-about-it-first) in its own place.
 
 It's a new feature after all when it does one of these:
 
@@ -50,29 +50,29 @@ It's a new feature after all when it does one of these:
 - It makes the frontend wait for custom code before it shows anything.
 - It lets custom code replace a built-in component.
 
-## Check planned work first
+## Is it already planned?
 
 Someone may already be planning the feature you have in mind. Planned work is written as tasks, and [From idea to release](/roadmap/how-it-works/#tasks) explains what they are. Before you start, read the conversation on the task and on its epic to find out:
 
-- **Is it ready?** Nothing on a task marks it as approved, and it usually has no date, so the conversation is what tells you. Some epics work in stages, like [stages 1 to 3](https://github.com/home-assistant/epics/issues/149). A task isn't ready until its stage is reached.
+- **Is it ready?** Nothing on a task marks it as approved, and it usually has no date, so the conversation is what tells you. Some epics are delivered in stages, like [the new navigation](https://github.com/home-assistant/epics/issues/149). A task isn't ready until its stage is reached.
 - **Is someone on it?** See if someone is assigned, or has a pull request open. You don't have to claim a task before you start. If two of you end up working on the same thing, that's fine: it can give the other person more ideas, or they may let you take over.
 - **Is a redesign coming?** The design, product, or frontend team may have written that the area is going to be redesigned. Look in past pull requests, discussions, epics, tasks, and issues. If so, wait, or [ask](/start/where-we-talk/) whether your change is still wanted.
 
 ## Custom UI first
 
-Unless [UX has already designed and approved it](#start-with-a-design-discussion), or there is a [task](#check-planned-work-first) for it, a new feature often works best outside the frontend first. You gain experience with it, and you can improve it faster.
+Unless [UX has already designed and approved it](#start-with-a-design-discussion), or there is a [task](#is-it-already-planned) for it, a new feature often works best outside the frontend first. You gain experience with it, and you can improve it faster.
 
-This goes for anything custom UI can be: a card, card feature, badge, strategy, view layout, or panel. A more-info view or a state card is part of the frontend itself, so for those, see [Extend the frontend](/frontend/extending/).
+This goes for anything custom UI can be: a card, card feature, badge, strategy, view layout, or panel. A new option on a built-in card, or a change to a settings page or a more-info view, can't be custom UI, so [talk about it first](#talk-about-it-first).
 
 1. Build it as custom UI. [What you can build](/frontend/custom-ui/#what-you-can-build) links to the page for each kind.
 2. Publish it, so people can use it. [Share it](/frontend/custom-ui/#share-it) explains how.
-3. Once people use it, propose bringing it into the frontend. [Talk about it first](#talk-about-it-first) lists the places for that.
+3. Once people use it, propose bringing it into the frontend. The next section lists the places for that.
 
 ## Talk about it first
 
 For a new feature, the conversation comes before the pull request. By the time you open one, the idea is agreed, or close to it. All that is left is a little feedback from the maintainers, and sometimes from the design team on how it turned out.
 
-So keep the debate about what to build out of the pull request. Mostly technical people read those, while [the people we design for](/design/users/) are a much wider group. Have the debate where all of them can give their input, in a thread of its own:
+So keep the debate about what to build out of the pull request. Questions about the code itself do belong there. Mostly technical people read pull requests, while [the people we design for](/design/users/) are a much wider group. Have the debate where all of them can give their input, in a thread of its own:
 
 - **A [feature request](/start/where-we-talk/#feature-requests)** shows that people want it. Others can vote and tell you how they would use it, and it stays easy to find. The product team reviews popular requests, and may take your idea further.
 - **A [design discussion](#start-with-a-design-discussion)** is for how it should look and work.
@@ -80,13 +80,19 @@ So keep the debate about what to build out of the pull request. Mostly technical
 
 Make your idea appeal to others, not only to yourself. It doesn't have to be worked out yet: if it gets support, someone close to the project can help with the details.
 
-Then link the conversation in your pull request. Without one, a new feature is likely to be questioned in review. Questions about the code itself do belong in the pull request.
+Then link the conversation in your pull request. Without one, a new feature is likely to be questioned in review.
 
 ## Start with a design discussion
 
-A new feature is something everyone who uses Home Assistant has to learn, so settle the design before you write the code. The same goes for a change to a shared component. Do this even when your idea also needs a big change behind the scenes.
+How a new feature looks and works is a design question, so settle it before you write the code. A change to how a shared component looks or behaves starts the same way. A bug fix in one doesn't.
 
-The [UX design discussions](https://github.com/OpenHomeFoundation/ux-design/discussions) are the place for it, and you don't need a finished design to start. The **Ideation** category is for early ideas and problems, before there is a concrete design. Once you have a mockup or a prototype, **Design review** is where you get feedback on it. [How we design](/design/how-we-design/) explains the other categories, and the steps from idea to decision.
+The [UX design discussions](https://github.com/OpenHomeFoundation/ux-design/discussions) are the place for it, and you don't need a finished design to start. Pick the category that fits what you have:
+
+- **Ideation** is for early ideas and problems, before there is a concrete design.
+- **Design review** is for feedback on a mockup or a prototype.
+- **Design system** is for shared components.
+
+[How we design](/design/how-we-design/) explains the other categories, and the steps from idea to decision.
 
 Before you build it, check that the discussion has settled. That's when there is a decision, or when a designer or frontend maintainer agrees with the proposal and no big questions are left open. A quiet discussion isn't a yes. It usually means that it's not a priority right now.
 
@@ -95,7 +101,7 @@ Before you build it, check that the discussion has settled. That's when there is
 Sometimes people need to see your idea working before they can tell whether it's right. That's what a proof of concept is for: a working version that you share in the discussion, not as a pull request. Two kinds work well:
 
 - **A branch in your [fork](/glossary/fork/)** that others can try. Share it with screenshots or a short video of it running in a real Home Assistant, and a clear explanation of how it works. If you can build one, add a hosted preview like the [demo](https://demo.home-assistant.io/).
-- **A Marketplace contribution** that people can install and use, like a custom card, badge, strategy, or integration. [Share it](/frontend/custom-ui/#share-it) explains how to publish custom UI, and a [live demo](/frontend/custom-ui/demo/) lets people try a card on a web page first.
+- **Custom UI or an integration in the Marketplace** that people can install and use. A [live demo](/frontend/custom-ui/demo/) lets people try a card on a web page first.
 
 A proof of concept helps the discussion along, but it isn't a go-ahead for a pull request. Expect to change it once the design has settled.
 
@@ -109,7 +115,7 @@ A change that affects how everyone builds on Home Assistant, like a new type of 
 
 ## How it went for others
 
-These are a few examples, not the full list, and they get older. For your own change, look for newer ones among the [merged](https://github.com/home-assistant/frontend/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) and [closed](https://github.com/home-assistant/frontend/pulls?q=is%3Apr+is%3Aclosed+is%3Aunmerged+sort%3Aupdated-desc) pull requests for the same part of the interface.
+These are only a few examples, and what's right for one part of the interface changes over time. For your own change, look for newer ones among the [merged](https://github.com/home-assistant/frontend/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc) and [closed](https://github.com/home-assistant/frontend/pulls?q=is%3Apr+is%3Aclosed+is%3Aunmerged+sort%3Aupdated-desc) pull requests for the same part of the interface.
 
 ### Ready for a pull request
 
@@ -122,10 +128,10 @@ These were merged within hours or a few days:
 
 ### Better with a conversation first
 
-These were closed within a few days, and each reply says what would help:
+These were closed within a few days, and each reply says why, or what would help:
 
 - **The area was being redesigned.** [Dividers for the sidebar](https://github.com/home-assistant/frontend/pull/54094) came while the design team was working on new navigation.
-- **The approach wasn't agreed yet.** [Disabling an automation for a while](https://github.com/home-assistant/frontend/pull/57076) already had a feature request and an architecture discussion, and that is where the ideas in it were welcome.
-- **It worked well as custom UI.** [A card feature that shows the state](https://github.com/home-assistant/frontend/pull/54051) would have shown the state twice on a card. The maintainers liked the custom version that the author already had.
-- **It changed an entity.** [Custom names for the alarm panel](https://github.com/home-assistant/frontend/pull/54367) needed an architecture discussion first.
+- **It wasn't clear who needed it.** For [copying several entity IDs at once](https://github.com/home-assistant/frontend/pull/56538), the maintainer suggested a feature request.
+- **It worked well as custom UI.** [A card feature that shows the state](https://github.com/home-assistant/frontend/pull/54051) would have shown the state twice on a card. A maintainer liked the custom version that the author already had.
+- **It changed a type of entity.** [Playing recordings from a camera](https://github.com/home-assistant/frontend/pull/54927) needed an architecture discussion first, because it changed what a camera entity is.
 - **It was a bug, not an option.** [An option to stop a chart from catching your scroll](https://github.com/home-assistant/frontend/pull/53926) was closed because the scrolling itself should be fixed.

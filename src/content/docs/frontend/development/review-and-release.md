@@ -42,7 +42,7 @@ New cards, badges, screens, and interaction patterns are design decisions as muc
 
 ### Changes that need the backend
 
-When your change depends on a pull request in Core, link it in the template. The frontend change waits until the backend change is merged. The labels `wait for backend` and `backend merged` track that.
+When your change depends on a pull request in the backend, like Core or the Supervisor, link it in the template. The frontend change waits until the backend change is merged. The labels `wait for backend` and `backend merged` track that.
 
 ### Pull requests that go quiet
 
