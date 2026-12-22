@@ -30,7 +30,7 @@ Share logs and configuration as text, not as a picture, so others can search and
 
 ## Add a picture
 
-Use a picture when it shows something faster than words. For a change, put the before and after next to each other. To show how parts connect, draw a small [Mermaid diagram](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams#creating-mermaid-diagrams): you write it as text, and GitHub draws it.
+Use a picture when it shows something faster than words. To add one, paste it into the text box, or drag the file there. For a change, put the before and after next to each other. To show how parts connect, draw a small [Mermaid diagram](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams#creating-mermaid-diagrams): you write it as text, and GitHub draws it.
 
 ## Record a short video
 

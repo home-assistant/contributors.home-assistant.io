@@ -17,11 +17,11 @@ Good pull requests have a few things in common:
 
 You don't need a new feature to make a difference. These changes are often small, and they help everyone who works on the code or uses it:
 
-- **One shared version in place of copies.** That can be a helper function, a component, or a [mixin or controller](https://lit.dev/docs/composition/overview/), which let components share behavior. The table of tags used to draw a menu for each row. Now all rows share one, like in other tables: [frontend#56970](https://github.com/home-assistant/frontend/pull/56970).
-- **One place for data that many components read.** With a [Lit context](/frontend/architecture/hass-and-contexts/), a component gets only the data it needs. [frontend#51652](https://github.com/home-assistant/frontend/pull/51652) turned the code that cards repeated to read an entity into one line.
+- **One shared version in place of copies.** That can be a helper function, a component, or a [mixin or controller](https://lit.dev/docs/composition/overview/), which let components share behavior. The Tags table drew a separate menu for every row. Now all rows share one menu, like in other tables: [frontend#56970](https://github.com/home-assistant/frontend/pull/56970).
+- **One place for data that many components read.** With a [Lit context](/frontend/architecture/hass-and-contexts/), a component gets only the data it needs. Every card repeated the same lines to read an entity, and [frontend#51652](https://github.com/home-assistant/frontend/pull/51652) made it possible in one line.
 - **A small step that prepares a bigger change.** [frontend#56472](https://github.com/home-assistant/frontend/pull/56472) moved how a dialog handles the Back button into a mixin, and said which change would follow. Then [frontend#56487](https://github.com/home-assistant/frontend/pull/56487) used it in a second dialog.
 - **A lesser-known part of a [web or accessibility standard](#straight-to-a-pull-request).** Since [frontend#56041](https://github.com/home-assistant/frontend/pull/56041), screen readers say when an option in a list is partly selected. It can be even smaller: [frontend#53777](https://github.com/home-assistant/frontend/pull/53777) changed three lines to make buttons work with a screen reader.
-- **English text that translates well.** In some languages, more words change between one and many than in English, so [frontend#56295](https://github.com/home-assistant/frontend/pull/56295) wrote out the whole sentence for both. Other languages are [translated in Lokalise](/translate/), not in a pull request.
+- **English text that translates well.** In one warning, English only needed a different word for one item than for several. In other languages, more of the sentence changes, so [frontend#56295](https://github.com/home-assistant/frontend/pull/56295) wrote out the whole sentence for each. Other languages are [translated in Lokalise](/translate/), not in a pull request.
 - **Removing what nothing uses anymore.** When everything had moved to the new lists, [frontend#55783](https://github.com/home-assistant/frontend/pull/55783) removed the old ones.
 
 Share code when a second place needs it, or when your next change does. Use it in at least one place in the same pull request, and keep it small. A new shared component that people can see is a design question too, so [start with a design discussion](#start-with-a-design-discussion).
@@ -32,13 +32,13 @@ Where to start depends on what your change does, not on how much code it takes. 
 
 | Kind of change | What it is | Where to start |
 | --- | --- | --- |
-| Bug fix | Something doesn't work as it was meant to. Fixes to text and documentation count too. | [Pull request](#straight-to-a-pull-request) |
+| Bug fix | Something doesn't work as it was meant to. Fixes to English text and documentation count too. | [Pull request](#straight-to-a-pull-request) |
 | Standards fix | The interface doesn't follow a published web or accessibility standard. | [Pull request](#straight-to-a-pull-request) |
 | Maintenance | The code gets easier to work on, and nothing changes for users. Tests, dependencies, and tooling count too. | [Pull request](#straight-to-a-pull-request) |
 | Existing pattern in a new place | The interface already does this somewhere else, and you add it where it's missing. | [Pull request](#straight-to-a-pull-request) |
 | Small technical change | Something for people who build on the frontend or link to it. Nothing changes for everyone else. | [Small technical changes](#small-technical-changes) |
 | New feature | Something people can see or use that isn't there yet, like an option, a card, or a screen. | [Custom UI](#custom-ui-first) if it can do it, otherwise [talk about it first](#talk-about-it-first) |
-| Backend change | Something behind the frontend has to change too. | The row that fits the frontend part. [The backend part](#when-it-changes-the-backend-too) follows it |
+| Backend change | Something behind the frontend has to change too. | Where the row for the frontend part says. [The backend part](#when-it-changes-the-backend-too) starts in the same place |
 
 Does more than one fit? It's better to split your change up. For example, send in the bug fix on its own, and [start a conversation](#talk-about-it-first) about the option you'd like to add. Not sure which one fits? [Ask](/start/where-we-talk/) before you build it.
 
@@ -99,7 +99,7 @@ A pull request is for questions about the code, not for working out what to buil
 - **A [design discussion](#start-with-a-design-discussion)** is for how it should look and work.
 - **[Discord](/start/where-we-talk/#discord) and the [other places where the community meets](/community/reference/channels/)** are good for a first reaction. Chat scrolls away, so sum up what came out of it in a feature request.
 
-Explain which problem your idea solves, and what other people get out of it. A rough idea is enough to start with. When people like it, someone who knows the project well can often help you work it out. Later, link the conversation in your pull request. Without one, a new feature is likely to be questioned in review.
+Explain which problem your idea solves, and what other people get out of it. When people like it, someone who knows the project well can often help you work it out. Later, link the conversation in your pull request. Without one, a new feature is likely to be questioned in review.
 
 ## Start with a design discussion
 
@@ -135,7 +135,7 @@ Where the backend part starts depends on what it is:
 - **A change to what an entity is**, like a new attribute, state, or device class, also needs an approved [architecture discussion](https://github.com/home-assistant/architecture/discussions) before the pull request. So does a change to anything else that everyone builds on. A discussion that is still open isn't enough.
 - **A bigger change to the Supervisor** starts in an [issue](https://github.com/home-assistant/supervisor/issues) there.
 
-Once people agree, open the backend and the frontend pull request together, and link them to each other. The backend one is [merged first](/frontend/development/review-and-release/#changes-that-need-the-backend), but normally only when the frontend one that uses it is ready too.
+Once people agree, open the backend and the frontend pull request together, and link them to each other. The backend one is [merged first](/frontend/development/review-and-release/#changes-that-need-the-backend). Normally, that only happens once the frontend one that uses it is ready too.
 
 Architecture is about how Home Assistant itself is built, and design is about the interface, so your idea may need both conversations. [How decisions are made](/architecture/decisions/#when-something-is-an-architecture-question) tells you more, and where to ask if you aren't sure.
 
