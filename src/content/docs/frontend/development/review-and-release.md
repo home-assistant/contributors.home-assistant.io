@@ -48,7 +48,7 @@ When your change depends on a pull request in the backend, like Core or the Supe
 
 ### Pull requests that go quiet
 
-A pull request without any activity for 60 days gets the `stale` label and a comment. The [stale workflow](https://github.com/home-assistant/frontend/blob/dev/.github/workflows/stale.yaml) sets this timing and the numbers below, so check it for the current ones. If nothing happens in the 7 days after that, it is closed. Any update removes the label again. Maintainers can exempt a pull request with the `no-stale` label. Issues go stale after 90 days instead, and are closed after the same 7 days, except those labeled as a feature request or help wanted.
+A pull request without any activity for 60 days gets the `stale` label and a comment. The [stale workflow](https://github.com/home-assistant/frontend/blob/dev/.github/workflows/stale.yaml) sets this timing and the numbers below, so check it for the current ones. If nothing happens in the 7 days after that, it is closed. Any update removes the label again. Maintainers can exempt a pull request with the `no-stale` label. Issues go stale after 90 days instead, and are closed after the same 7 days, except those labeled as a feature request, help wanted, or `no-stale`.
 
 ## AI tools
 

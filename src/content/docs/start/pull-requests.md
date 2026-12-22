@@ -99,7 +99,7 @@ The timings differ per repository:
 | android | Not active | Not active | Not active | Not set |
 | [iOS](https://github.com/home-assistant/iOS/blob/main/.github/workflows/lock.yml) | Not set | Not set | Not set | Issues 90 days, pull requests 90 days |
 
-The links go to the configuration of each repository, in its `.github` folder. The lock timings are in `lock.yml` (`lock.yaml` in the frontend), next to it. The android repository still has a [`stale.yml`](https://github.com/home-assistant/android/blob/main/.github/stale.yml) for an older bot (90 days for issues, 30 for pull requests), but that bot hasn't labeled anything there since 2021.
+The links go to the configuration of each repository, in its `.github` folder. The lock timings are in `lock.yml` (`lock.yaml` in the frontend), in the same folder. The iOS link opens that file directly. The android repository still has a [`stale.yml`](https://github.com/home-assistant/android/blob/main/.github/stale.yml) for an older bot (90 days for issues, 30 for pull requests), but that bot hasn't labeled anything there since 2021.
 
 ## Being a good neighbor
 
