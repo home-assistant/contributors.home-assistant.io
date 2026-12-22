@@ -3,6 +3,7 @@ title: Pull requests and reviews
 description: How to open a pull request that is easy to review, what happens after you open it, and how to help it get merged. For every repository.
 sidebarLabel: Pull requests and reviews
 order: 4
+lastVerified: 2026-12-22
 ---
 
 A [pull request](/glossary/pull-request/) is how a change gets into Home Assistant, whether it's code, documentation, or a design token. This page explains the parts that are the same in every repository. Each area adds its own details, like the [Core development guides](/core/development/) or [reviews in the frontend](/frontend/development/review-and-release/).
@@ -15,7 +16,11 @@ New to GitHub? Words like fork, branch, commit, and push are explained in [Use G
 
 Most changes don't need permission first. A bug fix, a documentation improvement, or a small feature can go straight to a pull request. Bigger changes are different: a new type of entity, a change to how all integrations work, or a new dependency for everyone. Those start as a discussion, so you don't build something that has to change course. See [how decisions are made](/architecture/decisions/).
 
-All architecture decisions are recorded in the [architecture repository](https://github.com/home-assistant/architecture). Your change has to follow them.
+Changes to the interface, in the frontend and elsewhere, work a little differently. A new option, feature, or interaction is something everyone who uses Home Assistant has to learn, so the conversation should come first. That way your pull request is ready to review and wanted, and doesn't have to change course after you built it.
+
+[How we design](/design/how-we-design/) explains how to propose an interface change. For a change to the frontend, [Plan your change](/frontend/development/plan-your-change/) explains where to take it before you build it. Some changes can go straight to a pull request, like adding something the interface already does to a new place.
+
+Opening a pull request doesn't decide that a change goes in: the maintainers do. All architecture decisions are recorded in the [architecture repository](https://github.com/home-assistant/architecture). Your change has to follow them.
 
 ### Keep it small
 
@@ -37,7 +42,7 @@ Your [fork](/glossary/fork/), your own copy of the repository, doesn't update by
 
 ### Fill out the template
 
-Every repository has a pull request template. Use it, and don't remove its sections. Write a clear title, and a description that explains *why* you make this change, not only what it does. Link the issue it fixes. If you used AI tools, follow the [AI policy](/start/ai-policy/): you must be able to explain every change in your own words. Several templates ask about it with a checkbox. [What the pull request templates ask](/start/ai-policy/#what-the-pull-request-templates-ask) lists them.
+Every repository has a pull request template. Use it, and don't remove its sections. Write a clear title, and a description that explains *why* you make this change, not only what it does. [Show what you mean](/start/show-what-you-mean/) helps you keep it short and clear. Link the issue it fixes. If you used AI tools, follow the [AI policy](/start/ai-policy/): you must be able to explain every change in your own words. Several templates ask about it with a checkbox. [What the pull request templates ask](/start/ai-policy/#what-the-pull-request-templates-ask) lists them.
 
 ## After you open it
 
@@ -85,20 +90,20 @@ The timings differ per repository:
 | Repository | Issue goes stale after | Pull request goes stale after | Closed after the label | Locked after closing |
 | --- | --- | --- | --- | --- |
 | [core](https://github.com/home-assistant/core/blob/dev/.github/workflows/stale.yml) | 90 days | 60 days | 7 days | Issues 30 days, pull requests 1 day |
-| [frontend](https://github.com/home-assistant/frontend/blob/dev/.github/workflows/stale.yaml) | 90 days | 90 days | 7 days | Issues 30 days, pull requests 1 day |
+| [frontend](https://github.com/home-assistant/frontend/blob/dev/.github/workflows/stale.yaml) | 90 days | 60 days | 7 days | Issues 30 days, pull requests 1 day |
 | [home-assistant.io](https://github.com/home-assistant/home-assistant.io/blob/current/.github/workflows/stale.yml) | 60 days | 60 days | 7 days | Issues 30 days, pull requests 1 day |
 | [supervisor](https://github.com/home-assistant/supervisor/blob/main/.github/workflows/stale.yml) | 30 days (bugs only) | 30 days | 7 days | Issues 30 days, pull requests 1 day |
 | [operating-system](https://github.com/home-assistant/operating-system/blob/dev/.github/workflows/stale.yml) | 90 days | 90 days | 7 days | Issues 30 days, pull requests 7 days |
 | [addons](https://github.com/home-assistant/addons/blob/master/.github/workflows/stale.yml) | 30 days | Not set | 7 days | Not set |
 | android | Not active | Not active | Not active | Not set |
-| iOS | Not set | Not set | Not set | Not set |
+| [iOS](https://github.com/home-assistant/iOS/blob/main/.github/workflows/lock.yml) | Not set | Not set | Not set | Issues 90 days, pull requests 90 days |
 
-The links go to the configuration of each repository, in its `.github` folder. The lock timings are in `lock.yml` (`lock.yaml` in the frontend), next to it. The android repository still has a [`stale.yml`](https://github.com/home-assistant/android/blob/main/.github/stale.yml) for an older bot (90 days for issues, 30 for pull requests), but that bot hasn't labeled anything there since 2021.
+The links go to the configuration of each repository, in its `.github` folder. The lock timings are in `lock.yml` (`lock.yaml` in the frontend), in the same folder. The iOS link opens that file directly. The android repository still has a [`stale.yml`](https://github.com/home-assistant/android/blob/main/.github/stale.yml) for an older bot (90 days for issues, 30 for pull requests), but that bot hasn't labeled anything there since 2021.
 
 ## Being a good neighbor
 
 - Don't open more than five pull requests at a time. Wait until some are merged before you open more.
-- Don't open pull requests that depend on other pull requests that aren't merged yet.
+- Don't open pull requests that depend on other pull requests that aren't merged yet. A change that needs two repositories, like the backend and the frontend, is the exception: link the pull requests to each other.
 - Only open a pull request you plan to finish. If you can't continue, say so and close it. There's no shame in that. If you're stuck, ask for help on [Discord](/start/where-we-talk/).
 
 ## It's merged

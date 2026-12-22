@@ -1,7 +1,7 @@
 ---
 title: Radio frequency receiver signal callbacks now return a bool
 description: As of Home Assistant Core 2027.1, callbacks that handle received radio frequency signals must return a bool that tells whether they recognized the signal.
-date: 2026-12-03
+date: 2026-12-17
 authors:
   - Abílio Costa
 areas:

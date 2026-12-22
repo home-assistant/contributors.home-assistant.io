@@ -2,9 +2,11 @@
 title: Review and release
 description: What happens to a frontend pull request after you open it, and how a merged change reaches the people using Home Assistant.
 order: 8
+source: https://github.com/home-assistant/frontend/blob/dev/.github/workflows/stale.yaml
+lastVerified: 2026-12-22
 ---
 
-Opening a pull request is the start of a conversation, not the end of your work. This page explains what reviewers look at, which checks run, and how your change ends up in a release.
+Opening a pull request isn't the end of your work. This page explains what reviewers look at, which checks run, and how your change ends up in a release.
 
 ## Before review
 
@@ -34,7 +36,7 @@ The [coding guidelines](/frontend/development/guidelines/) cover these in more d
 
 For any visible change, add before and after screenshots or a short video to the pull request. Reviewers judge a lot from those.
 
-A change to a component that has a page in the gallery should update that page too. Maintainers can add the `needs design preview` label, which deploys a preview of the gallery for your pull request. The published design guidance lives in the [Design](/design/components/) area of this site: when the component has a page there, update it with a pull request to [this site](https://github.com/home-assistant/contributors.home-assistant.io).
+A change to a component that has a page in the gallery should update that page too. Maintainers can add the `needs design preview` label, which deploys a preview of the gallery for your pull request. That [doesn't work from a fork](/frontend/development/gallery-and-demo/#the-gallery). The published design guidance lives in the [Design](/design/components/) area of this site: when the component has a page there, update it with a pull request to [this site](https://github.com/home-assistant/contributors.home-assistant.io).
 
 ### Changes that need design input
 
@@ -42,11 +44,11 @@ New cards, badges, screens, and interaction patterns are design decisions as muc
 
 ### Changes that need the backend
 
-When your change depends on a pull request in Core, link it in the template. The frontend change waits until the backend change is merged. The labels `wait for backend` and `backend merged` track that.
+When your change depends on a pull request in the backend, like Core or the Supervisor, link the two to each other. The backend one is merged first, and the labels `wait for backend` and `backend merged` track that. This is only the order of merging: [When it changes the backend too](/frontend/development/plan-your-change/#when-it-changes-the-backend-too) explains what to agree on before you open them.
 
 ### Pull requests that go quiet
 
-A pull request without any activity for 90 days gets the `stale` label and a comment. If nothing happens in the 7 days after that, it is closed. Any update removes the label again. Maintainers can exempt a pull request with the `no-stale` label. Issues follow the same timing, except those labeled as a feature request or help wanted.
+A pull request without any activity for 60 days gets the `stale` label and a comment. The [stale workflow](https://github.com/home-assistant/frontend/blob/dev/.github/workflows/stale.yaml) sets this timing and the numbers below, so check it for the current ones. If nothing happens in the 7 days after that, it is closed. Any update removes the label again. Maintainers can exempt a pull request with the `no-stale` label. Issues go stale after 90 days instead, and are closed after the same 7 days, except those labeled as a feature request, help wanted, or `no-stale`.
 
 ## AI tools
 

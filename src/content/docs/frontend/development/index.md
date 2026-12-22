@@ -12,6 +12,7 @@ The frontend is written in TypeScript with [Lit](https://lit.dev/), and bundled 
 
 ## Pages
 
+- [Plan your change](/frontend/development/plan-your-change/): what makes a good change, and where to take yours before you build it.
 - [Set up the environment](/frontend/development/environment/): with the devcontainer, or on your own machine.
 - [Run the frontend](/frontend/development/run/): against a development Home Assistant, or against one you already have.
 - [The gallery and the demo](/frontend/development/gallery-and-demo/): work on components and dashboards without a Home Assistant at all.
