@@ -56,7 +56,7 @@ Does more than one fit? It's better to split your change up. For example, send i
 
 Did a reviewer point you here? That isn't a no to your idea. Your change may be a different kind than you thought, with its next step somewhere else.
 
-The **Type of change** boxes in the pull request template are a different list, and you can only check one of them. An existing pattern in a new place is a **New feature** there, and so are a small technical change and changed behavior. If your change breaks something that works today, it's a **Breaking change**. Maintenance is **Code quality improvements to existing code or addition of tests**, or **Dependency upgrade**.
+The **Type of change** boxes in the pull request template have the same names, and you check the one that fits. Two kinds don't have a box of their own: a standards fix goes under **Bug fix**, and a backend change gets the box for its frontend part. For a revert, check the box of the change it undoes. If your change breaks something that works today, fill in the **Breaking change** section of the template too.
 
 ### Straight to a pull request
 
