@@ -98,7 +98,7 @@ Issues aren't for support questions or feature ideas. The issue forms point you 
 
 ### Feature requests
 
-New ideas go to [feature requests](https://github.com/home-assistant/feature-requests/discussions) in GitHub discussions. Search first, and vote on an existing request instead of opening a duplicate. Pick the category that fits best, like **Dashboards & cards** or **iOS & macOS**. Explain the problem you want to solve, not only the solution. Other users vote and discuss, and the product team uses popular requests to shape the [roadmap](/roadmap/how-it-works/).
+New ideas go to [feature requests](https://github.com/home-assistant/feature-requests/discussions) in GitHub discussions. Search first, and vote on an existing request instead of opening a duplicate. Pick the category that fits best, like **Dashboards & cards** or **iOS & macOS**. Explain the problem you want to solve, not only the solution. A picture or a small demo can help: see [Show what you mean](/start/show-what-you-mean/). Other users vote and discuss, and the product team uses popular requests to shape the [roadmap](/roadmap/how-it-works/).
 
 ### Architecture discussions
 
