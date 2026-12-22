@@ -8,7 +8,7 @@ source: https://github.com/home-assistant/android/blob/main/.github/workflows/e2
 lastVerified: 2026-12-21
 ---
 
-All other tests fake the server. The end-to-end (E2E) tests don't: they run the real app against a real Home Assistant, the way a user does. That catches what nothing else can, like a change in Core or the frontend that breaks onboarding, or a web view problem on one specific Android version.
+All other tests fake the server. The end-to-end (E2E) tests don't: they run the real app against a real Home Assistant, the way a user does. That catches what nothing else can, like a change in Core or the frontend that breaks onboarding, or a WebView problem on one specific Android version.
 
 They also run the release build, the one R8 shrinks and optimizes before it ships. A class or resource that R8 removed by mistake only fails at runtime, and only in that build.
 
