@@ -1,6 +1,6 @@
 {
   "repository": "home-assistant/frontend",
-  "commit": "d430139ed430f5606a5fd84c161ff9bcae452a76",
+  "commit": "b789f0c637499fcdf4b32a351b9fd67a78b4d395",
   "symbols": [
     {
       "id": "src/common/color/compute-color.ts:computeCssColor",
@@ -45,7 +45,7 @@
       "kind": "function",
       "module": "src/common/decorators/consume-context-entry.ts",
       "path": "src/common/decorators/consume-context-entry.ts",
-      "line": 110,
+      "line": 215,
       "signature": "consumeEntityStates(config: ConsumeEntryConfig)",
       "doc": "Like {@link consumeEntityState} but for one or more entity IDs at `entityIdPath` (a string or string array; wrapped with {@link ensureArray}).",
       "bare": true
@@ -57,7 +57,7 @@
       "kind": "function",
       "module": "src/common/decorators/consume.ts",
       "path": "src/common/decorators/consume.ts",
-      "line": 221,
+      "line": 330,
       "signature": "consumeContext<ValueType, TransformedType = ValueType>(\n  { context, subscribe = false, transform }: {\n    context: Context<unknown, ValueType>;\n    subscribe?: boolean;\n    transform?: (value: ValueType) => TransformedType;\n  }\n)",
       "doc": "`@consume` for fields of a {@link ContextController}.",
       "bare": true
@@ -69,9 +69,21 @@
       "kind": "class",
       "module": "src/common/decorators/consume.ts",
       "path": "src/common/decorators/consume.ts",
-      "line": 147,
+      "line": 256,
       "signature": "class ContextController implements ReactiveController {}",
       "doc": "Base class for reactive controllers whose fields use {@link consumeContext}.",
+      "bare": true
+    },
+    {
+      "id": "src/common/decorators/consume.ts:ContextSubscriptionController",
+      "name": "ContextSubscriptionController",
+      "qualname": "ContextSubscriptionController",
+      "kind": "class",
+      "module": "src/common/decorators/consume.ts",
+      "path": "src/common/decorators/consume.ts",
+      "line": 40,
+      "signature": "class ContextSubscriptionController<ValueType>\n  implements\n    ReactiveController {}",
+      "doc": "Reactive controller that subscribes to a Lit context and hands each delivered value to `assign` — WITHOUT forcing a host update.",
       "bare": true
     },
     {
@@ -105,7 +117,7 @@
       "kind": "function",
       "module": "src/common/image/extract_color.ts",
       "path": "src/common/image/extract_color.ts",
-      "line": 117,
+      "line": 115,
       "signature": "extractColors(url: string, downsampleColors = 16)",
       "doc": null,
       "bare": true
@@ -159,6 +171,18 @@
       "bare": true
     },
     {
+      "id": "src/components/skeleton/skeleton-loading-controller.ts:SkeletonLoadingController",
+      "name": "SkeletonLoadingController",
+      "qualname": "SkeletonLoadingController",
+      "kind": "class",
+      "module": "src/components/skeleton/skeleton-loading-controller.ts",
+      "path": "src/components/skeleton/skeleton-loading-controller.ts",
+      "line": 13,
+      "signature": "class SkeletonLoadingController\n  implements\n    ReactiveController {}",
+      "doc": "Tells the nearest `ha-skeleton-overlay` around a component when it starts and stops loading, through `skeleton-loading` events.",
+      "bare": true
+    },
+    {
       "id": "src/data/alarm_control_panel.ts:AlarmControlPanelEntityFeature",
       "name": "AlarmControlPanelEntityFeature",
       "qualname": "AlarmControlPanelEntityFeature",
@@ -185,7 +209,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 51,
+      "line": 59,
       "signature": "const apiContext = createContext<HomeAssistantApi>(\n  \"hassApi\"\n);",
       "doc": "HTTP and WebSocket API surface: `callService`, `callApi`, `callApiRaw`, `callWS`, `sendWS`, `fetchWithAuth`, and `hassUrl`.",
       "bare": true
@@ -197,7 +221,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 95,
+      "line": 103,
       "signature": "const areasContext = createContext<HomeAssistant[\"areas\"]>(\n  \"areas\"\n);",
       "doc": "Map of all areas in the area registry, keyed by area ID.",
       "bare": true
@@ -209,7 +233,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 160,
+      "line": 168,
       "signature": "const conditionDescriptionsContext = createContext<ConditionDescriptions>(\n  \"conditionDescriptions\"\n);",
       "doc": "Lazy loaded condition platform descriptions, keyed by condition key.",
       "bare": true
@@ -221,7 +245,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 70,
+      "line": 78,
       "signature": "const configContext = createContext<HomeAssistantConfig>(\n  \"hassConfig\"\n);",
       "doc": "HA core configuration together with user session data: `auth`, `config` (core HA config), `user`, `userData`, and `systemData`.",
       "bare": true
@@ -233,7 +257,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 141,
+      "line": 149,
       "signature": "const configEntriesContext = createContext<ConfigEntry[]>(\n  \"configEntries\"\n);",
       "doc": "Lazy loaded config entries array",
       "bare": true
@@ -245,7 +269,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 56,
+      "line": 64,
       "signature": "const connectionContext = createContext<HomeAssistantConnection>(\n  \"hassConnection\"\n);",
       "doc": "WebSocket connection state: `connection`, `connected`, and `debugConnection`.",
       "bare": true
@@ -257,7 +281,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 89,
+      "line": 97,
       "signature": "const devicesContext = createContext<HomeAssistant[\"devices\"]>(\n  \"devices\"\n);",
       "doc": "Map of all devices in the device registry, keyed by device ID.",
       "bare": true
@@ -269,9 +293,21 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 83,
+      "line": 91,
       "signature": "const entitiesContext = createContext<HomeAssistant[\"entities\"]>(\n  \"entities\"\n);",
       "doc": "Map of all entities in the entity registry, keyed by entity ID.",
+      "bare": true
+    },
+    {
+      "id": "src/data/context/index.ts:entityStatesHubContext",
+      "name": "entityStatesHubContext",
+      "qualname": "entityStatesHubContext",
+      "kind": "context",
+      "module": "src/data/context/index.ts",
+      "path": "src/data/context/index.ts",
+      "line": 39,
+      "signature": "const entityStatesHubContext = createContext<EntityStatesHub>(\n  \"entityStatesHub\"\n);",
+      "doc": "Internal entity states hub with per-entity subscriptions.",
       "bare": true
     },
     {
@@ -281,7 +317,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 100,
+      "line": 108,
       "signature": "const floorsContext = createContext<HomeAssistant[\"floors\"]>(\n  \"floors\"\n);",
       "doc": "Map of all floors in the floor registry, keyed by floor ID.",
       "bare": true
@@ -293,7 +329,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 77,
+      "line": 85,
       "signature": "const formattersContext = createContext<HomeAssistantFormatters>(\n  \"hassFormatters\"\n);",
       "doc": "Entity formatting functions: `formatEntityState`, `formatEntityStateToParts`, `formatEntityAttributeValue`, `formatEntityAttributeValueToParts`, `formatEntityAttributeName`, and `formatEntityName`.",
       "bare": true
@@ -305,7 +341,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 135,
+      "line": 143,
       "signature": "const fullEntitiesContext = createContext<EntityRegistryEntry[]>(\n  \"extendedEntities\"\n);",
       "doc": "Lazy loaded entity registry array",
       "bare": true
@@ -317,7 +353,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 44,
+      "line": 52,
       "signature": "const internationalizationContext = createContext<HomeAssistantInternationalization>(\n  \"hassInternationalization\"\n);",
       "doc": "i18n state: active language, locale settings, the `localize` function, translation metadata, and the `loadBackendTranslation` / `loadFragmentTranslation` loaders.",
       "bare": true
@@ -329,7 +365,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 130,
+      "line": 138,
       "signature": "const labelsContext = createContext<LabelRegistryEntry[]>(\n  \"labels\"\n);",
       "doc": "Lazy loaded labels registry, keyed by label ID.",
       "bare": true
@@ -341,7 +377,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 172,
+      "line": 180,
       "signature": "const localizeContext = createContext<HomeAssistant[\"localize\"]>(\n  \"localize\"\n);",
       "doc": null,
       "bare": true
@@ -353,7 +389,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 147,
+      "line": 155,
       "signature": "const manifestsContext = createContext<DomainManifestLookup>(\n  \"manifests\"\n);",
       "doc": "Lazy loaded integration manifests, keyed by domain.",
       "bare": true
@@ -365,7 +401,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 105,
+      "line": 113,
       "signature": "const narrowViewportContext = createContext<boolean>(\n  \"narrowViewport\"\n);",
       "doc": "Whether the main Home Assistant viewport is using the narrow layout.",
       "bare": true
@@ -377,7 +413,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 110,
+      "line": 118,
       "signature": "const reducedMotionContext = createContext<boolean>(\n  \"reducedMotion\"\n);",
       "doc": "Whether the user prefers reduced motion.",
       "bare": true
@@ -389,7 +425,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 26,
+      "line": 27,
       "signature": "const registriesContext = createContext<HomeAssistantRegistries>(\n  \"hassRegistries\"\n);",
       "doc": "Entity, device, area, and floor registries",
       "bare": true
@@ -401,7 +437,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 37,
+      "line": 45,
       "signature": "const servicesContext = createContext<HomeAssistant[\"services\"]>(\n  \"services\"\n);",
       "doc": "Provides the map of all available Home Assistant services, keyed by domain.",
       "bare": true
@@ -413,7 +449,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 32,
+      "line": 33,
       "signature": "const statesContext = createContext<HomeAssistant[\"states\"]>(\n  \"states\"\n);",
       "doc": "Live map of all entity states, keyed by entity ID.",
       "bare": true
@@ -425,7 +461,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 182,
+      "line": 190,
       "signature": "const themesContext = createContext<HomeAssistant[\"themes\"]>(\n  \"themes\"\n);",
       "doc": null,
       "bare": true
@@ -437,7 +473,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 153,
+      "line": 161,
       "signature": "const triggerDescriptionsContext = createContext<TriggerDescriptions>(\n  \"triggerDescriptions\"\n);",
       "doc": "Lazy loaded trigger platform descriptions, keyed by trigger key.",
       "bare": true
@@ -449,7 +485,7 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 64,
+      "line": 72,
       "signature": "const uiContext = createContext<HomeAssistantUI>(\"hassUi\");",
       "doc": "UI preferences and global UI state: themes, selected theme, panels, sidebar mode, kiosk mode, shortcuts, vibration, and `suspendWhenHidden`.",
       "bare": true
@@ -461,9 +497,21 @@
       "kind": "context",
       "module": "src/data/context/index.ts",
       "path": "src/data/context/index.ts",
-      "line": 189,
+      "line": 197,
       "signature": "const userContext = createContext<HomeAssistant[\"user\"]>(\n  \"user\"\n);",
       "doc": null,
+      "bare": true
+    },
+    {
+      "id": "src/data/energy-collection-controller.ts:EnergyCollectionController.placeholderData",
+      "name": "placeholderData",
+      "qualname": "EnergyCollectionController.placeholderData",
+      "kind": "property",
+      "module": "src/data/energy-collection-controller.ts",
+      "path": "src/data/energy-collection-controller.ts",
+      "line": 137,
+      "signature": "EnergyCollectionController.placeholderData: EnergyData | undefined",
+      "doc": "The data the host is about to get, without its statistics, once the collection knows the energy preferences.",
       "bare": true
     },
     {
@@ -662,7 +710,7 @@
       "kind": "function",
       "module": "src/data/todo.ts",
       "path": "src/data/todo.ts",
-      "line": 84,
+      "line": 90,
       "signature": "subscribeItems(\n  connection: Connection,\n  entity_id: string,\n  callback: (update: TodoItems) => void\n)",
       "doc": null,
       "bare": true
@@ -674,7 +722,7 @@
       "kind": "enum",
       "module": "src/data/update.ts",
       "path": "src/data/update.ts",
-      "line": 22,
+      "line": 23,
       "signature": "enum UpdateEntityFeature {\n  INSTALL,\n  SPECIFIC_VERSION,\n  PROGRESS,\n  BACKUP,\n  RELEASE_NOTES,\n}",
       "doc": null,
       "bare": true,
@@ -693,7 +741,7 @@
       "kind": "function",
       "module": "src/data/update.ts",
       "path": "src/data/update.ts",
-      "line": 81,
+      "line": 82,
       "signature": "updateIsInstalling(entity: UpdateEntity): boolean",
       "doc": null,
       "bare": true
@@ -775,7 +823,7 @@
       "kind": "function",
       "module": "src/data/ws-templates.ts",
       "path": "src/data/ws-templates.ts",
-      "line": 34,
+      "line": 33,
       "signature": "subscribeRenderTemplate(\n  conn: Connection,\n  onChange: (\n    result: RenderTemplateResult | RenderTemplateError\n  ) => void,\n  params: {\n    template: string;\n    entity_ids?: string | string[];\n    variables?: Record<string, unknown>;\n    timeout?: number;\n    strict?: boolean;\n    report_errors?: boolean;\n  }\n): Promise<UnsubscribeFunc>",
       "doc": null,
       "bare": true
@@ -919,7 +967,7 @@
       "kind": "mixin",
       "module": "src/mixins/conditional-listener-mixin.ts",
       "path": "src/mixins/conditional-listener-mixin.ts",
-      "line": 36,
+      "line": 38,
       "signature": "ConditionalListenerMixin<TConfig extends ConditionalConfig = ConditionalConfig>(\n  superClass: Constructor<ReactiveElement>\n)",
       "doc": "Mixin for dashboard visibility.",
       "bare": true
@@ -949,30 +997,6 @@
       "bare": true
     },
     {
-      "id": "src/mixins/subscribe-mixin.ts:SubscribeMixin",
-      "name": "SubscribeMixin",
-      "qualname": "SubscribeMixin",
-      "kind": "mixin",
-      "module": "src/mixins/subscribe-mixin.ts",
-      "path": "src/mixins/subscribe-mixin.ts",
-      "line": 10,
-      "signature": "SubscribeMixin<T extends Constructor<ReactiveElement>>(\n  superClass: T\n)",
-      "doc": null,
-      "bare": true
-    },
-    {
-      "id": "src/mixins/subscribe-mixin.ts:SubscribeMixin.hassSubscribeRequiredHostProps",
-      "name": "hassSubscribeRequiredHostProps",
-      "qualname": "SubscribeMixin.hassSubscribeRequiredHostProps",
-      "kind": "property",
-      "module": "src/mixins/subscribe-mixin.ts",
-      "path": "src/mixins/subscribe-mixin.ts",
-      "line": 17,
-      "signature": "SubscribeMixin.hassSubscribeRequiredHostProps?: string[]",
-      "doc": null,
-      "bare": true
-    },
-    {
       "id": "src/panels/lovelace/common/evaluate-filter.ts:evaluateStateFilter",
       "name": "evaluateStateFilter",
       "qualname": "evaluateStateFilter",
@@ -991,7 +1015,7 @@
       "kind": "function",
       "module": "src/panels/lovelace/common/validate-condition.ts",
       "path": "src/panels/lovelace/common/validate-condition.ts",
-      "line": 528,
+      "line": 540,
       "signature": "checkConditionsMet(\n  conditions: (Condition | LegacyCondition)[],\n  hass: ConditionHass,\n  context: ConditionContext\n): boolean",
       "doc": "Return the result of applying conditions",
       "bare": true
@@ -1003,7 +1027,7 @@
       "kind": "class",
       "module": "src/panels/lovelace/components/hui-conditional-base.ts",
       "path": "src/panels/lovelace/components/hui-conditional-base.ts",
-      "line": 17,
+      "line": 18,
       "signature": "class HuiConditionalBase\n  extends\n    ConditionalListenerMixin<ConditionalCardConfig | ConditionalRowConfig>(ReactiveElement) {}",
       "doc": null,
       "bare": true
@@ -1027,7 +1051,7 @@
       "kind": "function",
       "module": "src/panels/lovelace/create-element/create-card-element.ts",
       "path": "src/panels/lovelace/create-element/create-card-element.ts",
-      "line": 145,
+      "line": 172,
       "signature": "createCardElement(config: LovelaceCardConfig)",
       "doc": null,
       "bare": true
@@ -1090,6 +1114,42 @@
       "line": 100,
       "signature": "LovelaceCard.getGridOptions(): LovelaceGridOptions",
       "doc": null,
+      "bare": true
+    },
+    {
+      "id": "src/state/entity-states-hub.ts:EntityStatesHub",
+      "name": "EntityStatesHub",
+      "qualname": "EntityStatesHub",
+      "kind": "class",
+      "module": "src/state/entity-states-hub.ts",
+      "path": "src/state/entity-states-hub.ts",
+      "line": 13,
+      "signature": "class EntityStatesHub {}",
+      "doc": "Read-only per-entity state index shared through `entityStatesHubContext`, backed by `EntityStatesStore` from `home-assistant-js-websocket`.",
+      "bare": true
+    },
+    {
+      "id": "src/state/entity-states-hub.ts:EntityStatesHub.subscribeEntities",
+      "name": "subscribeEntities",
+      "qualname": "EntityStatesHub.subscribeEntities",
+      "kind": "method",
+      "module": "src/state/entity-states-hub.ts",
+      "path": "src/state/entity-states-hub.ts",
+      "line": 39,
+      "signature": "EntityStatesHub.subscribeEntities(\n  entityIds: Iterable<string>,\n  cb: () => void\n): UnsubscribeFunc",
+      "doc": null,
+      "bare": true
+    },
+    {
+      "id": "src/state/legacy-hass-states.ts:LegacyHassStatesController",
+      "name": "LegacyHassStatesController",
+      "qualname": "LegacyHassStatesController",
+      "kind": "class",
+      "module": "src/state/legacy-hass-states.ts",
+      "path": "src/state/legacy-hass-states.ts",
+      "line": 35,
+      "signature": "class LegacyHassStatesController {}",
+      "doc": "`hass` no longer changes when entity states change.",
       "bare": true
     },
     {

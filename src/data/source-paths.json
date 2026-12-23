@@ -649,6 +649,12 @@
       "type": "folder"
     },
     {
+      "path": "src/components/chart/chart-placeholder.ts",
+      "repository": "home-assistant/frontend",
+      "branch": "dev",
+      "type": "file"
+    },
+    {
       "path": "src/components/ha-empty-state.ts",
       "repository": "home-assistant/frontend",
       "branch": "dev",
@@ -679,6 +685,24 @@
       "type": "folder"
     },
     {
+      "path": "src/components/skeleton/skeleton-arrival.ts",
+      "repository": "home-assistant/frontend",
+      "branch": "dev",
+      "type": "file"
+    },
+    {
+      "path": "src/components/skeleton/skeleton-loading-controller.ts",
+      "repository": "home-assistant/frontend",
+      "branch": "dev",
+      "type": "file"
+    },
+    {
+      "path": "src/components/skeleton/skeleton-sizes.ts",
+      "repository": "home-assistant/frontend",
+      "branch": "dev",
+      "type": "file"
+    },
+    {
       "path": "src/components/tile/",
       "repository": "home-assistant/frontend",
       "branch": "dev",
@@ -704,6 +728,12 @@
     },
     {
       "path": "src/data/cover.ts",
+      "repository": "home-assistant/frontend",
+      "branch": "dev",
+      "type": "file"
+    },
+    {
+      "path": "src/data/energy-collection-controller.ts",
       "repository": "home-assistant/frontend",
       "branch": "dev",
       "type": "file"
@@ -1099,12 +1129,6 @@
       "type": "file"
     },
     {
-      "path": "src/mixins/subscribe-mixin.ts",
-      "repository": "home-assistant/frontend",
-      "branch": "dev",
-      "type": "file"
-    },
-    {
       "path": "src/panels/",
       "repository": "home-assistant/frontend",
       "branch": "dev",
@@ -1339,6 +1363,12 @@
       "type": "file"
     },
     {
+      "path": "src/panels/lovelace/create-element/create-card-element.ts",
+      "repository": "home-assistant/frontend",
+      "branch": "dev",
+      "type": "file"
+    },
+    {
       "path": "src/panels/lovelace/create-element/create-row-element.ts",
       "repository": "home-assistant/frontend",
       "branch": "dev",
@@ -1541,6 +1571,18 @@
       "repository": "home-assistant/frontend",
       "branch": "dev",
       "type": "folder"
+    },
+    {
+      "path": "src/state/entity-states-hub.ts",
+      "repository": "home-assistant/frontend",
+      "branch": "dev",
+      "type": "file"
+    },
+    {
+      "path": "src/state/legacy-hass-states.ts",
+      "repository": "home-assistant/frontend",
+      "branch": "dev",
+      "type": "file"
     },
     {
       "path": "src/translations/",
@@ -2056,6 +2098,16 @@
       "pages": [
         "src/content/docs/core/development/checks.md:70",
         "src/content/docs/core/quality-scale/quality-scale-file.md:70"
+      ]
+    },
+    {
+      "path": "src/mixins/subscribe-mixin.ts",
+      "repositories": [
+        "home-assistant/frontend"
+      ],
+      "pages": [
+        "src/content/docs/frontend/architecture/components.md:94",
+        "src/content/docs/frontend/architecture/data.md:88"
       ]
     }
   ]
