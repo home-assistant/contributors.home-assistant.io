@@ -143,6 +143,71 @@ disconnectedCallback() {
 
 The callback gets the value of the context, and with `subscribe` set, it is called again on every change. Always unsubscribe when the card is removed. The keys of the contexts, like `states`, `entities`, `hassApi`, and `hassInternationalization`, are defined in [`src/data/context/index.ts`](https://github.com/home-assistant/frontend/blob/dev/src/data/context/index.ts).
 
+### Find entities and devices
+
+The registries are in `hass` too, as `hass.entities`, `hass.devices`, `hass.areas`, and `hass.floors`, and in the contexts of the same names. To find the entities of a device, filter `hass.entities`:
+
+```js
+const entityIds = Object.values(hass.entities)
+  .filter((entity) => entity.device_id === deviceId)
+  .map((entity) => entity.entity_id);
+```
+
+The device of an entity is `hass.devices[hass.entities[entityId]?.device_id]`. When an entity in `hass.entities` is added, removed, or changed, `hass.entities` becomes a new object, so compare it with `!==` to know when to look again.
+
+`hass.entities` only has the fields the interface needs. When your card needs more, like the `unique_id`, `config_entry_id`, or `options` of an entity, ask for just the entities you need:
+
+```js
+const entries = await hass.callWS({
+  type: "config/entity_registry/get_entries",
+  entity_ids: entityIds,
+});
+```
+
+The result is keyed by entity ID, with `null` for an ID that is not in the registry.
+
+Avoid `config/entity_registry/list` in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included, with more fields for each than `hass.entities` has, and the dashboard has to download and parse all of it on top of what it already loaded.
+
+On one Home Assistant 2026.12 installation with 4,523 registry entries, 2,800 of them disabled, the list was 2.8 MB of JSON, compared with 261 KB for `config/entity_registry/list_for_display`, which `hass.entities` is built from. On a 1 GB Android tablet, fetching and parsing the full list took 1.4 to 1.7 seconds over 3 runs.
+
+To check your own installation, run this in the browser console on a dashboard. It prints the number of entries, the size of the JSON in characters, and the time it took in milliseconds:
+
+```js
+const hass = document.querySelector("home-assistant").hass;
+const start = performance.now();
+const list = await hass.callWS({ type: "config/entity_registry/list" });
+const ms = performance.now() - start;
+console.log(list.length, JSON.stringify(list).length, ms);
+```
+
+To keep the entries from `get_entries` current, subscribe with `config/entity_registry/subscribe_entries` instead of calling it again. The first event has the entries of all the IDs you named, and later events only the ones that changed, so merge each event into what you have. A `null` entry is an entity that is not in the registry:
+
+```js
+this._entries = {};
+this._unsubscribe = await hass.connection.subscribeMessage(
+  (changes) => {
+    this._entries = { ...this._entries, ...changes };
+  },
+  {
+    type: "config/entity_registry/subscribe_entries",
+    entity_ids: entityIds,
+  }
+);
+```
+
+To follow every entity in some domains instead, disabled ones included, pass `domains: ["light", "switch"]` in place of `entity_ids`.
+
+After a reconnect, the library subscribes again and Core sends a first event with the current entries again. With `entity_ids`, that event has every ID you named, so merging it works. With `domains`, an entity that was removed while the connection was down is not in it, so empty your entries when the connection comes back. The library fires `ready` right after it subscribes again, before Core answers:
+
+```js
+this._onReady = () => {
+  this._entries = {};
+};
+hass.connection.addEventListener("ready", this._onReady);
+```
+
+When the card is removed, call `this._unsubscribe()`, and `hass.connection.removeEventListener("ready", this._onReady)` if you added the listener. See [Subscribe to entity registry entries](/core/internals/websocket-api/#subscribe-to-entity-registry-entries) for what the events hold.
+
 ## Card helpers
 
 The frontend offers a few helpers to custom cards, for example to create a built-in card inside yours:
