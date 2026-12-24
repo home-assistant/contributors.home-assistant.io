@@ -17,7 +17,7 @@ Home Assistant OS has an SSH server for developers, [Dropbear](https://matt.ucc.
 
 ### Add your key
 
-1. If you don't have an SSH key yet, create one with `ssh-keygen -t ed25519`. GitHub's guide to [generating a new SSH key](https://docs.github.com/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) covers every operating system.
+1. If you don't have an SSH key yet, create one with `ssh-keygen -t ecdsa -b 384`. GitHub's guide to [generating a new SSH key](https://docs.github.com/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) covers every operating system.
 2. Format a USB drive with the label `CONFIG`, see [the CONFIG USB drive](/os/operating-system/configuration/#the-config-usb-drive).
 3. Create a file named `authorized_keys` in the root of the drive, without an extension. Put your *public* key in it, the content of the file ending in `.pub`, one key per line. Use Unix line endings (LF), and plain ASCII.
 4. Plug the drive into the device, and run `ha os import`, or reboot with the drive plugged in.
