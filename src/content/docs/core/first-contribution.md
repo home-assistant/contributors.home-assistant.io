@@ -11,7 +11,7 @@ Plan an evening for the setup. Building the development container for the first 
 
 ## 1. Say hi
 
-Join the [Home Assistant Discord](https://www.home-assistant.io/join-chat/). Under **Channels & Roles**, choose **I want to contribute dev skills to Home Assistant** to see the channels for development. General development questions, like whether an integration belongs in core, fit **#developers**. When you are stuck on code, start a thread in **#coding-support**. You do not need permission to start, but it helps to know where to ask when you get stuck.
+Join the [Home Assistant Discord](https://www.home-assistant.io/join-chat/). Under **Channels & Roles**, choose **I want to contribute dev skills to Home Assistant** to see the channels for development. General development questions, like how to publish a new integration in the Marketplace, fit **#developers**. When you are stuck on code, start a thread in **#coding-support**. You do not need permission to start, but it helps to know where to ask when you get stuck.
 
 ## 2. Set up your environment
 
@@ -132,4 +132,5 @@ While you wait, review other pull requests. The template asks you to review two,
 
 - Read [after you open a pull request](/core/development/review-process/) to know what to expect.
 - Look at the [development checklist](/core/development/checklist/) before your next change.
-- Want to build something bigger? Start with [building integrations](/core/integrations/). For a new integration of your own, read [does it belong in core](/core/integrations/create/#does-it-belong-in-core) first: the project recommends the [Marketplace](/marketplace/) as its first home.
+- Want to build something bigger? Start with [building integrations](/core/integrations/). A new integration of your own goes to the [Marketplace](/marketplace/).
+  See [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).

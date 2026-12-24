@@ -11,7 +11,7 @@ The meeting decides, but it doesn't decide behind closed doors. Every proposal s
 
 ## When something is an architecture question
 
-Most changes don't need a discussion first: a bug fix, a new feature in an integration, or a new integration that is [ready for core](/core/integrations/create/#does-it-belong-in-core). Open a pull request.
+Most changes don't need a discussion first, like a bug fix or a new feature in an integration. Open a pull request.
 
 Start a discussion when a change affects how everyone builds on Home Assistant, for example:
 
