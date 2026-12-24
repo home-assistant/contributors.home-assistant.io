@@ -24,4 +24,4 @@ Home Assistant uses the word category for other things too. They are not the sam
 
 - The categories created in Home Assistant itself, to organize automations, scripts, scenes, and helpers. Those live in the category registry, and are the same for everyone using that Home Assistant.
 - An [entity category](/glossary/entity-category/) marks an entity as configuration or diagnostic.
-- In the Marketplace and the HACS action, `category` is the type of repository: an integration, a dashboard plugin, a theme, or a template.
+- In the Marketplace and its validation action, `category` is the type of repository: an integration, a dashboard plugin, a theme, or a template.
