@@ -1,6 +1,6 @@
 {
   "repository": "home-assistant/core",
-  "commit": "3d93b1c98a72cdb264694b88bda7f2dc0d1b9f1f",
+  "commit": "3a72ed0653b882dd93f51ea58cbf96a3338fe887",
   "symbols": [
     {
       "id": "homeassistant.auth.AuthManager",
@@ -123,7 +123,7 @@
       "kind": "method",
       "module": "homeassistant.components.ai_task.entity",
       "path": "homeassistant/components/ai_task/entity.py",
-      "line": 157,
+      "line": 156,
       "signature": "async def _async_evaluate(\n    task: EvaluationTask,\n) -> EvaluationTaskResult:",
       "doc": "Handle an evaluation task.",
       "bare": true
@@ -135,7 +135,7 @@
       "kind": "method",
       "module": "homeassistant.components.ai_task.entity",
       "path": "homeassistant/components/ai_task/entity.py",
-      "line": 115,
+      "line": 114,
       "signature": "async def _async_generate_data(\n    task: GenDataTask,\n    chat_log: ChatLog,\n) -> GenDataTaskResult:",
       "doc": "Handle a gen data task.",
       "bare": true
@@ -147,7 +147,7 @@
       "kind": "method",
       "module": "homeassistant.components.ai_task.entity",
       "path": "homeassistant/components/ai_task/entity.py",
-      "line": 138,
+      "line": 137,
       "signature": "async def _async_generate_image(\n    task: GenImageTask,\n    chat_log: ChatLog,\n) -> GenImageTaskResult:",
       "doc": "Handle a gen image task.",
       "bare": true
@@ -598,7 +598,7 @@
       "kind": "enum",
       "module": "homeassistant.components.assist_satellite.const",
       "path": "homeassistant/components/assist_satellite/const.py",
-      "line": 25,
+      "line": 29,
       "signature": "class AssistSatelliteEntityFeature(IntFlag):",
       "doc": "Supported features of Assist satellite entity.",
       "bare": true,
@@ -752,7 +752,7 @@
       "kind": "function",
       "module": "homeassistant.components.automation",
       "path": "homeassistant/components/automation/__init__.py",
-      "line": 119,
+      "line": 121,
       "signature": "def automations_with_entity(\n    hass: HomeAssistant,\n    entity_id: str,\n) -> list[str]:",
       "doc": "Return all automations that reference the entity.",
       "bare": true
@@ -3430,7 +3430,7 @@
       "kind": "class",
       "module": "homeassistant.components.media_player.browse_media",
       "path": "homeassistant/components/media_player/browse_media.py",
-      "line": 100,
+      "line": 98,
       "signature": "BrowseMedia(\n    *,\n    media_class: MediaClass | str,\n    media_content_id: str,\n    media_content_type: MediaType | str,\n    title: str,\n    can_play: bool,\n    can_expand: bool,\n    children: Sequence[BrowseMedia] | None = None,\n    children_media_class: MediaClass | str | None = None,\n    thumbnail: str | None = None,\n    not_shown: int = 0,\n    can_search: bool = False,\n    search_media_classes: list[MediaClass] | None = None,\n)",
       "doc": "Represent a browsable media file.",
       "bare": true
@@ -3442,7 +3442,7 @@
       "kind": "class",
       "module": "homeassistant.components.media_player.browse_media",
       "path": "homeassistant/components/media_player/browse_media.py",
-      "line": 180,
+      "line": 178,
       "signature": "class SearchMedia:",
       "doc": "Represent search results.",
       "bare": true
@@ -3454,7 +3454,7 @@
       "kind": "class",
       "module": "homeassistant.components.media_player.browse_media",
       "path": "homeassistant/components/media_player/browse_media.py",
-      "line": 194,
+      "line": 192,
       "signature": "class SearchMediaQuery:",
       "doc": "Represent a search media file.",
       "bare": true
@@ -4033,7 +4033,7 @@
       "kind": "function",
       "module": "homeassistant.components.mqtt.util",
       "path": "homeassistant/components/mqtt/util.py",
-      "line": 222,
+      "line": 233,
       "signature": "async def async_wait_for_mqtt_client(\n    hass: HomeAssistant,\n) -> bool:",
       "doc": "Wait for the MQTT client to become available.",
       "bare": true
@@ -4045,7 +4045,7 @@
       "kind": "function",
       "module": "homeassistant.components.mqtt.util",
       "path": "homeassistant/components/mqtt/util.py",
-      "line": 334,
+      "line": 345,
       "signature": "def valid_publish_topic(topic: Any) -> str:",
       "doc": "Validate that we can publish using this MQTT topic.",
       "bare": true
@@ -4057,7 +4057,7 @@
       "kind": "function",
       "module": "homeassistant.components.mqtt.util",
       "path": "homeassistant/components/mqtt/util.py",
-      "line": 296,
+      "line": 307,
       "signature": "def valid_subscribe_topic(topic: Any) -> str:",
       "doc": "Validate that we can subscribe using this MQTT topic.",
       "bare": true
@@ -4371,7 +4371,7 @@
       "kind": "class",
       "module": "homeassistant.components.radio_frequency.helpers",
       "path": "homeassistant/components/radio_frequency/helpers.py",
-      "line": 228,
+      "line": 312,
       "signature": "class RadioFrequencyReceiverConsumerEntity(\n    RadioFrequencyConsumerEntity,\n):",
       "doc": "Base entity for integrations that consume signals from an RF receiver.",
       "bare": true
@@ -4383,7 +4383,7 @@
       "kind": "class",
       "module": "homeassistant.components.radio_frequency.helpers",
       "path": "homeassistant/components/radio_frequency/helpers.py",
-      "line": 201,
+      "line": 285,
       "signature": "class RadioFrequencyTransmitterConsumerEntity(\n    RadioFrequencyConsumerEntity,\n):",
       "doc": "Base entity for integrations that send commands via an RF transmitter.",
       "bare": true
@@ -4545,7 +4545,7 @@
       "kind": "function",
       "module": "homeassistant.components.script",
       "path": "homeassistant/components/script/__init__.py",
-      "line": 93,
+      "line": 94,
       "signature": "def scripts_with_entity(\n    hass: HomeAssistant,\n    entity_id: str,\n) -> list[str]:",
       "doc": "Return all scripts that reference the entity.",
       "bare": true
@@ -7442,7 +7442,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.aiohttp_client",
       "path": "homeassistant/helpers/aiohttp_client.py",
-      "line": 255,
+      "line": 259,
       "signature": "def async_create_clientsession(\n    hass: HomeAssistant,\n    verify_ssl: bool = True,\n    auto_cleanup: bool = True,\n    family: socket.AddressFamily = socket.AF_UNSPEC,\n    ssl_cipher: ssl_util.SSLCipherList = ssl_util.SSLCipherList.PYTHON_DEFAULT,\n    **kwargs: Any,\n) -> aiohttp.ClientSession:",
       "doc": "Create a new ClientSession with kwargs, i.e. for cookies.",
       "bare": true
@@ -7454,7 +7454,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.aiohttp_client",
       "path": "homeassistant/helpers/aiohttp_client.py",
-      "line": 226,
+      "line": 230,
       "signature": "def async_get_clientsession(\n    hass: HomeAssistant,\n    verify_ssl: bool = True,\n    family: socket.AddressFamily = socket.AF_UNSPEC,\n    ssl_cipher: ssl_util.SSLCipherList = ssl_util.SSLCipherList.PYTHON_DEFAULT,\n) -> aiohttp.ClientSession:",
       "doc": "Return default aiohttp ClientSession.",
       "bare": true
@@ -9256,7 +9256,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.service",
       "path": "homeassistant/helpers/service.py",
-      "line": 1401,
+      "line": 1414,
       "signature": "def async_get_config_entry(\n    hass: HomeAssistant,\n    domain: str,\n    entry_id: str | None,\n) -> ConfigEntry:",
       "doc": "Get and validate a service config entry.",
       "bare": true
@@ -9268,7 +9268,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.service",
       "path": "homeassistant/helpers/service.py",
-      "line": 1034,
+      "line": 1047,
       "signature": "def async_register_admin_service(\n    hass: HomeAssistant,\n    domain: str,\n    service: str,\n    service_func: Callable[\n        [ServiceCall],\n        Coroutine[\n            Any,\n            Any,\n            ServiceResponse | EntityServiceResponse,\n        ] | ServiceResponse | EntityServiceResponse | None,\n    ],\n    schema: VolSchemaType = probatio.Schema(\n        {}, extra=probatio.PREVENT_EXTRA\n    ),\n    supports_response: SupportsResponse = SupportsResponse.NONE,\n    *,\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n) -> None:",
       "doc": "Register a service that requires admin access.",
       "bare": true
@@ -9280,7 +9280,7 @@
       "kind": "function",
       "module": "homeassistant.helpers.service",
       "path": "homeassistant/helpers/service.py",
-      "line": 1321,
+      "line": 1334,
       "signature": "def async_register_platform_entity_service(\n    hass: HomeAssistant,\n    service_domain: str,\n    service_name: str,\n    *,\n    admin_only: bool = False,\n    description_placeholders: Mapping[\n        str, str\n    ] | None = None,\n    entity_device_classes: Iterable[\n        str | None\n    ] | None = None,\n    entity_domain: str,\n    func: str | Callable[..., Any],\n    required_features: Iterable[int] | None = None,\n    schema: VolDictType | VolSchemaType | None,\n    supports_response: SupportsResponse = SupportsResponse.NONE,\n) -> None:",
       "doc": "Help registering a platform entity service.",
       "bare": true
