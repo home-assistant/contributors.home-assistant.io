@@ -145,7 +145,7 @@ internal class KalmanFilter @Keep constructor() : RssiFilter {
 
 Make your annotation as specific as possible for what is reached: a constructor, a function, or a field. `@Keep` on a class keeps every member of it, which is usually more than you need.
 
-A keep rule in a rule file is the exception, for what an annotation can't express: a pattern over many classes, generated code, or code the project doesn't own. Discuss a new rule with a maintainer first, because each one needs their approval. Give it a comment that says what reaches the code and how, and put it in the file that fits:
+A keep rule in a rule file is the exception, for what an annotation can't express: a pattern over many classes, generated code, or code the project doesn't own. Give it a comment that says what reaches the code and how, and put it in the file that fits:
 
 - `consumer-rules.pro` of the library module, for code in that module.
 - `proguard-rules.pro` of the app module, for code in that module only.
