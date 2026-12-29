@@ -126,7 +126,7 @@ When `FailFast` triggers, Logcat shows a large `CRITICAL FAILURE: FAIL-FAST` ban
 
 ## Keep code that R8 can't see
 
-Release builds are shrunk and optimized by R8. It removes code that nothing calls, and it can't see a call made through reflection, serialization, or native code. Code that is only reached that way gets removed, and that only fails at runtime, in a release build.
+Release builds are shrunk and optimized by R8 but not obfuscated. It removes code that nothing calls, and it can't see a call made through reflection, serialization, or native code. Code that is only reached that way gets removed, and that only fails at runtime, in a release build.
 
 When that happens, keep the narrowest thing that fixes it, next to the code that needs it. Use the `@Keep` annotation from `androidx.annotation` whenever it can express what you need, and explain in the KDoc what reaches the code and how:
 
@@ -143,7 +143,7 @@ internal class KalmanFilter @Keep constructor() : RssiFilter {
 }
 ```
 
-Annotate the member that is reached: a constructor, a function, or a field. `@Keep` on a class keeps every member of it, which is usually more than you need.
+Make your annotation as specific as possible for what is reached: a constructor, a function, or a field. `@Keep` on a class keeps every member of it, which is usually more than you need.
 
 A keep rule in a rule file is the exception, for what an annotation can't express: a pattern over many classes, generated code, or code the project doesn't own. Discuss a new rule with a maintainer first, because each one needs their approval. Give it a comment that says what reaches the code and how, and put it in the file that fits:
 
