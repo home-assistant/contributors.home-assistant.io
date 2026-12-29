@@ -40,6 +40,8 @@ async def async_setup_entry(
 
 Without a coordinator, you can also start the flow yourself with `entry.async_start_reauth(hass)`.
 
+Your reauthentication steps can rely on the migrated data of the entry. Home Assistant does not start the flow while a [migration](/core/integrations/config-entries/#migrations-that-contact-a-device-or-service) of the entry is running, or after it failed.
+
 ### Handle it
 
 The flow starts at `async_step_reauth`, with the data of the config entry. Show a form, check the new credentials, and update the existing entry:
