@@ -52,7 +52,7 @@ Keys the Supervisor does not know are ignored without a warning, so check your s
 | `stage` | string | `stable` | Where the app is in its life: `stable`, `experimental`, or `deprecated`. |
 | `init` | bool | `true` | Run the container with Docker's default init process. Set to `false` when the image has its own init, which is the case for all Home Assistant base images (S6 overlay version 3 does not start otherwise). |
 | `timeout` | integer | `10` | Seconds the Supervisor waits for the app to stop before it kills the container. Between 10 and 300. |
-| `breaking_versions` | list | | Versions that need the user's attention. Automatic updates never install, or cross, one of these versions. |
+| `breaking_versions` | list | | Versions that need the user's attention. Automatic updates never install, or cross, one of these versions. When you add a new breaking version, keep the older ones in the list because they still protect users who haven't updated past them yet.|
 | `environment` | mapping | | Extra environment variables for the container. |
 | `legacy` | bool | `false` | For images without the Home Assistant labels: also passes the top-level options, if they are a string or a number, as environment variables. |
 | `stdin` | bool | `false` | Keep the standard input of the container open, so Home Assistant can send data with the `hassio.app_stdin` action. |
