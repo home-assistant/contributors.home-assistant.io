@@ -35,7 +35,7 @@ Don't use the form for:
 1. **Form error**: an error about the whole form, at the top
 2. **Field error or warning**: an [alert](/design/components/alert/) right above the field it is about
 3. **Field**: the control for one value, with its label and helper. Most fields are a [selector](/design/components/selector/).
-4. **Grid**: optional, fields next to each other
+4. **Grid**: optional, fields next to each other, with an optional helper below them
 5. **Expandable section**: optional, fields under a header that opens and closes
 
 ## Variants
@@ -67,6 +67,8 @@ A grid puts fields next to each other. Use it for short fields that belong toget
 <Demo hass layout="stack">
   <ha-form data-props='{"schema": [{"name": "", "type": "grid", "schema": [{"name": "Minimum", "selector": {"number": {"mode": "box"}}}, {"name": "Maximum", "selector": {"number": {"mode": "box"}}}]}, {"name": "Step", "selector": {"number": {"mode": "box"}}}], "data": {"Minimum": 0, "Maximum": 100, "Step": 1}}'></ha-form>
 </Demo>
+
+A grid can have one help text for all its fields. It shows below them, across the full width. Use it to explain how the fields work together, instead of repeating the same text under each field.
 
 ### Expandable sections
 
@@ -119,6 +121,7 @@ The form only sets the spacing between its parts. Each field has the specs of it
 | Space between a field alert and its field | 4px | None |
 | Grid column gap | 8px | `--ha-space-2` |
 | Grid row gap | 24px | `--ha-space-6` |
+| Space between a grid and its helper | 8px | `--ha-space-2` |
 | Grid minimum column width | 200px | `--form-grid-min-width` |
 | Grid columns | As many as fit | `--form-grid-column-count` |
 | Expandable section | Outlined [expansion panel](/design/components/expansion-panel/), 8px corner radius | `--ha-border-radius-md` |
@@ -146,12 +149,15 @@ The form adds no keys of its own: each field handles its own keyboard input. <kb
 
 Each field is announced by its own label, as described on the page of its component. Errors and warnings that appear on a form that is already open are read out right away by most screen readers, but they are not linked to their field. The header of an expandable section is announced as a heading.
 
+A grid with a help text is a group. Its label is not visible, but it names the group for screen readers, and the help text describes it. That way, people can hear the help text when they move into the fields.
+
 ### In the code
 
 - The form delegates focus, so focusing `<ha-form>` focuses its first field.
 - The form is not a `<form>` element and has no role of its own.
 - Each field gets its label from `computeLabel`, and the field component turns it into the accessible name. See the page of each component for how.
 - Errors and warnings are alerts with the role `alert`. When they appear on a form that is already open, most screen readers read them out right away. They are not connected to their field with `aria-describedby`.
+- A grid with a help text has the role `group`. Its `aria-label` is the label from `computeLabel`, and `aria-describedby` points to the help text. A grid without a help text has none of these.
 - The header of an expandable section has the role `heading`, at level 3 by default.
 
 ## Related
@@ -217,7 +223,7 @@ private _computeLabel = (schema: SchemaUnion<typeof SCHEMA>) =>
   this.hass.localize(`ui.panel.config.my_feature.fields.${schema.name}`);
 ```
 
-`computeHelper` works the same, and returns the help text below a field. Return nothing for fields that don't need help.
+`computeHelper` works the same, and returns the help text below a field or a [grid](#grids-in-code). Return `undefined` for fields and grids that don't need help.
 
 For the values inside a field, like the options of a select, pass `localizeValue`. Selectors with a `translation_key` look up their option labels through it.
 
@@ -229,7 +235,7 @@ Error messages are shown as they are, unless you pass `computeError`. Config flo
 
 `warning` works the same, with a warning instead of an error, and `computeWarning` to turn it into text. It has no `base`.
 
-### Grids
+### Grids in code
 
 ```js
 {
@@ -243,6 +249,32 @@ Error messages are shown as they are, unless you pass `computeError`. Config flo
 ```
 
 With an empty name, the fields of the grid write to the data of the form itself. With a name, they write to a nested object under that name, unless you set `flatten: true`. Set `column_min_width` to change the minimum column width.
+
+To show one help text below the grid, give the grid a name, and return the text for that name from `computeHelper`. Return a label for it from `computeLabel` too: it is not visible, but it names the group for screen readers. In this example, `flatten: true` keeps `min` and `max` in the data of the form itself:
+
+```ts
+const SCHEMA = [
+  {
+    name: "limits",
+    type: "grid",
+    flatten: true,
+    schema: [
+      { name: "min", selector: { number: { mode: "box" } } },
+      { name: "max", selector: { number: { mode: "box" } } },
+    ],
+  },
+] as const satisfies readonly HaFormSchema[];
+
+private _computeLabel = (schema: SchemaUnion<typeof SCHEMA>) =>
+  this.hass.localize(`ui.panel.config.my_feature.fields.${schema.name}`);
+
+private _computeHelper = (schema: SchemaUnion<typeof SCHEMA>) =>
+  schema.name === "limits"
+    ? this.hass.localize("ui.panel.config.my_feature.limits_helper")
+    : undefined;
+```
+
+`computeHelper` is also called for grids with an empty name. If it returns a text for any name, that text shows below those grids too.
 
 ### Expandable sections
 
@@ -292,8 +324,8 @@ These can only be set from code:
 - `hass`: the Home Assistant object. Most selectors need it.
 - `error`: errors to show, keyed by field name, with `base` for the whole form.
 - `warning`: warnings to show, keyed by field name.
-- `computeLabel`: a function that gets the schema of a field and the data, and returns the label.
-- `computeHelper`: a function that gets the schema of a field, and returns the help text.
+- `computeLabel`: a function that gets the schema of a field, grid, or section and the data, and returns the label.
+- `computeHelper`: a function that gets the schema of a field, grid, or section, and returns the help text, or `undefined` for none.
 - `computeError`: a function that gets an error and the schema, and returns the text to show.
 - `computeWarning`: the same, for warnings.
 - `localizeValue`: a function that gets a translation key, and returns the text. Selectors use it for the labels of their options.
