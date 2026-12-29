@@ -30,7 +30,7 @@ The tests of `:wear`, `:automotive`, `:common`, and `:microwakeword` run on the 
 
 ## On the release build
 
-The release build is shrunk and optimized by R8. Code that is only reached through reflection, serialization, or native code can be removed by mistake, and that only fails at runtime. Running the tests on the release build catches some of it before a release.
+The release build is shrunk and optimized by R8. Code that is only reached through reflection, serialization, or native code can be removed by mistake, and that only fails at runtime. Running the tests on the release build catches some of it before a release. When it does, see [keep code that R8 can't see](/companion/android/best-practices/#keep-code-that-r8-cant-see) for the fix.
 
 The Gradle property `testBuildType` picks the build the tests run against. It is `debug` when you don't set it:
 

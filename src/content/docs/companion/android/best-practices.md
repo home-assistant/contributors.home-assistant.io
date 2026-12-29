@@ -1,6 +1,6 @@
 ---
 title: Android best practices
-description: The coding rules that come up in every Android review. Strong types, time, concurrency, dependency injection, logging, and failing fast.
+description: The coding rules that come up in every Android review. Strong types, time, concurrency, dependency injection, logging, failing fast, and keeping code from R8.
 sidebarLabel: Best practices
 sidebarGroup: Write code
 order: 2
@@ -123,6 +123,36 @@ val value = FailFast.failOnCatch(
 ```
 
 When `FailFast` triggers, Logcat shows a large `CRITICAL FAILURE: FAIL-FAST` banner from `CrashFailFastHandler`, followed by your message and the stack trace, so it is hard to miss.
+
+## Keep code that R8 can't see
+
+Release builds are shrunk and optimized by R8. It removes code that nothing calls, and it can't see a call made through reflection, serialization, or native code. Code that is only reached that way gets removed, and that only fails at runtime, in a release build.
+
+When that happens, keep the narrowest thing that fixes it, next to the code that needs it. Use the `@Keep` annotation from `androidx.annotation` whenever it can express what you need, and explain in the KDoc what reaches the code and how:
+
+```kotlin
+/**
+ * RSSI filter given to the beacon library through
+ * `BeaconManager.setRssiFilterImplClass`.
+ *
+ * The library instantiates it by reflection, so the constructor has no
+ * caller R8 can see and needs [Keep].
+ */
+internal class KalmanFilter @Keep constructor() : RssiFilter {
+    // ...
+}
+```
+
+Annotate the member that is reached: a constructor, a function, or a field. `@Keep` on a class keeps every member of it, which is usually more than you need.
+
+A keep rule in a rule file is the exception, for what an annotation can't express: a pattern over many classes, generated code, or code the project doesn't own. Discuss a new rule with a maintainer first, because each one needs their approval. Give it a comment that says what reaches the code and how, and put it in the file that fits:
+
+- `consumer-rules.pro` of the library module, for code in that module.
+- `proguard-rules.pro` of the app module, for code in that module only.
+
+A resource that is resolved by name needs a `tools:keep` entry in a `res/raw/*_keep.xml` file instead.
+
+To check your fix, [run the instrumentation tests on the release build](/companion/android/instrumentation-testing/#on-the-release-build).
 
 ## Ship big changes in small steps
 
