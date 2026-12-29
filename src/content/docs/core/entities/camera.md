@@ -99,6 +99,21 @@ The frontend gets two-way audio only when all of these hold:
 - The camera streams over WebRTC, natively or through a WebRTC provider. Two-way audio is not available over HLS.
 - The user turned on the **Two-way audio** preview feature of the camera integration in [Labs](/core/development/labs/). The browser only gives access to the microphone over HTTPS, so in a browser, two-way audio needs Home Assistant to be opened over HTTPS. An app that embeds the frontend can capture the microphone itself instead, with [`webrtc/stream/start`](/frontend/reference/external-bus/#webrtcstreamstart) on the external bus. Two-way audio then also works without HTTPS.
 
+#### Half duplex or full duplex
+
+Some cameras can capture and play audio at the same time, because they do acoustic echo cancellation. Others cannot: when they play audio, their microphone picks it up, so a client can only use push-to-talk with them (half duplex). Consumers of the stream, like voice assistants, need to know which of the two your camera is.
+
+Declare it with `full_duplex_audio`. The default is `False`, which means the camera is half duplex or nobody has verified its duplex behavior. Set it to `True` only with evidence: the device documentation or protocol declares simultaneous audio, like Matter does with `TwoWayTalkSupportType.kFullDuplex`, or you verified it on real hardware. When in doubt, leave it `False`. A half-duplex camera treated as full duplex gives the user echo and feedback. A full-duplex camera treated as half duplex only keeps push-to-talk flow control, which is safe.
+
+```python
+self._attr_camera_entity_capabilities = CameraEntityCapabilities(
+    two_way_audio=True,
+    full_duplex_audio=True,
+)
+```
+
+`full_duplex_audio` is only meaningful with `two_way_audio`. Consumers get it only when two-way audio is available for the camera.
+
 #### Carry the audio to the camera
 
 How the audio reaches the camera depends on how your camera streams.
