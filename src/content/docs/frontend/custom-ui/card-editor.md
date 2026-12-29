@@ -116,7 +116,7 @@ static getConfigForm() {
 | Key | Required | Meaning |
 | --- | --- | --- |
 | `schema` | Yes | The fields of the form. |
-| `computeLabel(schema, localize)` | | Returns the label of a field. Return `undefined` for the default: Home Assistant knows labels for common names like `entity`. |
+| `computeLabel(schema, localize)` | | Returns the label of a field, or the name of a [grid](#help-text-for-a-grid) for screen readers. Return `undefined` for the default: Home Assistant knows labels for common names like `entity`. |
 | `computeHelper(schema, localize)` | | Returns a longer help text, shown below a field or a [grid](#help-text-for-a-grid). Return `undefined` for fields and grids that don't need one. |
 | `assertConfig(config)` | | Called on every change. Throw an error to turn off the visual editor, for example when someone writes YAML the form can't show. The visual editor is available again once the error is gone. |
 

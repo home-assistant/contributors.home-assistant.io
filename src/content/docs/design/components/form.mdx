@@ -157,7 +157,7 @@ A grid with a help text is a group. Its label is not visible, but it names the g
 - The form is not a `<form>` element and has no role of its own.
 - Each field gets its label from `computeLabel`, and the field component turns it into the accessible name. See the page of each component for how.
 - Errors and warnings are alerts with the role `alert`. When they appear on a form that is already open, most screen readers read them out right away. They are not connected to their field with `aria-describedby`.
-- A grid with a help text has the role `group`. Its `aria-label` is the label from `computeLabel`, and `aria-describedby` points to the help text. A grid without a help text has none of these.
+- A grid with a help text has the role `group`, and `aria-describedby` points to the help text. Its `aria-label` is the label from `computeLabel`. When that is empty, the group has no name. A grid without a help text has none of these.
 - The header of an expandable section has the role `heading`, at level 3 by default.
 
 ## Related
