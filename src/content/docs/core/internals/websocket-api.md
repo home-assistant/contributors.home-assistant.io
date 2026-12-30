@@ -498,19 +498,18 @@ The server answers with a `result` that is `null`, then sends `event` messages w
 }
 ```
 
-An entry has the fields of `config/entity_registry/get_entries`: the ones `list` sends, plus `aliases`, `capabilities`, `device_class`, `original_device_class`, and `original_icon`. Disabled entries are sent too. Each entry is sent in full, so replace what you have for that ID.
+An entry has the fields of `config/entity_registry/get_entries`. Disabled entries are sent too. Each entry is sent in full, so replace what you have for that ID.
 
-With `entity_ids`:
+With either field:
 
-- The first event holds the entries of the IDs in `entity_ids`, each once, even when you repeat an ID. An ID that isn't in the registry, or isn't a valid entity ID, reads as `null` and doesn't fail the command.
-- Later events only hold the IDs from `entity_ids` that were created, updated, or removed. A removed entry is `null`. A change to any other entity sends nothing.
-- When an entity gets a new ID, the old ID reads as `null` and the new ID has its entry. You only get the IDs you named, so when you named just one of them, you get just that one.
+- The first event holds every entry you follow.
+- Later events only hold the ones that were created, updated, or removed. A removed entry is `null`. A change to any other entity sends nothing.
+- When an entity gets a new ID, the old ID reads as `null` and the new ID has its entry.
 
-With `domains`:
+They differ in these ways:
 
-- The first event holds every entry in those domains, disabled ones included. A domain without entities matches nothing and doesn't fail the command, and an empty list gives a first event of `{}`.
-- Later events only hold the entities in those domains that were created, updated, or removed. A removed entry is `null`. A change to an entity in any other domain sends nothing.
-- When an entity gets a new ID, the old ID reads as `null` and the new ID has its entry. An entity keeps its domain when it gets a new ID, so you get both.
+- With `entity_ids`, an ID that isn't in the registry, or isn't a valid entity ID, reads as `null` and doesn't fail the command. A repeated ID comes once. A rename only reports the IDs you named.
+- With `domains`, a domain without entities matches nothing and doesn't fail the command, and an empty list gives a first event of `{}`. An entity keeps its domain when it gets a new ID, so a rename reports both IDs.
 
 This subscribes to two domains:
 
@@ -519,27 +518,6 @@ This subscribes to two domains:
   "id": 46,
   "type": "config/entity_registry/subscribe_entries",
   "domains": ["light", "switch"]
-}
-```
-
-The first event has every entry of the two domains. Here the entries are shortened, and `switch.fan` is disabled:
-
-```json
-{
-  "id": 46,
-  "type": "event",
-  "event": {
-    "light.living_room": {
-      "entity_id": "light.living_room",
-      "platform": "hue",
-      "disabled_by": null
-    },
-    "switch.fan": {
-      "entity_id": "switch.fan",
-      "platform": "shelly",
-      "disabled_by": "user"
-    }
-  }
 }
 ```
 

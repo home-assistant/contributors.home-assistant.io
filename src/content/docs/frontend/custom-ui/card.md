@@ -145,7 +145,7 @@ The callback gets the value of the context, and with `subscribe` set, it is call
 
 ### Find entities and devices
 
-The [registries](/glossary/registry/) are in `hass` too, as `hass.entities`, `hass.devices`, `hass.areas`, and `hass.floors`, and in the contexts of the same names. To find the entities of a device, filter `hass.entities`:
+The [registries](/glossary/registry/) are in `hass` too, as `hass.entities`, `hass.devices`, `hass.areas`, and `hass.floors`, and in the contexts of the same names. To find the entities of a device, filter `hass.entities`, which leaves disabled entities out:
 
 ```js
 const entityIds = Object.values(hass.entities)
@@ -168,7 +168,7 @@ The result is keyed by entity ID, with `null` for an ID that is not in the regis
 
 Avoid `config/entity_registry/list` in a card, and the `extendedEntities` context, which loads the same list. That list has every entity in the registry, disabled ones included, with more fields for each than `hass.entities` has, and the dashboard has to download and parse all of it on top of what it already loaded.
 
-On one Home Assistant 2026.12 installation with 4,523 registry entries, 2,800 of them disabled, the list was 2.8 MB of JSON, compared with 261 KB for [`config/entity_registry/list_for_display`](/core/internals/websocket-api/#list-entities-for-display), which `hass.entities` is built from. On a 1 GB Android tablet, fetching and parsing the full list took 1.4 to 1.7 seconds over 3 runs.
+On one Home Assistant 2026.12 installation with 4,523 registry entries, 2,800 of them disabled, the list was 2.8 MB of JSON, compared with 261 KB for [`config/entity_registry/list_for_display`](/core/internals/websocket-api/#list-entities-for-display), which `hass.entities` is built from. On a 1 GB Android tablet connected to it, fetching and parsing the full list took 1.4 to 1.7 seconds over 3 runs.
 
 To check your own installation, run this in the browser console on a dashboard. It prints the number of entries, the size of the JSON in characters, and the time it took in milliseconds:
 
@@ -180,33 +180,53 @@ const ms = performance.now() - start;
 console.log(list.length, JSON.stringify(list).length, ms);
 ```
 
-To keep the entries from `get_entries` current, subscribe with [`config/entity_registry/subscribe_entries`](/core/internals/websocket-api/#subscribe-to-entity-registry-entries) instead of calling it again. The command is available since Home Assistant 2027.1, and older versions reject it with `unknown_command`. The first event has the entries of all the IDs you named, and later events only the ones that changed, so merge each event into what you have. A `null` entry is an entity that is not in the registry:
+To keep the entries from `get_entries` current, subscribe with `config/entity_registry/subscribe_entries` instead of calling it again. The command is available since Home Assistant 2027.1, and older versions reject it with `unknown_command`. The first event has the entries of all the IDs you named, and later events only the ones that changed, so merge each event into what you have. A `null` entry is an entity that is not in the registry.
+
+`subscribeMessage()` resolves only after Home Assistant Core answers. Keep its promise instead of awaiting it, so a card that is removed before then can still unsubscribe. Here, `this._entityIds` holds the IDs to follow, like `entityIds` above:
 
 ```js
-this._entries = {};
-this._unsubscribe = await hass.connection.subscribeMessage(
-  (changes) => {
-    this._entries = { ...this._entries, ...changes };
-  },
-  {
-    type: "config/entity_registry/subscribe_entries",
-    entity_ids: entityIds,
+connectedCallback() {
+  this._subscribeEntries();
+}
+
+set hass(hass) {
+  this._hass = hass;
+  this._subscribeEntries();
+}
+
+_subscribeEntries() {
+  if (this._subscription || !this._hass || !this.isConnected) {
+    return;
   }
-);
+  const { connection } = this._hass;
+  this._entries = {};
+  // After a reconnect, start again from an empty map
+  this._onReady = () => {
+    this._entries = {};
+  };
+  connection.addEventListener("ready", this._onReady);
+  this._subscription = connection.subscribeMessage(
+    (changes) => {
+      this._entries = { ...this._entries, ...changes };
+      this._render();
+    },
+    {
+      type: "config/entity_registry/subscribe_entries",
+      entity_ids: this._entityIds,
+    }
+  );
+}
+
+disconnectedCallback() {
+  this._subscription?.then((unsubscribe) => unsubscribe());
+  this._subscription = undefined;
+  this._hass?.connection.removeEventListener("ready", this._onReady);
+}
 ```
 
 To follow every entity in some domains instead, disabled ones included, pass `domains: ["light", "switch"]` in place of `entity_ids`.
 
-After a reconnect, [home-assistant-js-websocket](https://github.com/home-assistant/home-assistant-js-websocket), the library behind `hass.connection`, subscribes again, and Home Assistant Core sends a new first event with the current entries. With `entity_ids`, that event has every ID you named, so merging it works. With `domains`, an entity that was removed while the connection was down is not in it, so empty your entries when the connection comes back. The library fires its [`ready` event](https://github.com/home-assistant/home-assistant-js-websocket#events) right after it subscribes again, before Core answers:
-
-```js
-this._onReady = () => {
-  this._entries = {};
-};
-hass.connection.addEventListener("ready", this._onReady);
-```
-
-When the card is removed, call `this._unsubscribe()`, and `hass.connection.removeEventListener("ready", this._onReady)` if you added the listener.
+The sample empties the entries on the [`ready` event](https://github.com/home-assistant/home-assistant-js-websocket#events), because the first event after a reconnect doesn't say which ones were removed meanwhile. [Subscribe to entity registry entries](/core/internals/websocket-api/#subscribe-to-entity-registry-entries) has what the events hold.
 
 ## Card helpers
 
