@@ -504,12 +504,11 @@ With either field:
 
 - The first event holds every entry you follow.
 - Later events only hold the ones that were created, updated, or removed. A removed entry is `null`. A change to any other entity sends nothing.
-- When an entity gets a new ID, the old ID reads as `null` and the new ID has its entry.
 
 They differ in these ways:
 
-- With `entity_ids`, an ID that isn't in the registry, or isn't a valid entity ID, reads as `null` and doesn't fail the command. A repeated ID comes once. A rename only reports the IDs you named.
-- With `domains`, a domain without entities matches nothing and doesn't fail the command, and an empty list gives a first event of `{}`. An entity keeps its domain when it gets a new ID, so a rename reports both IDs.
+- With `entity_ids`, an ID that isn't in the registry, or isn't a valid entity ID, reads as `null` and doesn't fail the command. A repeated ID comes once. When an entity gets a new ID, the old ID reads as `null` and the new ID has its entry, but you only get the ones you named.
+- With `domains`, a domain without entities matches nothing and doesn't fail the command, and an empty list gives a first event of `{}`. An entity keeps its domain when it gets a new ID, so you get both: the old ID as `null`, and the new ID with its entry.
 
 This subscribes to two domains:
 
@@ -521,7 +520,7 @@ This subscribes to two domains:
 }
 ```
 
-Home Assistant Core ends the subscriptions of a connection when it closes, so after a reconnect you subscribe again and get a first event again. By default, [`subscribeMessage`](https://github.com/home-assistant/home-assistant-js-websocket#connsubscribemessagecallback-subscribemessage-options) of home-assistant-js-websocket does that for you. With `entity_ids`, the new first event has every ID you named, and `null` for the ones that are gone, so merging it into what you have gives the current entries. With `domains`, it only has the entities that exist now, so an entity removed while the connection was down isn't mentioned. A client that merges events into a map should start again from an empty map when the connection comes back. The library fires its [`ready` event](https://github.com/home-assistant/home-assistant-js-websocket#events) right after it subscribes again and before Core answers, so you can empty the map in a `ready` listener.
+Home Assistant Core ends the subscriptions of a connection when it closes, so after a reconnect you subscribe again and get a first event again. By default, [`subscribeMessage`](https://github.com/home-assistant/home-assistant-js-websocket#connsubscribemessagecallback-subscribemessage-options) of home-assistant-js-websocket does that for you. With `entity_ids`, the new first event has every ID you named, and `null` for the ones that are gone, so merging it into what you have gives the current entries. With `domains`, it only has the entities that exist now, so an entity removed while the connection was down isn't mentioned, and a client that merges events into a map should start again from an empty map when the connection comes back. The library fires its [`ready` event](https://github.com/home-assistant/home-assistant-js-websocket#events) right after it subscribes again and before Core answers, so you can empty the map in a `ready` listener.
 
 To stop, send [`unsubscribe_events`](#unsubscribe) with the `id` of this command as the `subscription`.
 

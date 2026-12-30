@@ -180,9 +180,7 @@ const ms = performance.now() - start;
 console.log(list.length, JSON.stringify(list).length, ms);
 ```
 
-To keep the entries from `get_entries` current, subscribe with `config/entity_registry/subscribe_entries` instead of calling it again. The command is available since Home Assistant 2027.1, and older versions reject it with `unknown_command`. The first event has the entries of all the IDs you named, and later events only the ones that changed, so merge each event into what you have. A `null` entry is an entity that is not in the registry.
-
-`subscribeMessage()` resolves only after Home Assistant Core answers. Keep its promise instead of awaiting it, so a card that is removed before then can still unsubscribe. Here, `this._entityIds` holds the IDs to follow, like `entityIds` above:
+To keep the entries from `get_entries` current, subscribe with `config/entity_registry/subscribe_entries` instead of calling it again. It is available since Home Assistant 2027.1. The sample merges each event into `this._entries`. It keeps the promise of `subscribeMessage()` instead of awaiting it, so a card that is removed before Home Assistant Core answers can still unsubscribe. Here, `this._entityIds` holds the IDs to follow, like `entityIds` above:
 
 ```js
 connectedCallback() {
@@ -195,38 +193,39 @@ set hass(hass) {
 }
 
 _subscribeEntries() {
-  if (this._subscription || !this._hass || !this.isConnected) {
+  if (
+    this._subscription ||
+    !this._entityIds ||
+    !this._hass ||
+    !this.isConnected
+  ) {
     return;
   }
-  const { connection } = this._hass;
   this._entries = {};
-  // After a reconnect, start again from an empty map
-  this._onReady = () => {
-    this._entries = {};
-  };
-  connection.addEventListener("ready", this._onReady);
-  this._subscription = connection.subscribeMessage(
-    (changes) => {
-      this._entries = { ...this._entries, ...changes };
-      this._render();
-    },
-    {
-      type: "config/entity_registry/subscribe_entries",
-      entity_ids: this._entityIds,
-    }
-  );
+  this._subscription = this._hass.connection
+    .subscribeMessage(
+      (changes) => {
+        this._entries = { ...this._entries, ...changes };
+        this._render();
+      },
+      {
+        type: "config/entity_registry/subscribe_entries",
+        entity_ids: this._entityIds,
+      }
+    )
+    // Home Assistant before 2027.1 doesn't have the command
+    .catch(() => () => {});
 }
 
 disconnectedCallback() {
   this._subscription?.then((unsubscribe) => unsubscribe());
   this._subscription = undefined;
-  this._hass?.connection.removeEventListener("ready", this._onReady);
 }
 ```
 
-To follow every entity in some domains instead, disabled ones included, pass `domains: ["light", "switch"]` in place of `entity_ids`.
+The card subscribes once. When `this._entityIds` changes, unsubscribe as `disconnectedCallback()` does, then call `_subscribeEntries()` again.
 
-The sample empties the entries on the [`ready` event](https://github.com/home-assistant/home-assistant-js-websocket#events), because the first event after a reconnect doesn't say which ones were removed meanwhile. [Subscribe to entity registry entries](/core/internals/websocket-api/#subscribe-to-entity-registry-entries) has what the events hold.
+To follow every entity in some domains instead, disabled ones included, pass `domains: ["light", "switch"]` in place of `entity_ids`, and drop the `this._entityIds` check. With `domains`, the card also has to empty its entries in a `ready` listener. [Subscribe to entity registry entries](/core/internals/websocket-api/#subscribe-to-entity-registry-entries) explains why, and what the events hold.
 
 ## Card helpers
 
