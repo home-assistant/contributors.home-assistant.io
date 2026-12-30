@@ -132,9 +132,12 @@ A field has a `name`, the key in the configuration, and usually a `selector`. [S
 Fields can be grouped:
 
 - `type: "grid"` puts its `schema` side by side. Set `column_min_width`, like `"200px"`, to control when it wraps.
-- `type: "expandable"` puts its `schema` in a section that opens and closes, with a `title`.
+- `type: "section"` puts its `schema` under a title. It can't be collapsed. Older versions of Home Assistant don't know this type, and don't show the fields in it.
+- `type: "expandable"` puts its `schema` in a section that opens and closes, with a title.
 
-Both have a `name`, and a `flatten` option. With `flatten: true`, or an empty `name`, the values of the group go into the main configuration. Otherwise they go into a sub-object under that name. The full set of options is in [`src/components/ha-form/types.ts`](https://github.com/home-assistant/frontend/blob/dev/src/components/ha-form/types.ts).
+The title of a `section` or an `expandable` is its `title`. Without one, it is the label from `computeLabel`, or else a default label based on its `name`.
+
+All of them have a `name`, and a `flatten` option. With `flatten: true`, or an empty `name`, the values of the group go into the main configuration. Otherwise they go into a sub-object under that name. The full set of options is in [`src/components/ha-form/types.ts`](https://github.com/home-assistant/frontend/blob/dev/src/components/ha-form/types.ts).
 
 ### Entity names
 

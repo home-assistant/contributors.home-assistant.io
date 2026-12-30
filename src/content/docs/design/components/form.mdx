@@ -36,7 +36,8 @@ Don't use the form for:
 2. **Field error or warning**: an [alert](/design/components/alert/) right above the field it is about
 3. **Field**: the control for one value, with its label and helper. Most fields are a [selector](/design/components/selector/).
 4. **Grid**: optional, fields next to each other
-5. **Expandable section**: optional, fields under a header that opens and closes
+5. **Section**: optional, fields under a title, without a way to collapse them
+6. **Expandable section**: optional, fields under a header that opens and closes
 
 ## Variants
 
@@ -68,6 +69,16 @@ A grid puts fields next to each other. Use it for short fields that belong toget
   <ha-form data-props='{"schema": [{"name": "", "type": "grid", "schema": [{"name": "Minimum", "selector": {"number": {"mode": "box"}}}, {"name": "Maximum", "selector": {"number": {"mode": "box"}}}]}, {"name": "Step", "selector": {"number": {"mode": "box"}}}], "data": {"Minimum": 0, "Maximum": 100, "Step": 1}}'></ha-form>
 </Demo>
 
+### Sections
+
+A section groups fields under a title. It has no outline, and it can't be collapsed, so its fields line up with the rest of the form. Use it for a few groups of fields that don't need to be collapsed, like **Display** and **Structure** in the **Appearance** tab of the area card editor. For fields that most people don't need, use an [expandable section](#expandable-sections).
+
+<Demo hass layout="stack">
+  <ha-form data-props='{"schema": [{"name": "display", "type": "section", "flatten": true, "title": "Display", "schema": [{"name": "Color", "selector": {"ui_color": {}}}, {"name": "Show name", "selector": {"boolean": {}}}]}, {"name": "limits", "type": "section", "flatten": true, "title": "Limits", "schema": [{"name": "Minimum", "selector": {"number": {"mode": "box"}}}, {"name": "Maximum", "selector": {"number": {"mode": "box"}}}]}], "data": {"Show name": true, "Minimum": 0, "Maximum": 100}}'></ha-form>
+</Demo>
+
+The text above the fields is the title of the section, or, without one, its translated label. The help text of the section shows as a description between the title and the fields.
+
 ### Expandable sections
 
 An expandable section groups fields under a header that people can open and close. Use it to keep a long form calm: put the fields most people need at the top, and tuck the rest away, like advanced options or the interactions of a card.
@@ -76,7 +87,7 @@ An expandable section groups fields under a header that people can open and clos
   <ha-form data-props='{"schema": [{"name": "Name", "selector": {"text": {}}}, {"name": "advanced", "type": "expandable", "flatten": true, "title": "Advanced options", "schema": [{"name": "Scan interval", "selector": {"number": {"min": 5, "max": 3600, "mode": "box", "unit_of_measurement": "seconds"}}}, {"name": "Debug logging", "selector": {"boolean": {}}}]}], "data": {"Name": "Living room"}}'></ha-form>
 </Demo>
 
-The header text is the title of the section, or, without one, its translated label. A section can have an icon in front of the header. Sections start closed, unless they are set to start open. The help text of the section shows as a description at the top of its content. The card editors use these sections a lot, with an icon, like **Content** and **Interactions**.
+The header text is the title of the expandable section, or, without one, its translated label. An expandable section can have an icon in front of the header. Expandable sections start closed, unless they are set to start open. The help text of the expandable section shows as a description at the top of its content. The card editors use these sections a lot, with an icon, like **Content** and **Interactions**.
 
 ### Fields on a condition
 
@@ -121,10 +132,15 @@ The form only sets the spacing between its parts. Each field has the specs of it
 | Grid row gap | 24px | `--ha-space-6` |
 | Grid minimum column width | 200px | `--form-grid-min-width` |
 | Grid columns | As many as fit | `--form-grid-column-count` |
+| Section title | 16px, medium weight | `--ha-font-size-l`, `--ha-font-weight-medium` |
+| Section title color | Primary text color | `--primary-text-color` |
+| Space below a section title | 12px | `--ha-space-3` |
+| Space below a section description | 24px | `--ha-space-6` |
+| Space after a section | 32px: the 24px between fields, plus 8px | `--ha-space-2` for the 8px |
 | Expandable section | Outlined [expansion panel](/design/components/expansion-panel/), 8px corner radius | `--ha-border-radius-md` |
 | Expandable section content padding | 12px | None |
-| Space below a section description | 24px | None |
-| Section icon color | Secondary text color | `--secondary-text-color` |
+| Space below an expandable section description | 24px | None |
+| Expandable section icon color | Secondary text color | `--secondary-text-color` |
 
 ## Guidelines
 
@@ -144,7 +160,7 @@ The form adds no keys of its own: each field handles its own keyboard input. <kb
 
 ### Screen readers
 
-Each field is announced by its own label, as described on the page of its component. Errors and warnings that appear on a form that is already open are read out right away by most screen readers, but they are not linked to their field. The header of an expandable section is announced as a heading.
+Each field is announced by its own label, as described on the page of its component. Errors and warnings that appear on a form that is already open are read out right away by most screen readers, but they are not linked to their field. The title of a section and the header of an expandable section are announced as headings.
 
 ### In the code
 
@@ -152,7 +168,8 @@ Each field is announced by its own label, as described on the page of its compon
 - The form is not a `<form>` element and has no role of its own.
 - Each field gets its label from `computeLabel`, and the field component turns it into the accessible name. See the page of each component for how.
 - Errors and warnings are alerts with the role `alert`. When they appear on a form that is already open, most screen readers read them out right away. They are not connected to their field with `aria-describedby`.
-- The header of an expandable section has the role `heading`, at level 3 by default.
+- The title of a section and the header of an expandable section have the role `heading`, at level 3 by default.
+- A section delegates focus to its fields.
 
 ## Related
 
@@ -244,9 +261,28 @@ Error messages are shown as they are, unless you pass `computeError`. Config flo
 
 With an empty name, the fields of the grid write to the data of the form itself. With a name, they write to a nested object under that name, unless you set `flatten: true`. Set `column_min_width` to change the minimum column width.
 
+### Sections in code
+
+```js
+{
+  name: "display",
+  type: "section",
+  flatten: true,
+  title: "Display",
+  schema: [
+    { name: "color", selector: { ui_color: {} } },
+    { name: "show_name", selector: { boolean: {} } },
+  ],
+}
+```
+
+A section has `type: "section"` and its own `schema`. Set `title` for the title, or return it from `computeLabel`. Like grids, the fields of a section write to a nested object, unless you set `flatten: true`. Set `headingLevel` to change the heading level of the title, which is 3 by default.
+
+A section shows its title even when all its fields are hidden. To hide the title together with the fields, set [`visible`](#conditions) on the section too.
+
 ### Expandable sections
 
-A section has `type: "expandable"` and its own `schema`. Add an `icon` or an `iconPath` for an icon in front of the header. Set `expanded: true` to open a section from the start. Like grids, the fields of a section write to a nested object, unless you set `flatten: true`. Set `headingLevel` to change the heading level of the header, which is 3 by default.
+An expandable section has `type: "expandable"` and its own `schema`. Add an `icon` or an `iconPath` for an icon in front of the header. Set `expanded: true` to open an expandable section from the start. Like grids, the fields of an expandable section write to a nested object, unless you set `flatten: true`. Set `headingLevel` to change the heading level of the header, which is 3 by default.
 
 ### Conditions
 
@@ -281,7 +317,7 @@ Some selectors need another value to work: the state selector needs to know whic
 - `positive_time_period_dict`: a duration in hours, minutes, and seconds.
 - `constant`: shows the label and a fixed `value`, as text.
 
-The types `grid`, `expandable`, `optional_actions`, and `divider` are for layout. `optional_actions` hides its fields behind an add button, so people only add the ones they need. `divider` draws a line between fields.
+The types `grid`, `section`, `expandable`, `optional_actions`, and `divider` are for layout. `optional_actions` hides its fields behind an add button, so people only add the ones they need. `divider` draws a line between fields.
 
 ### Properties
 
