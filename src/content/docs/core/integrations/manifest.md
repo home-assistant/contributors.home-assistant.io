@@ -105,9 +105,34 @@ Hassfest checks that:
 - Entity, system, and virtual integrations don't have the key.
 - Every other integration in core has the key. For a custom integration, it is optional.
 
-Most of these checks need the list of categories from core, so hassfest only runs them when it validates inside a core checkout. The hassfest GitHub action for custom integrations does. For a custom integration, an unknown category is a warning in hassfest instead of an error, so a category that changes in core doesn't fail hassfest in your repository. The [HACS action](/marketplace/reference/validation/) does fail on an unknown category.
+Most of these checks need the list of categories from core, so hassfest only runs them when it validates inside a core checkout. The hassfest GitHub action for custom integrations does. For a custom integration, an unknown category is a warning in hassfest instead of an error, so a category that changes in core doesn't fail hassfest in your repository. The [Marketplace validation action](/marketplace/reference/validation/) does fail on an unknown category.
 
 See [integration categories](/core/integrations/categories/) for every category, and for how to choose the right ones.
+
+### connectivity
+
+How Home Assistant reaches the devices or service of the integration, like `zigbee`, `bluetooth`, or `cloud`. List every way the integration can reach them.
+
+Here is the connectivity of the devolo Home Control integration. It signs in to the devolo cloud, and controls Z-Wave devices through a devolo gateway:
+
+```json title="manifest.json"
+{
+  "connectivity": ["cloud", "zwave"]
+}
+```
+
+Hassfest checks that:
+
+- There is at least one entry, without duplicates.
+- Every entry is a known connectivity value.
+- Entity and system integrations don't have the key.
+- Virtual integrations don't have the key. They show the connectivity of the integration they point to.
+
+The key is optional, also for integrations in core. Like with categories, hassfest only checks the values inside a core checkout, and for a custom integration an unknown value is a warning instead of an error. The [HACS action](/marketplace/reference/validation/) does fail on an unknown value.
+
+People see the connectivity on the documentation page of an integration in core, and in the Marketplace, which can filter custom integrations on it. The Marketplace catalog leaves out values it doesn't know.
+
+See [integration connectivity](/core/integrations/connectivity/) for every value, and for how to choose the right ones.
 
 ### config_flow
 

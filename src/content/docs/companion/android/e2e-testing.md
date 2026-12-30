@@ -5,10 +5,10 @@ sidebarLabel: End-to-end tests
 sidebarGroup: Test
 order: 4
 source: https://github.com/home-assistant/android/blob/main/.github/workflows/e2e.yml
-lastVerified: 2026-11-05
+lastVerified: 2026-12-22
 ---
 
-All other tests fake the server. The end-to-end (E2E) tests don't: they run the real app against a real Home Assistant, the way a user does. That catches what nothing else can, like a change in Core or the frontend that breaks onboarding, or a web view problem on one specific Android version.
+All other tests fake the server. The end-to-end (E2E) tests don't: they run the real app, the release build that R8 shrinks and optimizes, against a real Home Assistant, the way a user does. That catches what nothing else can, like a change in Core or the frontend that breaks onboarding, a WebView problem on one specific Android version, or a class or resource that R8 removed by mistake.
 
 There are two: one onboards over plain HTTP, the other through a proxy that requires a client certificate, known as mutual TLS (mTLS).
 
@@ -24,14 +24,16 @@ It is not part of the pull request checks. It starts an emulator for every suppo
 ## What it does
 
 1. Generates the certificates for the mTLS test. They only exist for the run.
-2. Builds the `fullDebug` APK, with [StrictMode](/companion/android/debugging/#strictmode) off, and with the certificate authority (CA) of the run trusted.
+2. Builds the `fullRelease` APK, signed with a key that only exists for the run, and with the certificate authority (CA) of the run trusted.
 3. Installs the [Maestro](https://maestro.dev/) CLI, and checks the download against its published checksum.
 4. Starts Home Assistant from the configuration in `.github/e2e/homeassistant`, and checks that `mobile_app` is loaded.
 5. Starts the mTLS proxy in front of Home Assistant, and checks that it refuses a request without the client certificate.
 6. Starts one emulator per API level on Emulator.wtf, from API 29 to `androidSdk-target`, and installs the app.
 7. Runs the plain flow on all emulators in parallel.
 8. Opens the certificate installer on the emulators, and runs the mTLS flow. This only happens when the plain flow passed.
-9. Uploads the files you need to debug, whatever the result.
+9. Decodes the logcat of every emulator with the R8 mapping of the build, so stack traces show source files and lines again.
+10. Uploads the files you need to debug, whatever the result.
+11. Starts the [R8 check](#r8-check), whether the run passed or failed. A cancelled run doesn't start it.
 
 The device list starts at API 29, even though the app supports older versions. On older images, the web view renders the frontend, but its content never shows up in what Maestro can see, so every check on it fails. The [instrumentation tests](/companion/android/instrumentation-testing/) on pull requests still cover the full range, down to the minimum API level of the app.
 
@@ -41,12 +43,12 @@ The Home Assistant container and the proxy run on the GitHub runner, and the emu
 
 The proxy in `.github/e2e/mtls` is nginx in front of Home Assistant. It refuses every request without the client certificate, from the first page of onboarding on.
 
-Its server certificate is signed by a CA that only exists for the run. To make the app trust it, the workflow builds with the Gradle property `debugExtraResDir`. That replaces the network security config of the app with the copy in `.github/e2e/mtls`, which trusts that CA in a debuggable build. A build without the property is unchanged.
+Its server certificate is signed by a CA that only exists for the run. To make the app trust it, the workflow builds with the Gradle property `extraResDir`. That replaces the network security config of the app with the copy in `.github/e2e/mtls`, which trusts that CA. A build without the property is unchanged.
 
 The client certificate is installed the way a user does it: the workflow opens the system certificate installer, and the flow goes through it.
 
 > [!IMPORTANT]
-> `.github/e2e/mtls/network_security_config.xml` is a copy of `app/src/main/res/xml/network_security_config.xml` with one section added. When you change the config of the app, make the same change in the copy.
+> `.github/e2e/mtls/network_security_config.xml` is a copy of `app/src/main/res/xml/network_security_config.xml` with the CA of the run added. When you change the config of the app, make the same change in the copy.
 
 ## The flows
 
@@ -66,7 +68,7 @@ The flows take the instance to test against from three parameters: `HOME_ASSISTA
 
 When you change a flow:
 
-- It drives the debug app, `io.homeassistant.companion.android.debug`. Don't change the `appId`.
+- It drives the release app, `io.homeassistant.companion.android`. Don't change the `appId`.
 - It runs on every API level, so anything version specific must be conditional, like the existing steps for permission dialogs.
 - Steps match on text on screen. If you rename a label in the app, update the flow in the same pull request.
 - Put a step that multiple flows need in a subflow.
@@ -75,10 +77,12 @@ The [Maestro documentation](https://docs.maestro.dev/api-reference/commands) lis
 
 ## Run it locally
 
+The flows drive the release app, and a release build must be signed. Set the signing variables first, with any keystore: see [build a signed release yourself](/companion/android/releases/#build-a-signed-release-yourself).
+
 Install the [Maestro CLI](https://docs.maestro.dev/getting-started/installing-maestro), start an emulator or connect a device, and run:
 
 ```bash
-./gradlew :app:installFullDebug
+./gradlew :app:installFullRelease
 maestro test \
   -e HOME_ASSISTANT_URL=http://homeassistant.local:8123 \
   -e HOME_ASSISTANT_USERNAME=<username> \
@@ -87,6 +91,8 @@ maestro test \
 ```
 
 The flow clears the app state first, so it always starts from a fresh onboarding. Use a throwaway instance: every run registers a new device on it.
+
+Android refuses to install a build over one signed with another key. If the app is already on the device from somewhere else, like a store or a build made on another machine, uninstall it first.
 
 ### Run the mTLS flow
 
@@ -114,7 +120,7 @@ To run a test with mTLS, you'll need a reverse proxy requiring mTLS in front of 
 3. Install the app, built to trust the CA:
 
    ```bash
-   ./gradlew :app:installFullDebug -PdebugExtraResDir="$OUT/res"
+   ./gradlew :app:installFullRelease -PextraResDir="$OUT/res"
    ```
 
 4. Open the certificate installer on the emulator:
@@ -144,16 +150,27 @@ Every run uploads an `e2e-artifacts` artifact:
 | File | Content |
 | --- | --- |
 | `maestro-results/` | The command trace per flow and shard, `maestro.log`, and screenshots of failures |
-| `logcat-*.txt` | The full logcat, one file per emulator |
+| `logcat-*.txt` | The full logcat, one file per emulator, already decoded with the R8 mapping |
+| `r8/` | What R8 wrote for the tested APK: `mapping.txt`, `usage.txt` (the removed code), `resources.txt` (the kept and removed resources), and `configuration.txt` (the rules it applied) |
 | `mtls-proxy.log` | The log of the mTLS proxy, one line per request |
 | `homeassistant.log` | The Home Assistant log |
 | `homeassistant-config.json` | The `/api/config` response, with the version and loaded components |
 | `homeassistant-container.json` | The container details, including the exact image |
 
-Read them in that order, and stop at the first one that explains the failure. Most failures show in the failing Maestro command and its screenshot: that tells a broken screen apart from an element Maestro just couldn't see. Starting with the Home Assistant log usually wastes time. In the proxy log, a `400` is a request without the client certificate.
+Read them in that order, and stop at the first one that explains the failure. The `r8/` folder is the exception: only open it when an error from the app looks like missing code or a missing resource. Most failures show in the failing Maestro command and its screenshot: that tells a broken screen apart from an element Maestro just couldn't see. Starting with the Home Assistant log usually wastes time. In the proxy log, a `400` is a request without the client certificate.
 
 Only look upstream once the app and the flow are ruled out. The `dev` image changes every night, so compare with the last run that passed: the two `homeassistant-config.json` files give the Home Assistant versions on both sides of the break. Then look at what landed in [Core](https://github.com/home-assistant/core) or the [frontend](https://github.com/home-assistant/frontend) in between.
 
-## Automated triage
+## After the run
+
+Two more workflows pick up where the run ends. In both, an AI agent reads the artifacts and reports what it finds in an issue.
+
+### Automated triage
 
 A failing nightly run starts an `e2e-triage` workflow. An AI agent downloads the artifacts of the failed run and of the last good one, and follows the procedure in the `.agents/skills/ha-android-e2e-debugging` skill. It only diagnoses: it never changes files or opens pull requests. It reports in a single `e2e-failure` issue in the Android repository, including upstream findings for a maintainer to take to Core or the frontend. The next passing run closes the issue.
+
+### R8 check
+
+The flows only prove the screens they walk through. A missing R8 keep rule can fail somewhere else, in an error the app catches and logs, while the run stays green.
+
+To catch these silent failures, every run that finishes, passed or failed, starts an `e2e-r8-check` workflow. An AI agent searches the logcat files for the runtime errors R8 causes, following the `.agents/skills/ha-android-r8` skill. It only reports an error that comes from the app, and only when `usage.txt` or `resources.txt` shows that R8 removed exactly what the error names. A finding goes into an `e2e-r8` issue in the Android repository, with the keep rule to add. Without a finding the workflow stays silent, also when it fails itself. A passing run doesn't close that issue: a maintainer does, once the keep rule is in.

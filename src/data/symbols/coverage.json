@@ -1,11 +1,11 @@
 {
   "commits": {
-    "core": "aef7c996cbf2a46a37215ea768ab274f2a302506",
-    "frontend": "fc640e236dc3ad82dfdb533970aaa816ebe48c47"
+    "core": "3d93b1c98a72cdb264694b88bda7f2dc0d1b9f1f",
+    "frontend": "b789f0c637499fcdf4b32a351b9fd67a78b4d395"
   },
   "totals": {
-    "symbols": 1775,
-    "resolved": 1667
+    "symbols": 1839,
+    "resolved": 1708
   },
   "areas": {
     "apps": {
@@ -25,8 +25,8 @@
     },
     "core": {
       "index": "core",
-      "symbols": 1530,
-      "resolved": 1472
+      "symbols": 1553,
+      "resolved": 1495
     },
     "data": {
       "index": null,
@@ -35,22 +35,22 @@
     },
     "design": {
       "index": "frontend",
-      "symbols": 51,
-      "resolved": 42
+      "symbols": 59,
+      "resolved": 46
     },
     "frontend": {
       "index": "frontend",
-      "symbols": 131,
-      "resolved": 100
+      "symbols": 163,
+      "resolved": 113
     },
     "glossary": {
       "index": "core",
-      "symbols": 11,
-      "resolved": 11
+      "symbols": 12,
+      "resolved": 12
     },
     "marketplace": {
       "index": null,
-      "symbols": 2,
+      "symbols": 8,
       "resolved": 0
     },
     "os": {
@@ -76,13 +76,31 @@
   },
   "unresolved": [
     {
+      "text": "generate()",
+      "index": "frontend",
+      "count": 7,
+      "pages": [
+        "src/content/docs/frontend/custom-ui/strategy.md"
+      ]
+    },
+    {
       "text": "getConfigElement()",
+      "index": "frontend",
+      "count": 6,
+      "pages": [
+        "src/content/docs/frontend/custom-ui/badge.md",
+        "src/content/docs/frontend/custom-ui/card-editor.md",
+        "src/content/docs/frontend/custom-ui/card-feature.md",
+        "src/content/docs/frontend/custom-ui/strategy.md"
+      ]
+    },
+    {
+      "text": "getStubConfig()",
       "index": "frontend",
       "count": 5,
       "pages": [
         "src/content/docs/frontend/custom-ui/badge.md",
         "src/content/docs/frontend/custom-ui/card-editor.md",
-        "src/content/docs/frontend/custom-ui/card-feature.md",
         "src/content/docs/frontend/custom-ui/strategy.md"
       ]
     },
@@ -118,21 +136,13 @@
       ]
     },
     {
-      "text": "generate()",
-      "index": "frontend",
-      "count": 4,
-      "pages": [
-        "src/content/docs/frontend/custom-ui/strategy.md"
-      ]
-    },
-    {
-      "text": "getStubConfig()",
+      "text": "getConfigForm()",
       "index": "frontend",
       "count": 4,
       "pages": [
         "src/content/docs/frontend/custom-ui/badge.md",
         "src/content/docs/frontend/custom-ui/card-editor.md",
-        "src/content/docs/frontend/custom-ui/strategy.md"
+        "src/content/docs/frontend/custom-ui/card-feature.md"
       ]
     },
     {
@@ -154,13 +164,30 @@
       ]
     },
     {
-      "text": "getConfigForm()",
+      "text": "setConfig()",
       "index": "frontend",
       "count": 3,
       "pages": [
-        "src/content/docs/frontend/custom-ui/badge.md",
         "src/content/docs/frontend/custom-ui/card-editor.md",
-        "src/content/docs/frontend/custom-ui/card-feature.md"
+        "src/content/docs/frontend/custom-ui/strategy.md"
+      ]
+    },
+    {
+      "text": "SubscribeMixin",
+      "index": "frontend",
+      "count": 3,
+      "pages": [
+        "src/content/docs/frontend/architecture/components.md",
+        "src/content/docs/frontend/architecture/data.md",
+        "src/content/docs/frontend/extending/websocket-api.md"
+      ]
+    },
+    {
+      "text": "async_register_panel()",
+      "index": "frontend",
+      "count": 2,
+      "pages": [
+        "src/content/docs/frontend/custom-ui/panel.md"
       ]
     },
     {
@@ -196,6 +223,15 @@
       "pages": [
         "src/content/docs/architecture/core/startup.md",
         "src/content/docs/core/internals/hass.md"
+      ]
+    },
+    {
+      "text": "hassSubscribe()",
+      "index": "frontend",
+      "count": 2,
+      "pages": [
+        "src/content/docs/frontend/architecture/data.md",
+        "src/content/docs/frontend/extending/websocket-api.md"
       ]
     },
     {
@@ -240,15 +276,6 @@
       ]
     },
     {
-      "text": "setConfig()",
-      "index": "frontend",
-      "count": 2,
-      "pages": [
-        "src/content/docs/frontend/custom-ui/card-editor.md",
-        "src/content/docs/frontend/custom-ui/strategy.md"
-      ]
-    },
-    {
       "text": "update()",
       "index": "core",
       "count": 2,
@@ -262,6 +289,14 @@
       "count": 1,
       "pages": [
         "src/content/docs/frontend/custom-ui/card-feature.md"
+      ]
+    },
+    {
+      "text": "apply()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/frontend/architecture/hass-and-contexts.md"
       ]
     },
     {
@@ -289,7 +324,7 @@
       ]
     },
     {
-      "text": "async_register_panel()",
+      "text": "async_remove_panel()",
       "index": "frontend",
       "count": 1,
       "pages": [
@@ -369,6 +404,14 @@
       ]
     },
     {
+      "text": "connectedCallback()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/frontend/custom-ui/card.md"
+      ]
+    },
+    {
       "text": "DeviceCollection",
       "index": "core",
       "count": 1,
@@ -425,6 +468,14 @@
       ]
     },
     {
+      "text": "focusItemAtIndex()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/design/components/list.mdx"
+      ]
+    },
+    {
       "text": "formatEntityAttributeValueToParts()",
       "index": "frontend",
       "count": 1,
@@ -438,6 +489,14 @@
       "count": 1,
       "pages": [
         "src/content/docs/frontend/reference/hass-object.md"
+      ]
+    },
+    {
+      "text": "getActiveItemIndex()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/design/components/list.mdx"
       ]
     },
     {
@@ -470,6 +529,14 @@
       "count": 1,
       "pages": [
         "src/content/docs/apps/bashio/index.md"
+      ]
+    },
+    {
+      "text": "hass.http.async_register_static_paths()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/frontend/custom-ui/panel.md"
       ]
     },
     {
@@ -601,6 +668,14 @@
       ]
     },
     {
+      "text": "refresh()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/design/patterns/loading.mdx"
+      ]
+    },
+    {
       "text": "ResizeController",
       "index": "frontend",
       "count": 1,
@@ -625,6 +700,14 @@
       ]
     },
     {
+      "text": "skeletonKey()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/design/patterns/loading.mdx"
+      ]
+    },
+    {
       "text": "start()",
       "index": "core",
       "count": 1,
@@ -641,6 +724,14 @@
       ]
     },
     {
+      "text": "subscribe()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/frontend/architecture/hass-and-contexts.md"
+      ]
+    },
+    {
       "text": "subscribeMessage()",
       "index": "frontend",
       "count": 1,
@@ -654,6 +745,14 @@
       "count": 1,
       "pages": [
         "src/content/docs/core/entities/climate.mdx"
+      ]
+    },
+    {
+      "text": "unsubscribe()",
+      "index": "frontend",
+      "count": 1,
+      "pages": [
+        "src/content/docs/frontend/custom-ui/card.md"
       ]
     }
   ]

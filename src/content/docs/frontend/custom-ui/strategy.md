@@ -244,6 +244,14 @@ A dashboard strategy has two more static options:
 - `configRequired = true`: the strategy can't work without settings. Home Assistant shows the editor before it creates the dashboard.
 - `noEditor = true`: the strategy has no settings to edit.
 
+## Older names
+
+Strategies written for older versions of Home Assistant look different. They still load, but write new ones as on this page:
+
+- The tag name `ll-strategy-<name>`, without the kind. Home Assistant uses it when no element is registered under the tag name with the kind, like `ll-strategy-dashboard-<name>`.
+- `generateDashboard({ config, hass })` and `generateView({ view, config, hass })` instead of the static `generate()`. Home Assistant only calls them for a strategy without `generate()`. The strategy configuration is in `config.strategy` and `view.strategy`. Section strategies have no older form.
+- Options in an `options` key. A strategy configuration with only `type` and `options` reaches `generate()` with the options moved up, next to `type`.
+
 ## Tips
 
 - Keep `generate()` fast. It runs on every load, and the dashboard waits for it.

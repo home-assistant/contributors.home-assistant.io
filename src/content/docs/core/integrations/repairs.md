@@ -514,3 +514,5 @@ An issue stays until the integration that created it deletes it, the user fixes 
 Home Assistant remembers every issue across a restart, persistent or not, together with whether the user ignored it. When your integration creates an issue that is not persistent again after a restart, it is still ignored. An issue that is never created again stays in the issue registry, out of sight, until it is deleted. A [refresh](#refresh-a-set-of-issues) cleans those up too.
 
 Users can also ignore an issue. It stays ignored, also across restarts, until it is deleted and created again. That is why you should only delete an issue when the problem is gone.
+
+The `translation_placeholders` and `data` of a persistent issue are also included in the [diagnostics](/core/integrations/diagnostics/) of your integration. If they can hold sensitive data, [redact them](/core/integrations/diagnostics/#redact-repair-issues) with `ISSUE_KEYS_TO_REDACT`.

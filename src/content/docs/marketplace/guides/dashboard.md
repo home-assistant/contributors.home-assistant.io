@@ -1,13 +1,13 @@
 ---
 title: Publish a dashboard card or plugin
-description: Package a custom card, card feature, badge, or other JavaScript module so the Marketplace can install it and load it on every dashboard.
+description: Package a custom card, card feature, badge, dashboard strategy, view layout, or other JavaScript module so the Marketplace can install it and load it on every dashboard.
 sidebarLabel: Dashboard cards and plugins
 order: 2
 ---
 
 Cards, card features, badges, view layouts, and dashboard strategies are JavaScript modules that Home Assistant loads into the frontend. How to build them is in [Custom cards and more](/frontend/custom-ui/), in the Frontend area. This page covers how to package one, so the Marketplace can install it.
 
-The catalog, `hacs.json`, and the HACS action call this type `plugin`. The Marketplace shows it as **Dashboard**. It is the same thing.
+The catalog, `hacs.json`, and the Marketplace validation action call this type `plugin`. The Marketplace shows it as **Dashboard**. It is the same thing.
 
 ## What the Marketplace does with it
 
@@ -20,6 +20,16 @@ When a user installs your repository, the Marketplace:
 When the user manages resources in YAML, the Marketplace can not add the resource. The install dialog shows the user what to add. When your module is already loaded with `extra_module_url` in the `frontend` configuration, the Marketplace adds no resource, so it is not loaded twice.
 
 On uninstall, the Marketplace removes the files and the resource.
+
+## One file, several building blocks
+
+One module can register more than one thing, like a card together with its own card features, a badge, a strategy, or a view layout. Define each element with `customElements.define()`. For types with a picker entry, also push that entry to its list, like `window.customCards`, `window.customCardFeatures`, `window.customBadges`, or `window.customStrategies`. View layouts do not have a registration list.
+
+The Marketplace installs your file and adds it as one resource, whatever it registers, so everything in it loads on every dashboard. There is no key in `hacs.json` for what the file contains: the type stays `plugin`.
+
+When your build splits that code over several files, like an editor or translations that load only when they're needed, [ship it as a ZIP file](#ship-it-as-a-zip-file). The JavaScript file in it is still the one resource.
+
+Panels are the exception: the Marketplace can't install one as a dashboard plugin. See [share a panel](/frontend/custom-ui/panel/#share-a-panel).
 
 ## Name your file after your repository
 
@@ -86,7 +96,7 @@ To let people try your card before they install it, put a [live demo](/frontend/
 
 ## Check it in your repository
 
-Run the [HACS action](https://github.com/hacs/action) with `category: "plugin"` on every push and pull request. See [validation checks](/marketplace/reference/validation/).
+Run the Marketplace validation action, [hacs/action](https://github.com/hacs/action), with `category: "plugin"` on every push and pull request. See [validation checks](/marketplace/reference/validation/).
 
 ## Bring it to the frontend
 

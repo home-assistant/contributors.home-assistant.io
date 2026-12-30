@@ -115,6 +115,13 @@ Always define `isSupported`. Without it, the feature is offered for every entity
 
 A feature can have a visual editor, just like a card: the static `getConfigElement()` and `getConfigForm()` work the same as for [custom cards](/frontend/custom-ui/card-editor/). `getStubConfig(hass, context)` returns the configuration a new feature starts with, including its `type`.
 
+### Older names
+
+Older community features use names that are deprecated. They still work, but use the current ones in new code:
+
+- `window.customTileFeatures` is the old name of `window.customCardFeatures`. The feature picker reads both lists.
+- `supported(stateObj)` is the old form of `isSupported(hass, context)`. It only gets the state object of the entity, so the picker doesn't offer the feature for a card without an entity. When an entry has both, `isSupported` is used.
+
 ## Fit in
 
 Features sit in a tight space. Use the same variables as the built-in features, so yours lines up with them:
