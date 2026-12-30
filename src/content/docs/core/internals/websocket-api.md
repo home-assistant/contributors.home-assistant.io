@@ -543,9 +543,11 @@ The first event has every entry of the two domains. Here the entries are shorten
 }
 ```
 
-Core ends the subscriptions of a connection when it closes, so after a reconnect you subscribe again and get a first event again. By default, `subscribeMessage` of [home-assistant-js-websocket](https://github.com/home-assistant/home-assistant-js-websocket) does that for you. With `entity_ids`, the new first event has every ID you named, and `null` for the ones that are gone, so merging it into what you have gives the current entries. With `domains`, it only has the entities that exist now, so an entity removed while the connection was down isn't mentioned. A client that merges events into a map should start again from an empty map when the connection comes back. The library fires its `ready` event right after it subscribes again and before Core answers, so you can empty the map in a `ready` listener.
+Home Assistant Core ends the subscriptions of a connection when it closes, so after a reconnect you subscribe again and get a first event again. By default, [`subscribeMessage`](https://github.com/home-assistant/home-assistant-js-websocket#connsubscribemessagecallback-subscribemessage-options) of home-assistant-js-websocket does that for you. With `entity_ids`, the new first event has every ID you named, and `null` for the ones that are gone, so merging it into what you have gives the current entries. With `domains`, it only has the entities that exist now, so an entity removed while the connection was down isn't mentioned. A client that merges events into a map should start again from an empty map when the connection comes back. The library fires its [`ready` event](https://github.com/home-assistant/home-assistant-js-websocket#events) right after it subscribes again and before Core answers, so you can empty the map in a `ready` listener.
 
-To stop, send [`unsubscribe_events`](#unsubscribe) with the `id` of this command as the `subscription`. Versions without this command answer with `unknown_command`.
+To stop, send [`unsubscribe_events`](#unsubscribe) with the `id` of this command as the `subscription`.
+
+`subscribe_entries` is available since Home Assistant 2027.1. Older versions reject the command with `unknown_command`.
 
 ### Expose entities to voice assistants
 
