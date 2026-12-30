@@ -18,32 +18,46 @@ Examples get users from "it is set up" to "it does something useful". A good exa
 
 ## Example
 
-````markdown
-## Examples
+The section is named after the integration, starts with a short introduction, and gives each automation the way the reader builds it in the UI, with the YAML in a collapsible section:
 
-### Turn off the status LEDs at night
+```liquid
+## Example device automation examples
 
-The status LEDs of the device are bright. This automation turns them off
-at sunset.
+Use the status LEDs of your device to show what happens at home, or turn
+them off when they are not needed. Create an automation in
+{% my automations title="**Settings** > **Automations & scenes**" %}
+using one of the following examples.
 
-{% details "Example YAML configuration" %}
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-automation:
-  - alias: "Turn off the status LEDs at sunset"
-    triggers:
-      - trigger: sun
-        event: sunset
-    actions:
-      - action: switch.turn_off
-        target:
-          entity_id: switch.my_device_status_led
-```
+### Automation: Turn off the status LEDs at night
+
+The status LEDs are bright. Turn them off when the sun goes down.
+
+- **Trigger**: Sun: after sunset
+- **Action**: Turn off light
+  - **Target**: Device LEDs (`light.device_leds`)
+
+{% details "YAML example for turning off the LEDs at night" %}
+
+Replace `light.device_leds` with the entity ID of the LEDs of your device.
+
+{% example %}
+automation: |
+  alias: "Turn off the LEDs at night"
+  triggers:
+    - trigger: sun
+      event: sunset
+  actions:
+    - action: light.turn_off
+      target:
+        entity_id: light.device_leds
+{% endexample %}
 
 {% enddetails %}
-````
+```
 
-See [Write integration documentation](/writing/guides/integration/) and the [integration page structure](/writing/reference/integration-page/) for where this section goes.
+See [Write integration documentation](/writing/guides/integration/) and [automation examples](/writing/reference/integration-page/#automation-examples) in the integration page structure for where this section goes and how to write it.
 
 ## How it is checked
 

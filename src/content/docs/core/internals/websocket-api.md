@@ -547,6 +547,31 @@ Core ends the subscriptions of a connection when it closes, so after a reconnect
 
 To stop, send [`unsubscribe_events`](#unsubscribe) with the `id` of this command as the `subscription`. Versions without this command answer with `unknown_command`.
 
+#### Limit the entities
+
+`config/entity_registry/list_for_display` and `subscribe_entities` take the same optional fields to limit the entities they return. A client that follows a few entities can send the same fields to both commands, to get their states and their registry entries. The two results can differ: an entity without a registry entry has a state, but is not in the display list.
+
+```json
+{
+  "id": 42,
+  "type": "config/entity_registry/list_for_display",
+  "include": {
+    "domains": ["light"],
+    "entities": ["switch.fan"]
+  }
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `entity_ids` | list of strings | Optional. Only these entities. IDs that don't exist are ignored. |
+| `include` | map | Optional. The entities to keep, with any of `domains`, `entities`, and `entity_globs`, each a list of strings. An entity is kept when it matches one of them. |
+| `exclude` | map | Optional. The entities to leave out, with the same three keys as `include`. |
+
+An empty list or an empty map limits nothing, so a command without any of these fields, or with only empty ones, returns every entity. When both `entity_ids` and a filter are given, an entity has to match both. When `include` and `exclude` both match an entity, the rules are the ones of the [`EntityFilter` helper](https://github.com/home-assistant/core/blob/dev/homeassistant/helpers/entityfilter.py): for example, an entity listed under `include` `entities` is kept even when its domain is excluded. When `include` only has `entities`, and `exclude` has `domains` or `entity_globs`, every entity that isn't excluded is kept, not only the ones you include.
+
+`list_for_display` accepts these fields since Home Assistant 2026.12. Older versions reject the command with `invalid_format` when they are present.
+
 ### Expose entities to voice assistants
 
 The `homeassistant` integration keeps track of which entities are exposed to which voice assistant. These commands manage that. All of them need an admin.

@@ -7,7 +7,7 @@ order: 2
 
 The [Marketplace](/glossary/marketplace/) is an integration in Home Assistant Core, `marketplace`, with a panel under **Settings** > **Marketplace**. It ships with Home Assistant 2026.11, and is set up by default. This page follows your work from your GitHub repository to a user's Home Assistant, so you know what happens to it on the way.
 
-The Marketplace is [HACS](/glossary/hacs/), brought into Home Assistant with as few changes as possible. The [pull request that added it](https://github.com/home-assistant/core/pull/183502) says so, and says that ideas to grow it further come later. Everything below describes the Marketplace as it is in core today. Where it differs from HACS, the page says so.
+The Marketplace grew out of [HACS](/glossary/hacs/), the custom integration that users installed themselves, and was brought into Home Assistant with as few changes as possible. The [pull request that added it](https://github.com/home-assistant/core/pull/183502) says so, and says that ideas to grow it further come later. Some names still say HACS, like the `hacs.json` file and the `hacs/default` and `hacs/action` repositories, but they are part of the Marketplace now. Everything below describes the Marketplace as it is in core today. Where it differs from HACS, the page says so.
 
 ## The catalog
 
@@ -20,7 +20,7 @@ The catalog is served as data from `data-v2.hacs.xyz`, the same data HACS uses. 
 
 The Marketplace reads the catalog when it starts, and again every 6 hours.
 
-A user can also add a repository that is not in the catalog, from a [link](/marketplace/guides/catalog/#the-link-to-your-repository): a custom repository. That needs a GitHub connection, and the repository has to meet the same requirements as one in the catalog. The Marketplace refuses the core repository, and repositories with apps.
+A user can also add a repository that is not in the catalog, from a [link](/marketplace/guides/catalog/#the-link-to-your-repository): a custom repository. That needs a GitHub connection, and the Marketplace runs the same checks on it as on a repository from the catalog. It refuses the core repository, and repositories with apps. See [custom repositories](/marketplace/guides/catalog/#custom-repositories).
 
 ## The types
 
@@ -48,11 +48,11 @@ After it wrote the files, but before it calls the install done, it checks that H
 - A template file has to be UTF-8, and not larger than Home Assistant reads.
 - A dashboard plugin needs its JavaScript file to be there.
 
-The full list, next to the checks of the HACS action, is in [validation checks](/marketplace/reference/validation/).
+The full list, next to the checks of the Marketplace validation action, is in [validation checks](/marketplace/reference/validation/).
 
 ## Versions
 
-When your repository has GitHub releases, the tag of the latest release is the version users get. A pre-release is only offered to users who turned on the pre-release switch of your repository, and only while it is newer than your latest release. Without releases, users get the latest commit of your default branch. The [releases guide](/marketplace/guides/releases/) has the details.
+When your repository has GitHub releases, the tag of the latest release is the version users get. A pre-release is only offered to users who selected **Include pre-releases** in the menu of your repository, and only while it is newer than your latest release. Without releases, users get the latest commit of your default branch. The [releases guide](/marketplace/guides/releases/) has the details.
 
 A version from the catalog installs straight from the release asset or the archive of that version, without the GitHub API, so it works without a GitHub connection. Other versions, and custom repositories, go through the GitHub API.
 
@@ -62,7 +62,7 @@ Every installed repository gets an [update entity](https://www.home-assistant.io
 
 Before the Marketplace, HACS was a custom integration that users installed themselves. On the first start after the update, the Marketplace takes over a HACS installation: installed repositories, custom repositories, and update entities carry over, and HACS is removed. Links to `/hacs` open the Marketplace, and dashboard files stay reachable on the old `/hacsfiles/` path.
 
-For you as a publisher, little changes. The catalog, `hacs.json`, the folder structure, and the [HACS action](https://github.com/hacs/action) are the same. [My Home Assistant](/glossary/my-link/) links of the type `hacs_repository` still work, and open your repository in the Marketplace. The new type is `marketplace_repository`.
+For you as a publisher, little changes. The catalog, `hacs.json`, the folder structure, and the validation action, [hacs/action](https://github.com/hacs/action), are the same. They keep their names from HACS, but they are part of the Marketplace. [My Home Assistant](/glossary/my-link/) links of the type `hacs_repository` still work, and open your repository in the Marketplace. The new type is `marketplace_repository`.
 
 ## Blueprints
 

@@ -160,4 +160,4 @@ The Marketplace installs everything in your `themes` folder to `themes/<name of 
 - It has to be valid YAML without tags. `!include`, `!secret`, and other tags are refused: a theme is served to every user, and a tag could pull in any file.
 - It has to pass the same validation as themes in `configuration.yaml`. A broken theme would stop Home Assistant from loading its configuration at the next start.
 
-Put screenshots in your README, in light and dark: the catalog checks that the README of a theme has images. The [repository structure](/marketplace/reference/repository-structure/#themes) has the details, and the [HACS action](https://github.com/hacs/action) with `category: "theme"` checks it.
+Put screenshots in your README, in light and dark: the catalog checks that the README of a theme has images. The [repository structure](/marketplace/reference/repository-structure/#themes) has the details, and the [Marketplace validation action](/marketplace/reference/validation/) with `category: "theme"` checks it.

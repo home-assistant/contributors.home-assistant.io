@@ -38,6 +38,7 @@ export const AUTHORS: Record<string, string> = {
   "Pascal Vizeli": "pvizeli",
   "Paul Bottein": "piitaya",
   "Paulus Schoutsen": "balloob",
+  "Petar Petrov": "MindFreeze",
   "Robert Resch": "edenhaus",
   "Sergey Dudanov": "dudanov",
   "Shay Levy": "thecode",
@@ -50,6 +51,7 @@ export const AUTHORS: Record<string, string> = {
   "davet2001": "davet2001",
   "epenet": "epenet",
   "tr4nt0r": "tr4nt0r",
+  "iluvdata": "iluvdata"
 };
 
 /** The path of an author's avatar in public/, like /images/authors/frenck.png. */

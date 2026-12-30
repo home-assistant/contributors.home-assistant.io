@@ -1,14 +1,14 @@
 ---
 title: Validation checks
-description: The HACS action that checks your repository on every push, and the checks the Marketplace runs before it calls an install done.
+description: The Marketplace validation action that checks your repository on every push, and the checks the Marketplace runs before it calls an install done.
 order: 3
 ---
 
-Two kinds of checks look at your work. The HACS action runs in your own repository, and is what the catalog review runs too. The Marketplace runs its own checks when a user installs, and refuses an install that fails one. Both are below.
+Two kinds of checks look at your work. The Marketplace validation action runs in your own repository, and is what the catalog review runs too. The Marketplace runs its own checks when a user installs, and refuses an install that fails one. Both are below.
 
-## The HACS action
+## The validation action
 
-[hacs/action](https://github.com/hacs/action) runs the same validation as HACS, as a GitHub Action. Add it to your repository, in `.github/workflows/validate.yaml`:
+[hacs/action](https://github.com/hacs/action) checks your repository against what the Marketplace catalog needs, as a GitHub Action. Add it to your repository, in `.github/workflows/validate.yaml`:
 
 ```yaml title=".github/workflows/validate.yaml"
 name: Validate
@@ -23,10 +23,10 @@ on:
 permissions: {}
 
 jobs:
-  validate-hacs:
+  validate-marketplace:
     runs-on: "ubuntu-latest"
     steps:
-      - name: HACS validation
+      - name: Marketplace validation
         uses: "hacs/action@main"
         with:
           category: "integration"
@@ -58,7 +58,9 @@ This runs on every push and pull request, every night, and when you start it by 
 | `information` | The repository has an information file, like a README. |
 | `integration_categories` | The `categories` in the manifest of an integration are valid: known [integration categories](/core/integrations/categories/), one to three, without duplicates. A manifest without `categories` only gets a warning. |
 | `integration_connectivity` | The `connectivity` in the manifest of an integration is valid: known [connectivity values](/core/integrations/connectivity/), at least one, without duplicates. A manifest without `connectivity` passes. |
+| `integration_manifest` | The `manifest.json` of an integration has `codeowners`, `documentation`, `domain`, `issue_tracker`, `name`, and `version`. |
 | `issues` | Issues are turned on. |
+| `license` | The repository has a license that GitHub can identify, and that the [Open Source Initiative](https://opensource.org/licenses) approves. |
 | `topics` | The repository has topics. |
 
 The [catalog review](/marketplace/guides/catalog/#what-the-review-checks) runs more checks than these.

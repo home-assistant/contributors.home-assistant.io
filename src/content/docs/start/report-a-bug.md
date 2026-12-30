@@ -90,7 +90,7 @@ Home Assistant shows most of what the forms ask for, if you know where to look.
 - **Android app logs:** in the app, go to **Settings** > **Companion App Troubleshooting** > **Show and Share Logs**. For Wear OS, the form asks for the LogCat logs of the watch.
 - **Browser errors:** open the developer tools of your browser, and copy the errors from its console.
 
-Before you paste anything, remove passwords, private URLs, and other personal details.
+Before you paste anything, remove passwords, private URLs, and other personal details. [Show what you mean](/start/show-what-you-mean/) has tips for long logs, pictures, and videos.
 
 ## After you report
 

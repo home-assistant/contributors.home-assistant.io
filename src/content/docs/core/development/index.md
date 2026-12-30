@@ -36,6 +36,7 @@ This section covers that path. It applies to everything in core, from a one line
 - [Deprecating](/core/development/deprecating/): how to remove or change something without breaking people's homes overnight.
 - [Versioning](/core/development/versioning/): how Home Assistant versions are built up.
 - [Labs preview features](/core/development/labs/): ship a feature people can opt into before it becomes standard.
+- [Switching libraries](/core/development/switching-libraries/): the groundwork before an integration moves to another library, or to a fork.
 
 ## The short version
 
