@@ -39,7 +39,7 @@ From most to least preferred:
 
 Every new library is one more package the project has to trust, and one more place where fixes for the same device get split. Go further down the list only when the options above it did not work, and explain why in your pull request.
 
-If you do fork a library, keep its license and the credit to the original author, and say clearly in the README where the code comes from. Give the fork a name of its own, on PyPI and in the repository, so nobody mixes it up with the original. If you do not plan to contribute your changes back to the original library, detach the fork from it on GitHub, so it stands on its own: see [detaching a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/detaching-a-fork).
+If you do fork a library, it becomes a new library. Keep its license and the credit to the original author, and say clearly in the README where the code comes from. Give it a name of its own, on PyPI and in the repository, so nobody mixes it up with the original, and [detach the fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/detaching-a-fork) on GitHub so it stands on its own. Do not publish a fork to PyPI just to bridge the time until the original takes your changes. That leaves one more package to maintain once they are in. Contribute the changes to the original library instead.
 
 ## What the new library needs
 
@@ -117,9 +117,8 @@ Add this to the **Proposed change** section of the pull request template, below 
 - Fork of another library: <no, or link to the original>
 - For a fork: (leave out if not a fork)
   - License kept and original author credited: <link>
-  - Relation to the original: <"contributing back to the
-    original", or "detached, with its own name on PyPI and in the
-    repository: <name>">
+  - Own name on PyPI and in the repository, and detached from the
+    original on GitHub: <name>
 
 #### The change
 
