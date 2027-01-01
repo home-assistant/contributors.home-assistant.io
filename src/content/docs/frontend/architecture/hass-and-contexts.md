@@ -46,7 +46,7 @@ The contexts are defined in `src/data/context/index.ts`.
 | `narrowViewportContext` | Whether the main view uses the narrow layout | |
 | `reducedMotionContext` | Whether the user prefers reduced motion | |
 
-Some contexts are lazy: they subscribe only when the first component consumes them, and unsubscribe after the last one goes away. These are `statesContext`, `labelsContext`, `fullEntitiesContext`, `configEntriesContext`, `manifestsContext`, `triggerDescriptionsContext`, and `conditionDescriptionsContext`.
+Some contexts are lazy: they subscribe only when the first component consumes them, and unsubscribe after the last one goes away. These are `statesContext`, `labelsContext`, `fullEntitiesContext`, `mapEntitiesContext`, `configEntriesContext`, `manifestsContext`, `triggerDescriptionsContext`, and `conditionDescriptionsContext`. `mapEntitiesContext` follows only the registry entries of zones, persons, and device trackers, with [`subscribe_entries`](/core/internals/websocket-api/#subscribe-to-entity-registry-entries).
 
 Older single-value contexts, like `localizeContext`, `themesContext`, and `userContext`, are deprecated. Use the grouped ones.
 
