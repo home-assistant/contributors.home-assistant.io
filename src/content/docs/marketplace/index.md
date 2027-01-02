@@ -40,7 +40,7 @@ Everything shared this way is made and supported by you, not by the Home Assista
 
 1. [Your first contribution](/marketplace/first-contribution/): turn an automation you already use into a blueprint, and share it.
 2. [How it works](/marketplace/how-it-works/): how the Marketplace finds, checks, installs, and updates what you publish, and how blueprints are shared and updated.
-3. Pick the guide for what you build, below.
+3. Pick the guide for what you build, below. Building with a coding agent? [Build with an agent](/marketplace/build-with-an-agent/) gives you a prompt to start from, and points your agent to the pages it needs.
 
 ## Guides
 
