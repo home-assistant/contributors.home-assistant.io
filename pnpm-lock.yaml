@@ -201,14 +201,14 @@ importers:
         specifier: ^3.7.4
         version: 3.7.8
       '@fontsource-variable/figtree':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/roboto-mono':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       '@fontsource/figtree':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@mdi/js':
         specifier: ^7.4.47
         version: 7.4.47
@@ -694,14 +694,14 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/figtree@5.3.1':
-    resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
+  '@fontsource-variable/figtree@6.0.0':
+    resolution: {integrity: sha512-fJjZUuNjKa3b/zyJzZC6+47M28sVtfJbaQjHziDSazPwhd+YpV9M967ygkPwVSvm6KHoZWBLG1aOruprrYh2Iw==}
 
-  '@fontsource-variable/roboto-mono@5.3.1':
-    resolution: {integrity: sha512-i+PJzeOpP5jZz02xSLYSW/plI1G7AVal17ar4w4JIjVb7QupvZx4sU4UWThE+7JhvmVYlYfb25SJgKLyHuR7HA==}
+  '@fontsource-variable/roboto-mono@6.0.1':
+    resolution: {integrity: sha512-ktEzOiEFiFe6TYyp+bP3UKnhDXew+Mva7FS5lHfmyE3ZTFuHlwd9/0pkolUoRBdYS1Nd3y9NmVJNa6QP7FV8fg==}
 
-  '@fontsource/figtree@5.3.1':
-    resolution: {integrity: sha512-gFL+iWf8pq4tHWaeRzPyQlZZF/0hqDOUhkg1y+6pRmVFmOUGn7GqasNFTmlWoiolxzAvEVjUdHD39Qio8zcK8Q==}
+  '@fontsource/figtree@6.0.0':
+    resolution: {integrity: sha512-qAaaYOwszFue0MxyERWRa5lOS2hm3IvI9NlqZReowS75QWwb1Z4YaGs8NwCcnUoOCqilxNm+0aAWImDdDiy/WQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3120,11 +3120,11 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/figtree@5.3.1': {}
+  '@fontsource-variable/figtree@6.0.0': {}
 
-  '@fontsource-variable/roboto-mono@5.3.1': {}
+  '@fontsource-variable/roboto-mono@6.0.1': {}
 
-  '@fontsource/figtree@5.3.1': {}
+  '@fontsource/figtree@6.0.0': {}
 
   '@img/colour@1.1.0': {}
 
