@@ -21,7 +21,8 @@ This area is for you if you write Python, or want to. You do not need to know th
 Pick the path that matches what you want to do:
 
 1. **Fix something first.** Never contributed to core? Start with [your first contribution](/core/first-contribution/): set up your environment, fix a small bug, and open your first pull request. A small fix teaches you the whole process, also if you want to build an integration later.
-2. **Build a new integration.** Read [how an integration fits in](/core/integrations/concepts/), then follow the [tutorial](/core/integrations/tutorial/). It builds a small integration from the scaffold to a pull request that meets the Bronze tier. For your own device or service, the project recommends starting in the [Marketplace](/marketplace/): see [does it belong in core](/core/integrations/create/#does-it-belong-in-core).
+2. **Build a new integration.** Core no longer accepts new integrations, so yours goes to the [Marketplace](/marketplace/): see [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).
+   Read [how an integration fits in](/core/integrations/concepts/), then [publish a custom integration](/marketplace/guides/integrations/).
 
 Then use the rest of this area as your reference: the [development workflow](/core/development/) for the tools and the pull request process, and the guides below for everything else.
 
@@ -42,7 +43,7 @@ Then use the rest of this area as your reference: the [development workflow](/co
 
 ## Who to talk to
 
-- On the [Home Assistant Discord](https://www.home-assistant.io/join-chat/), general development questions, like whether an integration belongs in core, fit **#developers**. For a technical question, start a thread in **#coding-support**. The **#core** channel is where the core team discusses Core itself, not the place for questions. Can't see the channels? Under **Channels & Roles**, choose **I want to contribute dev skills to Home Assistant**.
+- On the [Home Assistant Discord](https://www.home-assistant.io/join-chat/), general development questions, like how to publish a new integration in the Marketplace, fit **#developers**. For a technical question, start a thread in **#coding-support**. The **#core** channel is where the core team discusses Core itself, not the place for questions. Can't see the channels? Under **Channels & Roles**, choose **I want to contribute dev skills to Home Assistant**.
 - Bugs and pull requests live in the [core repository](https://github.com/home-assistant/core). Feature ideas go to [GitHub discussions](https://github.com/orgs/home-assistant/discussions).
 - Bigger changes to how core works are discussed in the [architecture repository](https://github.com/home-assistant/architecture/discussions) first.
 

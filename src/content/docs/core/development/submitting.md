@@ -65,9 +65,11 @@ CI must pass before your pull request can be reviewed and merged. Some tests are
 
 ## New integrations
 
-Before you build a new integration, read [does it belong in core](/core/integrations/create/#does-it-belong-in-core). The project recommends that you publish it in the [Marketplace](/marketplace/) first. Once it has matured and has a user base, ask in the **#developers** channel on [Discord](https://www.home-assistant.io/join-chat/) whether it should ship built in.
+Core no longer accepts new integrations.
+Publish a new integration in the [Marketplace](/marketplace/) instead.
+New integrations only come into core when the project invites them: see [new integrations go to the Marketplace](/core/integrations/create/#new-integrations-go-to-the-marketplace).
 
-When it does, [keep the first pull request small](/core/integrations/create/#keep-the-first-pull-request-small): Bronze tier, one platform, nothing extra.
+When the project invites yours, [keep the first pull request small](/core/integrations/create/#keep-the-first-pull-request-small): Bronze tier, one platform, nothing extra.
 
 In the description of the pull request:
 
