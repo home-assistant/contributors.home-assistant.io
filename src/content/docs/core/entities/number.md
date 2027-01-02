@@ -45,7 +45,7 @@ This entity has no supported features.
 
 The number device classes are the same as the [sensor device classes](/core/entities/sensor/), except `date`, `enum`, `timestamp`, and `uptime`. They are the `NumberDeviceClass` enum in `homeassistant/components/number/const.py`, for example `NumberDeviceClass.TEMPERATURE`, `NumberDeviceClass.POWER`, or `NumberDeviceClass.DURATION`.
 
-When you set a device class, return a unit that the device class accepts. The accepted units are in `DEVICE_CLASS_UNITS`, in the same file. A number with a device class and no name of its own gets the translated name of its device class, like "Temperature". See [naming entities](/core/entities/naming/).
+When you set a device class, return a unit that the device class accepts. The accepted units are in `DEVICE_CLASS_UNITS`, in the same file. `monetary` and `energy_price` are not in that table because their unit holds a currency, which is an open set; their unit rules are in the [sensor device class table](/core/entities/sensor/#device-classes). A number with a device class and no name of its own gets the translated name of its device class, like "Temperature". See [naming entities](/core/entities/naming/).
 
 ## Units and conversion
 
