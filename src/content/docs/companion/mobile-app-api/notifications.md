@@ -3,7 +3,7 @@ title: Notifications
 description: How mobile_app delivers notifications to an app, over the WebSocket connection or through a push server, and the contract a push server must follow.
 order: 5
 source: https://github.com/home-assistant/mobile-apps-fcm-push/blob/main/functions/handlers.js
-lastVerified: 2026-10-14
+lastVerified: 2026-12-04
 ---
 
 `mobile_app` has notifications built in. Once an app enables them, Home Assistant gets a notify entity and a `notify.mobile_app_<device_name>` action for it, and users can send notifications from automations.
@@ -59,7 +59,7 @@ With `support_confirm`, every notification has a `hass_confirm_id`, and you have
 }
 ```
 
-If the confirmation doesn't come in time, Home Assistant closes the channel and sends the notification, and any other unconfirmed ones, through the push server instead. Without a push server, an app that is not connected doesn't get the notification, and the action fails with an error that the device is not connected.
+If the confirmation doesn't come in time, Home Assistant sends that notification through the push server instead and keeps the channel open for future notifications. A notification still awaiting confirmation is sent through the push server when the channel is closed, for example when the app disconnects. That behavior lives in [`homeassistant/components/mobile_app/push_notification.py`](https://github.com/home-assistant/core/blob/dev/homeassistant/components/mobile_app/push_notification.py) in Core. Without a push server, an app that is not connected doesn't get the notification, and the action fails with an error that the device is not connected.
 
 ## Through a push server
 
