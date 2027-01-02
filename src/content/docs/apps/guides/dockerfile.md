@@ -145,9 +145,10 @@ For an existing image without these labels, set `legacy: true` in `config.yaml`.
 
 ## build.yaml
 
-Older apps have a `build.yaml` next to `config.yaml`, with the base image per architecture (`build_from`), extra build arguments (`args`), and labels (`labels`). This file is deprecated. The Supervisor still reads it, with a warning, but put everything in the `Dockerfile` instead:
+Older apps have a `build.yaml` next to `config.yaml`, with the base image per architecture (`build_from`), extra build arguments (`args`), and labels (`labels`). This file is deprecated. The Supervisor still reads it, with a warning, but put everything in the `Dockerfile` (or GitHub Actions workflows) instead:
 
 - `build_from`: a `FROM` line, or `ARG BUILD_FROM=...` with a default.
 - `args`: `ARG` lines with default values.
 - `labels`: `LABEL` lines.
 - `squash`: no replacement; BuildKit does not support it.
+- `codenotary`: [sign images with Cosign](/apps/guides/security/#sign-your-images) instead.
