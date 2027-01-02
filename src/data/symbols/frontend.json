@@ -1,6 +1,6 @@
 {
   "repository": "home-assistant/frontend",
-  "commit": "b789f0c637499fcdf4b32a351b9fd67a78b4d395",
+  "commit": "07db2601dae6326f78197985e54e0c1cfef5a40d",
   "symbols": [
     {
       "id": "src/common/color/compute-color.ts:computeCssColor",
@@ -45,7 +45,7 @@
       "kind": "function",
       "module": "src/common/decorators/consume-context-entry.ts",
       "path": "src/common/decorators/consume-context-entry.ts",
-      "line": 215,
+      "line": 249,
       "signature": "consumeEntityStates(config: ConsumeEntryConfig)",
       "doc": "Like {@link consumeEntityState} but for one or more entity IDs at `entityIdPath` (a string or string array; wrapped with {@link ensureArray}).",
       "bare": true
@@ -307,7 +307,7 @@
       "path": "src/data/context/index.ts",
       "line": 39,
       "signature": "const entityStatesHubContext = createContext<EntityStatesHub>(\n  \"entityStatesHub\"\n);",
-      "doc": "Internal entity states hub with per-entity subscriptions.",
+      "doc": "Entity states hub with per-entity subscriptions.",
       "bare": true
     },
     {
@@ -509,7 +509,7 @@
       "kind": "property",
       "module": "src/data/energy-collection-controller.ts",
       "path": "src/data/energy-collection-controller.ts",
-      "line": 137,
+      "line": 142,
       "signature": "EnergyCollectionController.placeholderData: EnergyData | undefined",
       "doc": "The data the host is about to get, without its statistics, once the collection knows the energy preferences.",
       "bare": true
@@ -1039,7 +1039,7 @@
       "kind": "function",
       "module": "src/panels/lovelace/create-element/create-badge-element.ts",
       "path": "src/panels/lovelace/create-element/create-badge-element.ts",
-      "line": 32,
+      "line": 34,
       "signature": "createBadgeElement(config: LovelaceBadgeConfig)",
       "doc": null,
       "bare": true
@@ -1051,7 +1051,7 @@
       "kind": "function",
       "module": "src/panels/lovelace/create-element/create-card-element.ts",
       "path": "src/panels/lovelace/create-element/create-card-element.ts",
-      "line": 172,
+      "line": 178,
       "signature": "createCardElement(config: LovelaceCardConfig)",
       "doc": null,
       "bare": true
@@ -1123,8 +1123,8 @@
       "kind": "class",
       "module": "src/state/entity-states-hub.ts",
       "path": "src/state/entity-states-hub.ts",
-      "line": 13,
-      "signature": "class EntityStatesHub {}",
+      "line": 17,
+      "signature": "class EntityStatesHub implements EntityStatesHubContract {}",
       "doc": "Read-only per-entity state index shared through `entityStatesHubContext`, backed by `EntityStatesStore` from `home-assistant-js-websocket`.",
       "bare": true
     },
@@ -1135,7 +1135,7 @@
       "kind": "method",
       "module": "src/state/entity-states-hub.ts",
       "path": "src/state/entity-states-hub.ts",
-      "line": 39,
+      "line": 52,
       "signature": "EntityStatesHub.subscribeEntities(\n  entityIds: Iterable<string>,\n  cb: () => void\n): UnsubscribeFunc",
       "doc": null,
       "bare": true
