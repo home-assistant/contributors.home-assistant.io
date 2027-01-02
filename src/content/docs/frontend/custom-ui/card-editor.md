@@ -116,8 +116,8 @@ static getConfigForm() {
 | Key | Required | Meaning |
 | --- | --- | --- |
 | `schema` | Yes | The fields of the form. |
-| `computeLabel(schema, localize)` | | Returns the label of a field. Return `undefined` for the default: Home Assistant knows labels for common names like `entity`. |
-| `computeHelper(schema, localize)` | | Returns a longer help text, shown below a field. |
+| `computeLabel(schema, localize)` | | Returns the label of a field, or the name of a [grid](#help-text-for-a-grid) for screen readers. Return `undefined` for the default: Home Assistant knows labels for common names like `entity`. |
+| `computeHelper(schema, localize)` | | Returns a longer help text, shown below a field or a [grid](#help-text-for-a-grid). Return `undefined` for fields and grids that don't need one. |
 | `assertConfig(config)` | | Called on every change. Throw an error to turn off the visual editor, for example when someone writes YAML the form can't show. The visual editor is available again once the error is gone. |
 
 ### Schema fields
@@ -135,6 +135,38 @@ Fields can be grouped:
 - `type: "expandable"` puts its `schema` in a section that opens and closes, with a `title`.
 
 Both have a `name`, and a `flatten` option. With `flatten: true`, or an empty `name`, the values of the group go into the main configuration. Otherwise they go into a sub-object under that name. The full set of options is in [`src/components/ha-form/types.ts`](https://github.com/home-assistant/frontend/blob/dev/src/components/ha-form/types.ts).
+
+### Help text for a grid
+
+When the fields of a grid only make sense together, explain them with one help text below the grid, instead of one per field. Give the grid a `name`, so your functions can recognize it:
+
+```js
+static getConfigForm() {
+  return {
+    schema: [
+      {
+        type: "grid",
+        name: "limits",
+        flatten: true,
+        schema: [
+          { name: "min", selector: { number: { mode: "box" } } },
+          { name: "max", selector: { number: { mode: "box" } } },
+        ],
+      },
+    ],
+    computeLabel: (schema) =>
+      schema.name === "limits" ? "Limits of the scale" : undefined,
+    computeHelper: (schema) =>
+      schema.name === "limits"
+        ? "Values outside these limits are not shown."
+        : undefined,
+  };
+}
+```
+
+- `computeHelper` returns the help text, shown once below all fields of the grid. Return `undefined` for grids that don't need one: it is also called for grids with an empty `name`.
+- `computeLabel` returns the name of the group. It is not visible, but screen readers use it to announce the group, together with the help text.
+- `flatten: true` keeps `min` and `max` in the main configuration, even though the grid has a name.
 
 ### Entity names
 
